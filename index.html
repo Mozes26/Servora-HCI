@@ -153,7 +153,7 @@
           font-weight:700;color:var(--teal-900);
         }
         .lead{
-          margin:0;max-width:680px;font-size:clamp(1rem, 2.2vw, 1.12rem);color:var(--muted);
+          margin:0;max-width:700px;font-size:clamp(1rem, 2.2vw, 1.12rem);color:var(--muted);
         }
 
         /* ---------- Sections ---------- */
@@ -169,7 +169,7 @@
           font-weight:700;color:var(--teal-900);
         }
 
-        /* ---------- Project cards ---------- */
+        /* ---------- Cards ---------- */
         .project-grid{
           display:grid;
           grid-template-columns:repeat(auto-fit,minmax(min(100%, 270px),1fr));
@@ -190,7 +190,7 @@
           margin-bottom:.85rem;
         }
         .tag{
-          font-family:var(--sans);font-size:.8rem;
+          font-family:var(--sans);font-size:.8rem;font-weight:600;
           padding:.15rem .55rem;border-radius:3px;
           background:var(--mint-100);color:var(--teal-900);
         }
@@ -199,11 +199,57 @@
           padding:.15rem .55rem;border-radius:3px;
         }
         .status-progress{background:var(--amber-bg);color:var(--amber-ink)}
+        .status-selected{background:#dcefe0;color:#245c2a}
 
         .card-footer{
           display:flex;flex-wrap:wrap;gap:.65rem;
-          margin-top:auto;padding-top:1.1rem;
+          margin-top:auto;padding-top:1.15rem;
         }
+
+        /* ---------- Content Blocks & Tables ---------- */
+        .doc-block{
+          background:var(--white);
+          border:1px solid var(--line);
+          border-radius:6px;
+          padding:1.6rem 1.7rem;
+          margin-bottom:1.5rem;
+        }
+        .doc-block h3{
+          margin:0 0 .85rem;font-size:1.26rem;color:var(--teal-900);
+          border-bottom:1px solid var(--line);padding-bottom:.45rem;
+        }
+        .doc-block h4{
+          margin:1.35rem 0 .5rem;font-family:var(--sans);
+          font-size:1rem;font-weight:700;color:var(--teal-700);
+        }
+        .doc-block p{margin:0 0 .85rem;color:var(--ink)}
+        .doc-block ul,.doc-block ol{margin:0 0 1rem;padding-left:1.35rem;color:var(--ink)}
+        .doc-block li{margin-bottom:.4rem}
+
+        .callout{
+          background:var(--mint-50);border-left:4px solid var(--teal-700);
+          padding:1rem 1.25rem;border-radius:0 5px 5px 0;margin:1rem 0;
+        }
+        .callout p{margin:0}
+
+        .table-wrap{
+          width:100%;max-width:100%;overflow-x:auto;
+          -webkit-overflow-scrolling:touch;
+          margin:1rem 0 .5rem;border:1px solid var(--line);border-radius:5px;
+        }
+        .data-table{
+          width:100%;border-collapse:collapse;
+          font-family:var(--sans);font-size:.9rem;line-height:1.5;
+        }
+        .data-table th{
+          background:var(--teal-700);color:var(--white);
+          text-align:left;padding:.65rem .8rem;font-weight:600;
+        }
+        .data-table td{
+          padding:.6rem .8rem;border-top:1px solid var(--line);
+          vertical-align:top;color:var(--ink);
+        }
+        .data-table tr:nth-child(even) td{background:var(--mint-50)}
 
         /* ---------- Embedded Presentation Viewer ---------- */
         .ppt-viewer-card{
@@ -222,8 +268,8 @@
           position:relative;
           width:100%;
           aspect-ratio:16 / 9;
-          min-height:360px;
-          max-height:620px;
+          min-height:380px;
+          max-height:640px;
           background:var(--mint-50);
           border:1px solid var(--line);
           border-radius:5px;
@@ -247,7 +293,7 @@
         }
         .ppt-local-fallback p{
           margin:0;
-          max-width:480px;
+          max-width:500px;
           color:var(--muted);
         }
         .ppt-actions{
@@ -264,6 +310,7 @@
           text-decoration:none;
           color:var(--teal-700);background:var(--white);
           border:1.5px solid var(--teal-700);
+          cursor:pointer;
         }
         .btn:hover{background:var(--mint-100);color:var(--teal-900)}
         .btn-primary{background:var(--teal-700);color:var(--white)}
@@ -359,7 +406,7 @@
           .page-hero{padding:2rem 0 1.65rem}
           .section{padding:2rem 0}
           .footer-inner{flex-direction:column;text-align:center}
-          .project-card,.member,.ppt-viewer-card{padding:1.2rem}
+          .project-card,.member,.doc-block,.ppt-viewer-card{padding:1.2rem}
           .ppt-frame-wrap{min-height:240px}
         }
 
@@ -408,7 +455,7 @@
     <main id="main">
 
         <!-- =========================================================
-             VIEW 1: Home
+             VIEW 1: HOME
              ========================================================= -->
         <div id="view-home" class="page-view">
             <section class="page-hero" aria-labelledby="home-title">
@@ -459,7 +506,8 @@
                             focused on helping first-time and continuing students complete applications and track funding across smartphones, tablets, and computers.
                         </p>
                         <div class="card-footer">
-                            <a class="btn btn-primary" href="#projects" data-page="projects">View all projects</a>
+                            <a class="btn btn-primary" href="#project-hef" data-page="project-hef">Open project</a>
+                            <a class="btn" href="#projects" data-page="projects">View all projects</a>
                         </div>
                     </article>
                 </div>
@@ -472,7 +520,7 @@
                     <div class="project-grid">
                         <article class="project-card">
                             <h3>Projects</h3>
-                            <p>See our current work and view the presentation slides produced so far.</p>
+                            <p>See our current work, explore the problem domain, design alternatives, and presentation slides.</p>
                             <div class="card-footer">
                                 <a class="btn" href="#projects" data-page="projects">View projects</a>
                             </div>
@@ -491,7 +539,7 @@
         </div>
 
         <!-- =========================================================
-             VIEW 2: Projects
+             VIEW 2: PROJECTS
              ========================================================= -->
         <div id="view-projects" class="page-view" hidden>
             <section class="page-hero" aria-labelledby="projects-title">
@@ -499,7 +547,7 @@
                     <p class="eyebrow">Our work</p>
                     <h1 id="projects-title">Projects</h1>
                     <p class="lead">
-                        Select a project below to open and view its presentation slides.
+                        Select a project below to view its overview, problem domain, design alternatives, and presentation slides.
                     </p>
                 </div>
             </section>
@@ -535,7 +583,268 @@
         </div>
 
         <!-- =========================================================
-             VIEW 3: Team
+             VIEW 3: HEF PROJECT OVERVIEW (Brief Info + 3 Links)
+             ========================================================= -->
+        <div id="view-project-hef" class="page-view" hidden>
+            <section class="page-hero" aria-labelledby="hef-overview-title">
+                <div class="container">
+                    <p class="eyebrow">Project overview</p>
+                    <h1 id="hef-overview-title">HEF Student Portal Redesign</h1>
+                    <p class="lead">
+                        Redesigning the student-facing interface of Kenya's Higher Education Financing (HEF) Student Portal
+                        so first-time and continuing students can apply for scholarships and loans and track funding clearly across smartphones, tablets, and computers.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="brief-info-title">
+                <div class="container">
+                    <div class="doc-block">
+                        <h3 id="brief-info-title">About This Project</h3>
+                        <p>
+                            The Higher Education Financing (HEF) Student Portal is the primary online gateway for Kenyan tertiary students applying for government scholarships and loans under the Student-Centred Funding Model.
+                        </p>
+                        <p>
+                            Our work focuses strictly on improving the <strong>student-facing user interface and interaction flow</strong>—making multi-stage applications simpler, clarifying document requirements, improving mobile responsiveness, and providing transparent status feedback. It does not alter government eligibility criteria or backend allocation policies, and all prototype screens use fictional sample data.
+                        </p>
+                    </div>
+
+                    <h2>Explore Project Sections</h2>
+                    <div class="project-grid">
+                        <article class="project-card">
+                            <div class="meta">
+                                <span class="tag">Research &amp; Analysis</span>
+                            </div>
+                            <h3>Problem Domain</h3>
+                            <p>
+                                Read the problem statement, the six core student tasks, and the key usability barriers identified in the current HEF portal.
+                            </p>
+                            <div class="card-footer">
+                                <a class="btn btn-primary" href="#hef-problem" data-page="hef-problem">Open Problem Domain</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="meta">
+                                <span class="tag">Interface Concepts</span>
+                            </div>
+                            <h3>Design Alternatives</h3>
+                            <p>
+                                Compare the three organizing design concepts we evaluated and see why <strong>Alternative 2: Guided Task-Based Design</strong> was selected.
+                            </p>
+                            <div class="card-footer">
+                                <a class="btn btn-primary" href="#hef-alternatives" data-page="hef-alternatives">Open Design Alternatives</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="meta">
+                                <span class="tag">hef-portal.pptx</span>
+                            </div>
+                            <h3>Presentation Slides</h3>
+                            <p>
+                                View the full PowerPoint presentation slides directly inside your browser or download a copy of the deck.
+                            </p>
+                            <div class="card-footer">
+                                <a class="btn btn-primary" href="#hef-slides" data-page="hef-slides">Open Presentation Slides</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="card-footer">
+                        <a class="btn" href="#projects" data-page="projects">&larr; Back to Projects</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VIEW 4: PROBLEM DOMAIN
+             ========================================================= -->
+        <div id="view-hef-problem" class="page-view" hidden>
+            <section class="page-hero" aria-labelledby="problem-page-title">
+                <div class="container">
+                    <p class="eyebrow">HEF Student Portal Redesign</p>
+                    <h1 id="problem-page-title">Problem Domain</h1>
+                    <p class="lead">
+                        Understanding what students need to accomplish on the HEF Student Portal and where the existing interface creates friction.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="doc-block">
+                        <h3>Problem Statement</h3>
+                        <div class="callout">
+                            <p>
+                                Students seeking government scholarships and loans through the HEF Student Portal need a quick, understandable, and confident way to apply for funding and follow its progress. The current portal is inadequate because the application is long and multi-stage, instructions and document requirements may be unclear, feedback after actions is limited, status messages can contradict each other, and the interface may be difficult to use on mobile phones. First-time applicants need step-by-step guidance, while continuing students need a clear view of their funding status and available actions.
+                            </p>
+                        </div>
+
+                        <h4>Core Student Tasks</h4>
+                        <ol>
+                            <li><strong>Register and activate an account:</strong> Create an account using national ID/KCSE details, email, and password, and verify via email.</li>
+                            <li><strong>Complete the student profile:</strong> Enter personal, residential, educational, institutional, and parental/guardian information.</li>
+                            <li><strong>Upload supporting documents:</strong> Identify required documents and attach files in supported formats and sizes.</li>
+                            <li><strong>Submit a funding application:</strong> Select scholarship and/or loan options, provide guarantor and payment details, review, and submit.</li>
+                            <li><strong>Track application progress:</strong> Check processing updates and receive a PDF confirmation copy.</li>
+                            <li><strong>Manage existing funding (continuing students):</strong> View allocation and disbursement records, check requirements, reapply, or submit appeals.</li>
+                        </ol>
+                    </div>
+
+                    <div class="doc-block">
+                        <h3>Problems Identified in the Current System (P1–P11)</h3>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Problem / Barrier</th>
+                                        <th>Impact on Students</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>P1</strong></td><td>Complex, multi-stage application process</td><td>Students lose track of overall steps and what remains to be completed.</td></tr>
+                                    <tr><td><strong>P2</strong></td><td>Extensive information requirements</td><td>Long forms covering personal, school, and family data cause cognitive overload.</td></tr>
+                                    <tr><td><strong>P3</strong></td><td>Unclear document preparation and upload rules</td><td>Confusion over exact documents, file formats, and size limits leads to upload failures.</td></tr>
+                                    <tr><td><strong>P4</strong></td><td>Poor mobile interface usability</td><td>Small controls and dense layouts make completion difficult on smartphones.</td></tr>
+                                    <tr><td><strong>P5</strong></td><td>Technical funding terminology</td><td>Unexplained terms make eligibility and form instructions hard to understand.</td></tr>
+                                    <tr><td><strong>P6</strong></td><td>Limited feedback after actions</td><td>Students are unsure whether entries saved, files uploaded, or forms submitted.</td></tr>
+                                    <tr><td><strong>P7</strong></td><td>Account registration and verification locks</td><td>Expiring activation links or missed emails leave an ID locked as "already registered".</td></tr>
+                                    <tr><td><strong>P8</strong></td><td>Session interruptions and raw errors</td><td>Network drops or vague "service unavailable" messages force restarts without recovery guidance.</td></tr>
+                                    <tr><td><strong>P9</strong></td><td>Contradictory status messages</td><td>Warning alerts appear alongside "profile complete" banners, reducing trust.</td></tr>
+                                    <tr><td><strong>P10</strong></td><td>Misleading decorative visuals</td><td>Coloured decorative bars can be mistaken for actual application progress indicators.</td></tr>
+                                    <tr><td><strong>P11</strong></td><td>Duplicate or obsolete menu items</td><td>Navigation clutter slows down task completion and confuses first-time users.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <a class="btn" href="#project-hef" data-page="project-hef">&larr; Back to Project Overview</a>
+                        <a class="btn btn-primary" href="#hef-alternatives" data-page="hef-alternatives">Next: Design Alternatives &rarr;</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VIEW 5: DESIGN ALTERNATIVES
+             ========================================================= -->
+        <div id="view-hef-alternatives" class="page-view" hidden>
+            <section class="page-hero" aria-labelledby="alternatives-page-title">
+                <div class="container">
+                    <p class="eyebrow">HEF Student Portal Redesign</p>
+                    <h1 id="alternatives-page-title">Design Alternatives</h1>
+                    <p class="lead">
+                        We explored three distinct ways to structure the student experience before selecting the strongest concept for prototyping.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="doc-block">
+                        <div class="meta">
+                            <span class="status status-selected">Selected Concept (28 / 30)</span>
+                        </div>
+                        <h3>Alternative 2: Guided Task-Based Design</h3>
+                        <p>
+                            <strong>Core Idea:</strong> Organizes the portal around the student's specific task (first-time application vs. continuing funding management). Long forms are broken into short steps of 4–6 related fields with an upfront document checklist, a clickable progress indicator, inline error guidance, automatic draft saving, and a pre-submission review screen.
+                        </p>
+                        <h4>Enhancements Incorporated from Alternatives 1 &amp; 3</h4>
+                        <ul>
+                            <li><strong>Home status summary:</strong> Shows current application stage, missing documents, and disbursement status immediately upon sign-in.</li>
+                            <li><strong>Quick shortcuts for returning users:</strong> Direct one-tap access to resume an incomplete application or check disbursement updates.</li>
+                            <li><strong>Plain-language status explanations:</strong> Explains what statuses such as "Pending" mean and what action (if any) the student needs to take.</li>
+                            <li><strong>Visible Help &amp; Support route:</strong> Provides an accessible path to report or resolve incorrect funding records.</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-grid">
+                        <article class="project-card">
+                            <div class="meta">
+                                <span class="tag">Score: 19 / 30</span>
+                            </div>
+                            <h3>Alternative 1: Dashboard-Centred Design</h3>
+                            <p>
+                                Organizes the interface around summary cards and notifications on a single dashboard. While effective for checking status at a glance, card overload creates heavy scrolling on mobile phones and leaves complex multi-stage forms unguided.
+                            </p>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="meta">
+                                <span class="tag">Score: 22 / 30</span>
+                            </div>
+                            <h3>Alternative 3: Service-Centred Navigation</h3>
+                            <p>
+                                Provides all users with one fixed five-section menu (<em>Applications, Funding Information, Loan Management, Notifications, Help &amp; Support</em>). Consistent across cohorts, but service labels can confuse novices and tasks span multiple sections.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="card-footer">
+                        <a class="btn" href="#project-hef" data-page="project-hef">&larr; Back to Project Overview</a>
+                        <a class="btn btn-primary" href="#hef-slides" data-page="hef-slides">Next: Presentation Slides &rarr;</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VIEW 6: PRESENTATION SLIDES (hef-portal.pptx in browser)
+             ========================================================= -->
+        <div id="view-hef-slides" class="page-view" hidden>
+            <section class="page-hero" aria-labelledby="slides-page-title">
+                <div class="container">
+                    <p class="eyebrow">HEF Student Portal Redesign</p>
+                    <h1 id="slides-page-title">Presentation Slides</h1>
+                    <p class="lead">
+                        Browse the project presentation slides directly below or download the PowerPoint file.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="slides-viewer-title">
+                <div class="container">
+                    <div class="ppt-viewer-card">
+                        <div class="ppt-viewer-header">
+                            <h3 id="slides-viewer-title">HEF Student Portal Redesign Deck</h3>
+                            <span class="tag">hef-portal.pptx</span>
+                        </div>
+
+                        <div class="ppt-frame-wrap">
+                            <iframe
+                                id="ppt-embed-frame"
+                                title="HEF Student Portal Redesign PowerPoint Presentation"
+                                loading="lazy"
+                                allowfullscreen>
+                            </iframe>
+
+                            <div id="ppt-local-fallback" class="ppt-local-fallback">
+                                <p>
+                                    You are currently viewing this page from a local file path. Once pushed to GitHub Pages, the slides render interactively right inside this window—or you can open <code>hef-portal.pptx</code> directly below.
+                                </p>
+                                <a class="btn btn-primary" href="hef-portal.pptx">Open hef-portal.pptx</a>
+                            </div>
+                        </div>
+
+                        <div class="ppt-actions">
+                            <a class="btn btn-primary" href="hef-portal.pptx" download="hef-portal.pptx">Download Presentation (.pptx)</a>
+                            <a id="ppt-fullscreen-link" class="btn" href="hef-portal.pptx" target="_blank" rel="noopener">Open Fullscreen in New Tab</a>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <a class="btn" href="#project-hef" data-page="project-hef">&larr; Back to Project Overview</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VIEW 7: TEAM
              ========================================================= -->
         <div id="view-team" class="page-view" hidden>
             <section class="page-hero" aria-labelledby="team-title">
@@ -544,7 +853,7 @@
                     <h1 id="team-title">The team behind Servora Technologies</h1>
                     <p class="lead">
                         We are a multidisciplinary group covering research, interaction design, technology, and evaluation.
-                        Our current project is the <a href="#projects" data-page="projects">HEF Student Portal Redesign</a>.
+                        Our current project is the <a href="#project-hef" data-page="project-hef">HEF Student Portal Redesign</a>.
                     </p>
                 </div>
             </section>
@@ -602,54 +911,6 @@
             </section>
         </div>
 
-        <!-- =========================================================
-             VIEW 4: HEF Project Slides Only (hef-portal.pptx)
-             ========================================================= -->
-        <div id="view-project-hef" class="page-view" hidden>
-            <section class="page-hero" aria-labelledby="hef-project-title">
-                <div class="container">
-                    <p class="eyebrow">Project presentation</p>
-                    <h1 id="hef-project-title">HEF Student Portal Redesign</h1>
-                    <p class="lead">
-                        Presentation slides for the Higher Education Financing (HEF) Student Portal Redesign.
-                    </p>
-                </div>
-            </section>
-
-            <section class="section" aria-labelledby="slides-viewer-title">
-                <div class="container">
-                    <div class="ppt-viewer-card">
-                        <div class="ppt-viewer-header">
-                            <h3 id="slides-viewer-title">HEF Student Portal Redesign Slides</h3>
-                            <span class="tag">hef-portal.pptx</span>
-                        </div>
-
-                        <div class="ppt-frame-wrap">
-                            <iframe
-                                id="ppt-embed-frame"
-                                title="HEF Student Portal Redesign PowerPoint Presentation"
-                                loading="lazy">
-                            </iframe>
-
-                            <div id="ppt-local-fallback" class="ppt-local-fallback">
-                                <p>You are viewing this page locally. Open or download the PowerPoint presentation directly below, or push to GitHub Pages to view slides inside the browser frame.</p>
-                                <a class="btn btn-primary" href="hef-portal.pptx">Open hef-portal.pptx</a>
-                            </div>
-                        </div>
-
-                        <div class="ppt-actions">
-                            <a class="btn btn-primary" href="hef-portal.pptx" download="hef-portal.pptx">Download Presentation (.pptx)</a>
-                            <a id="ppt-fullscreen-link" class="btn" href="hef-portal.pptx" target="_blank" rel="noopener">View Fullscreen Slides</a>
-                        </div>
-                    </div>
-
-                    <div class="card-footer">
-                        <a class="btn" href="#projects" data-page="projects">&larr; Back to Projects</a>
-                    </div>
-                </div>
-            </section>
-        </div>
-
     </main>
 
     <!-- FOOTER -->
@@ -665,9 +926,14 @@
             const titles = {
                 'home': 'Home | Servora Technologies',
                 'projects': 'Projects | Servora Technologies',
-                'team': 'Team | Servora Technologies',
-                'project-hef': 'HEF Student Portal Redesign | Servora Technologies'
+                'project-hef': 'HEF Student Portal Redesign | Servora Technologies',
+                'hef-problem': 'Problem Domain — HEF Student Portal Redesign | Servora Technologies',
+                'hef-alternatives': 'Design Alternatives — HEF Student Portal Redesign | Servora Technologies',
+                'hef-slides': 'Presentation Slides — HEF Student Portal Redesign | Servora Technologies',
+                'team': 'Team | Servora Technologies'
             };
+
+            const projectViews = ['project-hef', 'hef-problem', 'hef-alternatives', 'hef-slides'];
 
             const navToggle = document.querySelector('.nav-toggle');
             const primaryNav = document.getElementById('primary-nav');
@@ -723,11 +989,11 @@
                     view.hidden = (view.id !== 'view-' + pageKey);
                 });
 
-                if (pageKey === 'project-hef') {
+                if (pageKey === 'hef-slides') {
                     loadPresentation();
                 }
 
-                const navKey = (pageKey === 'project-hef') ? 'projects' : pageKey;
+                const navKey = projectViews.includes(pageKey) ? 'projects' : pageKey;
                 document.querySelectorAll('.nav-list a[data-page]').forEach(link => {
                     if (link.dataset.page === navKey) {
                         link.setAttribute('aria-current', 'page');
