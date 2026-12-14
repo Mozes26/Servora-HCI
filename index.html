@@ -5,18 +5,443 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Servora Technologies designs and tests practical, user-centred digital services.">
     <title>Home | Servora Technologies</title>
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* =========================================================
+           Servora Technologies stylesheet
+           Palette taken from the clinic brand: teal #0A5E5C, mint #9FE3D8
+           ========================================================= */
+
+        :root{
+          --ink:#1b2b2a;
+          --muted:#4d6260;
+          --white:#ffffff;
+          --teal-900:#073b3a;
+          --teal-700:#0a5e5c;
+          --teal-600:#0d7370;
+          --mint-300:#9fe3d8;
+          --mint-100:#d7f0eb;
+          --mint-50:#f1f9f7;
+          --line:#cfe3e0;
+          --amber-bg:#fbefd2;
+          --amber-ink:#6b4a0f;
+          --serif:Georgia,"Times New Roman",Times,serif;
+          --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+        }
+
+        *{box-sizing:border-box}
+
+        html,body{
+          max-width:100%;
+          overflow-x:hidden;
+        }
+
+        body{
+          margin:0;
+          font-family:var(--serif);
+          font-size:1.05rem;
+          line-height:1.7;
+          color:var(--ink);
+          background:var(--white);
+          min-height:100vh;
+          display:flex;
+          flex-direction:column;
+        }
+        main{flex:1}
+
+        a{color:var(--teal-700);text-decoration-thickness:1px;text-underline-offset:3px}
+        a:hover{color:var(--teal-900)}
+        :focus-visible{outline:3px solid var(--teal-600);outline-offset:2px}
+
+        .container{max-width:1080px;margin:0 auto;padding:0 1.25rem;width:100%}
+
+        /* Accessibility helpers */
+        .skip-link{
+          position:absolute;left:-9999px;top:0;z-index:100;
+          background:var(--white);color:var(--ink);padding:.6rem 1rem;
+        }
+        .skip-link:focus{left:1rem;top:1rem}
+        .visually-hidden{
+          position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+          overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+        }
+
+        /* View switching utility */
+        .page-view[hidden]{display:none}
+
+        /* ---------- Header & Mobile/Tablet Dropdown ---------- */
+        .site-header{
+          background:var(--teal-700);
+          color:var(--white);
+          position:relative;
+          z-index:40;
+        }
+        .header-inner{
+          display:flex;align-items:center;justify-content:space-between;
+          gap:1rem;padding:.9rem 0;
+        }
+        .brand{
+          display:flex;align-items:center;gap:.7rem;
+          color:var(--white);text-decoration:none;
+        }
+        .brand:hover{color:var(--white)}
+        .brand-mark{width:42px;height:42px;flex-shrink:0}
+        .brand-text{display:flex;flex-direction:column;line-height:1.15}
+        .brand-text strong{font-size:1.2rem;font-weight:700}
+        .brand-text span{font-family:var(--sans);font-size:.85rem;opacity:.9}
+
+        .nav-toggle{
+          display:none;
+          align-items:center;justify-content:center;
+          width:44px;height:44px;
+          padding:0;
+          background:transparent;
+          border:1.5px solid rgba(255,255,255,.35);
+          border-radius:6px;
+          color:var(--white);
+          cursor:pointer;
+          flex-shrink:0;
+        }
+        .nav-toggle:hover{background:var(--teal-600)}
+        .hamburger-lines{
+          display:flex;flex-direction:column;justify-content:space-between;
+          width:22px;height:16px;
+        }
+        .hamburger-lines span{
+          display:block;width:100%;height:2.5px;
+          background:var(--white);border-radius:2px;
+          transition:transform .2s ease, opacity .2s ease;
+          transform-origin:center;
+        }
+        .nav-toggle[aria-expanded="true"] .hamburger-lines span:nth-child(1){
+          transform:translateY(6.75px) rotate(45deg);
+        }
+        .nav-toggle[aria-expanded="true"] .hamburger-lines span:nth-child(2){
+          opacity:0;
+        }
+        .nav-toggle[aria-expanded="true"] .hamburger-lines span:nth-child(3){
+          transform:translateY(-6.75px) rotate(-45deg);
+        }
+
+        .nav-list{
+          list-style:none;display:flex;align-items:center;gap:.25rem;margin:0;padding:0;
+        }
+        .nav-list a{
+          display:inline-block;padding:.5rem .9rem;
+          color:var(--white);text-decoration:none;
+          font-family:var(--sans);font-size:.95rem;
+          border-radius:4px;
+        }
+        .nav-list a:hover{background:var(--teal-600);color:var(--white)}
+        .nav-list a[aria-current="page"]{
+          background:var(--mint-300);color:var(--teal-900);font-weight:700;
+        }
+
+        /* ---------- Page hero ---------- */
+        .page-hero{
+          background:var(--white);
+          padding:2.75rem 0 2.15rem;
+          border-bottom:1px solid var(--line);
+        }
+
+        .eyebrow{
+          margin:0 0 .4rem;
+          font-family:var(--sans);font-size:.9rem;font-weight:600;
+          color:var(--teal-600);
+        }
+        h1{
+          margin:0 0 1rem;font-size:clamp(1.75rem, 3.8vw, 2.3rem);line-height:1.2;
+          font-weight:700;color:var(--teal-900);
+        }
+        .lead{
+          margin:0;max-width:680px;font-size:clamp(1rem, 2.2vw, 1.12rem);color:var(--muted);
+        }
+
+        /* ---------- Sections ---------- */
+        .section{padding:3rem 0;background:var(--white)}
+        .page-view > section:nth-child(even){background:var(--mint-50)}
+
+        h2:not(.visually-hidden){
+          margin:0 0 1.5rem;
+          font-size:clamp(1.35rem, 3vw, 1.6rem);line-height:1.3;font-weight:700;color:var(--teal-900);
+        }
+        h3{
+          margin:0 0 .45rem;font-size:1.22rem;line-height:1.3;
+          font-weight:700;color:var(--teal-900);
+        }
+
+        /* ---------- Project cards ---------- */
+        .project-grid{
+          display:grid;
+          grid-template-columns:repeat(auto-fit,minmax(min(100%, 270px),1fr));
+          gap:1.25rem;
+        }
+        .project-card{
+          display:flex;flex-direction:column;
+          background:var(--white);
+          border:1px solid var(--line);
+          border-radius:6px;
+          padding:1.5rem 1.6rem;
+        }
+        .project-card p{margin:0 0 .75rem;color:var(--muted)}
+        .project-card > p:last-of-type{margin-bottom:0}
+
+        .meta{
+          display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;
+          margin-bottom:.85rem;
+        }
+        .tag{
+          font-family:var(--sans);font-size:.8rem;
+          padding:.15rem .55rem;border-radius:3px;
+          background:var(--mint-100);color:var(--teal-900);
+        }
+        .status{
+          font-family:var(--sans);font-size:.8rem;font-weight:600;
+          padding:.15rem .55rem;border-radius:3px;
+        }
+        .status-progress{background:var(--amber-bg);color:var(--amber-ink)}
+        .status-complete{background:#dcefe0;color:#245c2a}
+        .status-planned{background:#eceff1;color:#3d4a50}
+
+        .card-footer{
+          display:flex;flex-wrap:wrap;gap:.65rem;
+          margin-top:auto;padding-top:1.1rem;
+        }
+
+        /* ---------- Embedded Presentation Viewer ---------- */
+        .ppt-viewer-card{
+          background:var(--white);
+          border:1px solid var(--line);
+          border-radius:6px;
+          padding:1.5rem 1.6rem;
+          margin-bottom:2rem;
+        }
+        .ppt-viewer-header{
+          display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+          gap:.75rem;margin-bottom:1rem;
+        }
+        .ppt-viewer-header h3{margin:0}
+        .ppt-frame-wrap{
+          position:relative;
+          width:100%;
+          aspect-ratio:16 / 9;
+          min-height:320px;
+          max-height:580px;
+          background:var(--mint-50);
+          border:1px solid var(--line);
+          border-radius:5px;
+          overflow:hidden;
+        }
+        .ppt-frame-wrap iframe{
+          width:100%;
+          height:100%;
+          border:0;
+          display:block;
+        }
+        .ppt-actions{
+          display:flex;flex-wrap:wrap;gap:.65rem;
+          margin-top:1rem;
+        }
+        .ppt-helper{
+          margin:.75rem 0 0;
+          font-family:var(--sans);
+          font-size:.88rem;
+          color:var(--muted);
+        }
+
+        /* ---------- Document & Progress Tabs ---------- */
+        .tab-bar{
+          display:flex;flex-wrap:wrap;gap:.5rem;
+          margin:0 0 1.75rem;padding:0 0 1rem;
+          border-bottom:1px solid var(--line);
+        }
+        .tab-btn{
+          padding:.55rem 1rem;border-radius:4px;
+          font-family:var(--sans);font-size:.92rem;font-weight:600;
+          color:var(--teal-700);background:var(--white);
+          border:1.5px solid var(--line);cursor:pointer;
+          min-height:44px;
+        }
+        .tab-btn:hover{background:var(--mint-50);border-color:var(--teal-600)}
+        .tab-btn[aria-selected="true"]{
+          background:var(--teal-700);color:var(--white);border-color:var(--teal-700);
+        }
+        .doc-panel[hidden]{display:none}
+        .doc-block{
+          background:var(--white);
+          border:1px solid var(--line);
+          border-radius:6px;
+          padding:1.6rem 1.7rem;
+          margin-bottom:1.5rem;
+        }
+        .doc-block h3{
+          margin:0 0 .85rem;font-size:1.28rem;color:var(--teal-900);
+          border-bottom:1px solid var(--line);padding-bottom:.45rem;
+        }
+        .doc-block h4{
+          margin:1.35rem 0 .55rem;font-family:var(--sans);
+          font-size:1.02rem;font-weight:700;color:var(--teal-700);
+        }
+        .doc-block p{margin:0 0 .85rem;color:var(--ink)}
+        .doc-block ul,.doc-block ol{margin:0 0 1rem;padding-left:1.35rem;color:var(--ink)}
+        .doc-block li{margin-bottom:.4rem}
+        .table-wrap{
+          width:100%;max-width:100%;overflow-x:auto;
+          -webkit-overflow-scrolling:touch;
+          margin:1rem 0 1.25rem;border:1px solid var(--line);border-radius:5px;
+        }
+        .data-table{
+          width:100%;border-collapse:collapse;
+          font-family:var(--sans);font-size:.9rem;line-height:1.5;
+        }
+        .data-table th{
+          background:var(--teal-700);color:var(--white);
+          text-align:left;padding:.65rem .8rem;font-weight:600;
+        }
+        .data-table td{
+          padding:.6rem .8rem;border-top:1px solid var(--line);
+          vertical-align:top;color:var(--ink);
+        }
+        .data-table tr:nth-child(even) td{background:var(--mint-50)}
+        .callout{
+          background:var(--mint-50);border-left:4px solid var(--teal-700);
+          padding:1rem 1.25rem;border-radius:0 5px 5px 0;margin:1rem 0;
+        }
+        .alt-subnav{
+          display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.25rem;
+        }
+        .alt-pill{
+          padding:.5rem .9rem;border-radius:4px;
+          font-family:var(--sans);font-size:.88rem;font-weight:600;
+          background:var(--mint-50);color:var(--teal-900);
+          border:1px solid var(--line);cursor:pointer;
+          min-height:44px;
+        }
+        .alt-pill[aria-selected="true"]{
+          background:var(--teal-900);color:var(--white);border-color:var(--teal-900);
+        }
+        .alt-view[hidden]{display:none}
+
+        /* ---------- Buttons ---------- */
+        .btn{
+          display:inline-flex;align-items:center;justify-content:center;
+          min-height:44px;
+          padding:.55rem 1.15rem;border-radius:4px;
+          font-family:var(--sans);font-size:.95rem;font-weight:600;
+          text-decoration:none;
+          color:var(--teal-700);background:var(--white);
+          border:1.5px solid var(--teal-700);
+        }
+        .btn:hover{background:var(--mint-100);color:var(--teal-900)}
+        .btn-primary{background:var(--teal-700);color:var(--white)}
+        .btn-primary:hover{background:var(--teal-900);border-color:var(--teal-900);color:var(--white)}
+
+        .note{
+          margin:2rem 0 0;
+          font-family:var(--sans);font-size:.95rem;color:var(--muted);
+        }
+
+        /* ---------- Team ---------- */
+        .team-grid{
+          display:grid;
+          grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px),1fr));
+          gap:1.25rem;
+        }
+        .member{
+          background:var(--white);
+          border:1px solid var(--line);
+          border-radius:6px;
+          padding:1.6rem 1.5rem;
+        }
+        .avatar{
+          display:flex;align-items:center;justify-content:center;
+          width:56px;height:56px;margin-bottom:1rem;
+          border-radius:8px;
+          background:var(--mint-300);color:var(--teal-900);
+          font-family:var(--sans);font-size:1.05rem;font-weight:700;
+        }
+        .member h3{margin-bottom:.15rem}
+        .role{
+          margin:0 0 .75rem;
+          font-family:var(--sans);font-size:.92rem;font-weight:600;
+          color:var(--teal-600);
+        }
+        .member p{margin:0 0 1rem;font-size:.98rem;color:var(--muted)}
+        .member-links{
+          display:flex;flex-wrap:wrap;gap:1.1rem;
+          padding-top:.8rem;border-top:1px solid var(--line);
+          font-family:var(--sans);font-size:.92rem;
+        }
+
+        /* ---------- Footer ---------- */
+        .site-footer{
+          background:var(--teal-900);color:var(--mint-100);
+          padding:1.5rem 0;
+          font-family:var(--sans);font-size:.92rem;
+        }
+        .site-footer a{color:var(--white)}
+        .site-footer a:hover{color:var(--mint-300)}
+        .site-footer p{margin:0}
+        .footer-inner{
+          display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;
+        }
+
+        /* ---------- Responsive: Mobile & Tablet Dropdown (<= 900px) ---------- */
+        @media (max-width:900px){
+          .nav-toggle{
+            display:inline-flex;
+          }
+          .site-nav{
+            position:absolute;
+            top:100%;
+            left:0;
+            right:0;
+            background:var(--teal-900);
+            border-top:1px solid rgba(255,255,255,.15);
+            box-shadow:0 10px 24px rgba(7,59,58,.24);
+            display:none;
+          }
+          .site-nav.is-open{
+            display:block;
+          }
+          .nav-list{
+            flex-direction:column;
+            align-items:stretch;
+            gap:.35rem;
+            max-width:1080px;
+            margin:0 auto;
+            padding:.85rem 1.25rem 1.1rem;
+          }
+          .nav-list a{
+            display:block;
+            width:100%;
+            padding:.75rem 1rem;
+            font-size:1rem;
+            border-radius:6px;
+          }
+        }
+
+        @media (max-width:640px){
+          .container{padding:0 1rem}
+          .page-hero{padding:2rem 0 1.65rem}
+          .section{padding:2rem 0}
+          .footer-inner{flex-direction:column;text-align:center}
+          .project-card,.member,.doc-block,.ppt-viewer-card{padding:1.2rem}
+          .tab-btn,.alt-pill{width:100%;text-align:left}
+        }
+
+        @media (prefers-reduced-motion:reduce){
+          *{transition:none!important}
+        }
+    </style>
 </head>
 <body id="top">
 
-
     <a class="skip-link" href="#main">Skip to main content</a>
-
 
     <!-- HEADER -->
     <header class="site-header">
         <div class="container header-inner">
-            <a href="index.html" class="brand" aria-label="Servora Technologies, home">
+            <a href="index.html" data-page="home" class="brand" aria-label="Servora Technologies, home">
                 <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
                     <rect width="40" height="40" rx="10" fill="#0A5E5C"/>
                     <path d="M9 24 C13 14, 17 14, 20 20 S27 26, 31 16" fill="none" stroke="#9FE3D8" stroke-width="3" stroke-linecap="round"/>
@@ -26,114 +451,630 @@
                     <span>Technologies</span>
                 </span>
             </a>
-            <nav aria-label="Main navigation">
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+                <span class="hamburger-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+
+            <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
                 <ul class="nav-list">
-                    <li><a href="index.html" aria-current="page">Home</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="team.html">Team</a></li>
+                    <li><a href="index.html" data-page="home" aria-current="page">Home</a></li>
+                    <li><a href="projects.html" data-page="projects">Projects</a></li>
+                    <li><a href="team.html" data-page="team">Team</a></li>
                     <li><a href="mailto:[company-email]">Contact</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-
     <main id="main">
 
-
-        <!-- HERO -->
-        <section class="page-hero" aria-labelledby="home-title">
-            <div class="container">
-                <p class="eyebrow">Digital services, designed with people</p>
-                <h1 id="home-title">Servora Technologies</h1>
-                <p class="lead">
-                    We design and test practical digital services that people can understand, use and trust.
-                    Our work starts with the people who will use a service and ends with evidence that it works for them.
-                </p>
-            </div>
-        </section>
-
-
-        <!-- WHAT WE DO -->
-        <section class="section" aria-labelledby="services-title">
-            <div class="container">
-                <h2 id="services-title">What we do</h2>
-
-                <div class="project-grid">
-                    <article class="project-card">
-                        <h3>Research</h3>
-                        <p>We study how people really use a service, where they struggle, and what they need from it.</p>
-                    </article>
-
-                    <article class="project-card">
-                        <h3>Design</h3>
-                        <p>We develop clear, accessible interfaces and test alternative designs before choosing one to build.</p>
-                    </article>
-
-                    <article class="project-card">
-                        <h3>Evaluation</h3>
-                        <p>We test prototypes with real users, check accessibility against WCAG 2.2, and report what we find.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- CURRENT PROJECT -->
-        <section class="section" aria-labelledby="current-title">
-            <div class="container">
-                <h2 id="current-title">Current project</h2>
-
-                <article class="project-card">
-                    <div class="meta">
-                        <span class="tag">Government</span>
-                        <span class="tag">Higher education</span>
-                        <span class="status status-progress">In progress</span>
-                    </div>
-                    <h3><a href="projects.html">HEF Student Portal Redesign</a></h3>
-                    <p>
-                        A redesign of the student-facing interface of the Higher Education Financing (HEF) Student Portal in Kenya,
-                        focused on helping first-time applicants complete an application on a smartphone.
+        <!-- =========================================================
+             VIEW 1: index.html (Home)
+             ========================================================= -->
+        <div id="view-home" class="page-view">
+            <!-- HERO -->
+            <section class="page-hero" aria-labelledby="home-title">
+                <div class="container">
+                    <p class="eyebrow">Digital services, designed with people</p>
+                    <h1 id="home-title">Servora Technologies</h1>
+                    <p class="lead">
+                        We design and test practical digital services that people can understand, use and trust.
+                        Our work starts with the people who will use a service and ends with evidence that it works for them.
                     </p>
-                    <div class="card-footer">
-                        <a class="btn btn-primary" href="projects.html">View all projects</a>
+                </div>
+            </section>
+
+            <!-- WHAT WE DO -->
+            <section class="section" aria-labelledby="services-title">
+                <div class="container">
+                    <h2 id="services-title">What we do</h2>
+
+                    <div class="project-grid">
+                        <article class="project-card">
+                            <h3>Research</h3>
+                            <p>We study how people really use a service, where they struggle, and what they need from it.</p>
+                        </article>
+
+                        <article class="project-card">
+                            <h3>Design</h3>
+                            <p>We develop clear, accessible interfaces and test alternative designs before choosing one to build.</p>
+                        </article>
+
+                        <article class="project-card">
+                            <h3>Evaluation</h3>
+                            <p>We test prototypes with real users, check accessibility against WCAG 2.2, and report what we find.</p>
+                        </article>
                     </div>
-                </article>
-            </div>
-        </section>
+                </div>
+            </section>
 
-
-        <!-- EXPLORE -->
-        <section class="section" aria-labelledby="explore-title">
-            <div class="container">
-                <h2 id="explore-title">Explore</h2>
-
-                <div class="project-grid">
-                    <article class="project-card">
-                        <h3><a href="projects.html">Projects</a></h3>
-                        <p>See our current work, its stages and the deliverables produced so far.</p>
-                    </article>
+            <!-- CURRENT PROJECT -->
+            <section class="section" aria-labelledby="current-title">
+                <div class="container">
+                    <h2 id="current-title">Current project</h2>
 
                     <article class="project-card">
-                        <h3><a href="team.html">Team</a></h3>
-                        <p>Meet the people behind Servora Technologies and the areas each of them leads.</p>
+                        <div class="meta">
+                            <span class="status status-progress">In progress</span>
+                        </div>
+                        <h3>HEF Student Portal Redesign</h3>
+                        <p>
+                            A redesign of the student-facing interface of the Higher Education Financing (HEF) Student Portal in Kenya,
+                            focused on helping first-time and continuing students complete applications and track funding across smartphones, tablets, and computers.
+                        </p>
+                        <div class="card-footer">
+                            <a class="btn btn-primary" href="projects.html" data-page="projects">View all projects</a>
+                        </div>
                     </article>
                 </div>
-            </div>
-        </section>
+            </section>
 
+            <!-- EXPLORE -->
+            <section class="section" aria-labelledby="explore-title">
+                <div class="container">
+                    <h2 id="explore-title">Explore</h2>
+
+                    <div class="project-grid">
+                        <article class="project-card">
+                            <h3>Projects</h3>
+                            <p>See our current work, its stages and the deliverables produced so far.</p>
+                            <div class="card-footer">
+                                <a class="btn" href="projects.html" data-page="projects">View projects</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <h3>Team</h3>
+                            <p>Meet the people behind Servora Technologies and the areas each of them leads.</p>
+                            <div class="card-footer">
+                                <a class="btn" href="team.html" data-page="team">Meet the team</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VIEW 2: projects.html (Projects)
+             ========================================================= -->
+        <div id="view-projects" class="page-view" hidden>
+            <!-- PAGE HEADER -->
+            <section class="page-hero" aria-labelledby="projects-title">
+                <div class="container">
+                    <p class="eyebrow">Our work</p>
+                    <h1 id="projects-title">Projects</h1>
+                    <p class="lead">
+                        Each project follows the full design cycle, from problem discovery to evaluated prototype.
+                        Select a project to view its presentation slides, research, requirements, design alternatives, and progress.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PROJECT LIST -->
+            <section class="section" aria-labelledby="list-title">
+                <div class="container">
+                    <h2 id="list-title" class="visually-hidden">Project list</h2>
+
+                    <div class="project-grid">
+                        <article class="project-card">
+                            <div class="meta">
+                                <span class="status status-progress">In progress</span>
+                                <span class="tag">Version 2 Slides Ready</span>
+                            </div>
+                            <h3>HEF Student Portal Redesign</h3>
+                            <p>
+                                Redesigning the student-facing interface of the Higher Education Financing (HEF) Student Portal in Kenya,
+                                so that first-time and continuing students can register, understand the requirements, complete an application
+                                across smartphones, tablets, and computers, and track their funding status.
+                            </p>
+                            <p>
+                                Current stage: problem investigation (Part 2) and three design alternatives (Part 3, Version 2) have been documented,
+                                with <strong>Alternative 2: Guided Task-Based Design</strong> selected for prototyping.
+                            </p>
+                            <p>
+                                This is an academic project focused on interface design. It does not change eligibility rules,
+                                funding decisions or government systems, and prototypes use fictional data only.
+                            </p>
+                            <div class="card-footer">
+                                <a class="btn btn-primary" href="project-hef.html" data-page="project-hef">Open project</a>
+                                <a class="btn" href="hef-portal.pptx" target="_blank" rel="noopener">Open slides (.pptx)</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p class="note">More projects will be added here as Servora Technologies takes on new work.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VIEW 3: team.html (Team)
+             ========================================================= -->
+        <div id="view-team" class="page-view" hidden>
+            <!-- PAGE HEADER -->
+            <section class="page-hero" aria-labelledby="team-title">
+                <div class="container">
+                    <p class="eyebrow">Our people</p>
+                    <h1 id="team-title">The team behind Servora Technologies</h1>
+                    <p class="lead">
+                        We are a multidisciplinary group covering research, interaction design, technology, and evaluation.
+                        Our current project is the <a href="projects.html" data-page="projects">HEF Student Portal Redesign</a>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- TEAM GRID -->
+            <section class="section" aria-labelledby="members-title">
+                <div class="container">
+                    <h2 id="members-title" class="visually-hidden">Team members</h2>
+
+                    <div class="team-grid">
+                        <article class="member">
+                            <div class="avatar" aria-hidden="true">M1</div>
+                            <h3>[Member 1 Name]</h3>
+                            <p class="role">Lead HCI Researcher</p>
+                            <p>Leads the problem investigation, including the online feedback review, portal inspection, student interviews and task analysis.</p>
+                            <div class="member-links">
+                                <a href="mailto:[email1]">Email</a>
+                                <a href="[profile-link-1]">Profile</a>
+                            </div>
+                        </article>
+
+                        <article class="member">
+                            <div class="avatar" aria-hidden="true">M2</div>
+                            <h3>[Member 2 Name]</h3>
+                            <p class="role">UI/UX Designer and Prototyper</p>
+                            <p>Leads the design alternatives, wireframes, interactive prototype and visual design system.</p>
+                            <div class="member-links">
+                                <a href="mailto:[email2]">Email</a>
+                                <a href="[profile-link-2]">Portfolio</a>
+                            </div>
+                        </article>
+
+                        <article class="member">
+                            <div class="avatar" aria-hidden="true">M3</div>
+                            <h3>[Member 3 Name]</h3>
+                            <p class="role">Systems and Technology Architect</p>
+                            <p>Leads the technology review, prototype implementation and maintenance of this website.</p>
+                            <div class="member-links">
+                                <a href="mailto:[email3]">Email</a>
+                                <a href="[profile-link-3]">GitHub</a>
+                            </div>
+                        </article>
+
+                        <article class="member">
+                            <div class="avatar" aria-hidden="true">M4</div>
+                            <h3>[Member 4 Name]</h3>
+                            <p class="role">Usability Analyst and Ethics Lead</p>
+                            <p>Leads the evaluation plan, SUS questionnaire, accessibility audit and data protection review.</p>
+                            <div class="member-links">
+                                <a href="mailto:[email4]">Email</a>
+                                <a href="[profile-link-4]">Profile</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VIEW 4: project-hef.html (HEF Project Slides & Deliverables)
+             ========================================================= -->
+        <div id="view-project-hef" class="page-view" hidden>
+            <section class="page-hero" aria-labelledby="hef-project-title">
+                <div class="container">
+                    <p class="eyebrow">Project presentation &amp; deliverables</p>
+                    <h1 id="hef-project-title">HEF Student Portal Redesign</h1>
+                    <p class="lead">
+                        BIT 2305 Human Computer Interaction group project investigating and redesigning the student-facing interface
+                        of Kenya's Higher Education Financing (HEF) Student Portal across smartphones, tablets, and desktop computers.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="progress-heading">
+                <div class="container">
+                    <h2 id="progress-heading">Project Presentation &amp; Documentation</h2>
+
+                    <!-- EMBEDDED POWERPOINT SLIDE VIEWER (hef-portal.pptx) -->
+                    <div class="ppt-viewer-card" aria-labelledby="slides-viewer-title">
+                        <div class="ppt-viewer-header">
+                            <h3 id="slides-viewer-title">Project Slide Deck (Parts 2 &amp; 3 — Version 2)</h3>
+                            <span class="tag">11 Slides &bull; hef-portal.pptx</span>
+                        </div>
+
+                        <div class="ppt-frame-wrap">
+                            <!-- Replace YOUR-USERNAME below with your GitHub username so GitHub Pages renders the live slides -->
+                            <iframe
+                                src="https://view.officeapps.live.com/op/embed.aspx?src=https://YOUR-USERNAME.github.io/servora-hci/hef-portal.pptx"
+                                title="HEF Student Portal Redesign PowerPoint Presentation"
+                                loading="lazy">
+                            </iframe>
+                        </div>
+
+                        <div class="ppt-actions">
+                            <a class="btn btn-primary" href="hef-portal.pptx" target="_blank" rel="noopener">Open hef-portal.pptx</a>
+                            <a class="btn" href="hef-portal.pptx" download="hef-portal.pptx">Download Presentation (.pptx)</a>
+                            <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https://YOUR-USERNAME.github.io/servora-hci/hef-portal.pptx" target="_blank" rel="noopener">View Fullscreen Slides</a>
+                        </div>
+
+                        <p class="ppt-helper">
+                            Note: The interactive slide viewer above displays automatically once <code>hef-portal.pptx</code> is pushed to GitHub Pages.
+                            You can also open or download <code>hef-portal.pptx</code> directly using the buttons above.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Deliverable Tabs -->
+                    <div class="tab-bar" role="tablist" aria-label="Project deliverable sections">
+                        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Stage Overview (Parts 1–6)</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="part2">Part 2: Problem Domain</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="part3">Part 3: Design Alternatives</button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="part4">Part 4: Evaluation Criteria</button>
+                    </div>
+
+                    <!-- TAB 1: STAGE OVERVIEW -->
+                    <div id="panel-overview" class="doc-panel" role="tabpanel">
+                        <div class="project-grid">
+                            <article class="project-card">
+                                <div class="meta">
+                                    <span class="tag">Part 1</span>
+                                    <span class="status status-complete">Complete</span>
+                                </div>
+                                <h3>Project Website &amp; Team</h3>
+                                <p>Company identity for Servora Technologies, problem overview, multidisciplinary team structure, and deliverable links.</p>
+                            </article>
+
+                            <article class="project-card">
+                                <div class="meta">
+                                    <span class="tag">Part 2</span>
+                                    <span class="status status-complete">Documented (v2)</span>
+                                </div>
+                                <h3>Investigate the Problem Domain</h3>
+                                <p>Evidence-labelled investigation, 6 user tasks, domain glossary, 11 preliminary problems (P1–P11), 8 opportunities (O1–O8), 22 requirements (R01–R22), and 10 evaluation criteria.</p>
+                            </article>
+
+                            <article class="project-card">
+                                <div class="meta">
+                                    <span class="tag">Part 3</span>
+                                    <span class="status status-complete">Documented (v2)</span>
+                                </div>
+                                <h3>Design Alternatives</h3>
+                                <p>Three organising concepts compared (Dashboard-Centred, Guided Task-Based, Service-Centred Navigation) with Alternative 2 selected (28/30) and strengthened with status summaries &amp; shortcuts.</p>
+                            </article>
+
+                            <article class="project-card">
+                                <div class="meta">
+                                    <span class="tag">Part 4</span>
+                                    <span class="status status-progress">In progress</span>
+                                </div>
+                                <h3>System Prototype &amp; Evaluation Plan</h3>
+                                <p>Eight-screen storyboard covering first-time and continuing student tasks, success and error-recovery flows, and usability testing against the 5 most promising criteria.</p>
+                            </article>
+
+                            <article class="project-card">
+                                <div class="meta">
+                                    <span class="tag">Part 5</span>
+                                    <span class="status status-planned">Planned</span>
+                                </div>
+                                <h3>Evaluation</h3>
+                                <p>User testing results, SUS questionnaire scores (target &ge; 68), WCAG 2.2 AA accessibility audit findings, and evidence-backed interface revisions.</p>
+                            </article>
+
+                            <article class="project-card">
+                                <div class="meta">
+                                    <span class="tag">Part 6</span>
+                                    <span class="status status-planned">Planned</span>
+                                </div>
+                                <h3>Final Presentation</h3>
+                                <p>End-of-semester summary, prototype walkthrough, and key human-computer interaction findings.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: PART 2 INVESTIGATE THE PROBLEM DOMAIN -->
+                    <div id="panel-part2" class="doc-panel" role="tabpanel" hidden>
+                        <div class="doc-block">
+                            <h3>2.1 Introduction &amp; Scope</h3>
+                            <p>The Higher Education Financing (HEF) Student Portal is the online platform through which eligible students in Kenya apply for government scholarships and loans under the Student-Centred Funding Model. First-time applicants use it to register, complete their profiles, upload documents, and submit applications. Continuing students use it to track applications, view funding allocation and disbursement information, apply for subsequent funding, and submit review or appeal requests.</p>
+                            <p><strong>Scope:</strong> The project covers the student-facing interface only. It does not change funding policy, funding allocation procedures, or underlying government systems (including changes arising from the Tertiary Education Financing Authority, TEFA). The prototype focuses on first-time undergraduate applicants while serving continuing and TVET students through status and funding views.</p>
+
+                            <h4>2.3 Core User Tasks</h4>
+                            <ol>
+                                <li><strong>Register and activate an account:</strong> Create an account with identification details, email, and password; activate via emailed verification link.</li>
+                                <li><strong>Complete the student profile:</strong> Provide personal, residential, educational, institutional, and parental information.</li>
+                                <li><strong>Upload supporting documents:</strong> Identify required documents and upload them in accepted formats.</li>
+                                <li><strong>Submit a funding application:</strong> Select scholarship and/or loan, accept consent terms, add guarantor and payment details, review, and submit.</li>
+                                <li><strong>Track the application:</strong> Check processing status and receive a PDF copy of the submitted application by email.</li>
+                                <li><strong>Manage existing funding (continuing students):</strong> View allocation, disbursement, and loan status; check requirements; reapply or submit an appeal.</li>
+                            </ol>
+                        </div>
+
+                        <div class="doc-block">
+                            <h3>2.7 Existing System Assessment — 11 Preliminary Problems (P1–P11)</h3>
+                            <p><strong>Strengths to Preserve:</strong> Online paperless applications, central access to scholarship and loan services, digital uploads, status tracking, alternative channels for continuing students (HELB app and USSD <code>*642#</code>), and PDF email receipts.</p>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Potential Problem or Barrier</th>
+                                            <th>Possible Effect on Users</th>
+                                            <th>Evidence Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>P1</strong></td><td>Complex, multi-stage application process</td><td>Students may not understand the whole process or remaining steps.</td><td>Official process; hypothesis</td></tr>
+                                        <tr><td><strong>P2</strong></td><td>Extensive information requirements</td><td>Entering personal, educational, and parental details causes cognitive overload.</td><td>Official process; hypothesis</td></tr>
+                                        <tr><td><strong>P3</strong></td><td>Document preparation and uploading</td><td>Students may be unsure which documents, formats, or limits apply.</td><td>Hypothesis</td></tr>
+                                        <tr><td><strong>P4</strong></td><td>Mobile interface usability</td><td>Controls may be hard to see or tap on small screens.</td><td>Team observation</td></tr>
+                                        <tr><td><strong>P5</strong></td><td>Understanding instructions and terminology</td><td>Technical funding terms and requirements may be misunderstood.</td><td>Hypothesis</td></tr>
+                                        <tr><td><strong>P6</strong></td><td>Limited clarity of feedback</td><td>Students may not know whether data saved, a document uploaded, or an application submitted.</td><td>Team audit; hypothesis</td></tr>
+                                        <tr><td><strong>P7</strong></td><td>Account registration and verification</td><td>Expiring activation links or spam filtering can leave an ID locked as "already registered".</td><td>Team audit; public reports</td></tr>
+                                        <tr><td><strong>P8</strong></td><td>Interruptions and unexplained errors</td><td>Unstable connections interrupt forms; raw "service unavailable" messages give no next step.</td><td>Team audit; public reports</td></tr>
+                                        <tr><td><strong>P9</strong></td><td>Inconsistent or contradictory status messages</td><td>Warnings appear above "profile complete" banners, undermining trust.</td><td>Team audit</td></tr>
+                                        <tr><td><strong>P10</strong></td><td>Decorative visuals that look like progress</td><td>Coloured bars can be misread as progress meters.</td><td>Team audit</td></tr>
+                                        <tr><td><strong>P11</strong></td><td>Duplicate or obsolete menu items</td><td>Clutter slows navigation and weakens trust.</td><td>Team audit</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h4>2.9 Problem Statement</h4>
+                            <div class="callout">
+                                <p style="margin-bottom:0;"><strong>Problem Statement:</strong> Students seeking government scholarships and loans through the HEF Student Portal need a quick, understandable, and confident way to apply for funding and follow its progress. The current portal is inadequate because the application is long and multi-stage, instructions and document requirements may be unclear, feedback after actions is limited, status messages can contradict each other, and the interface may be difficult to use on mobile phones. First-time applicants need step-by-step guidance, while continuing students need a clear view of their funding status and available actions.</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-block">
+                            <h3>2.12 System Requirements (R01–R22)</h3>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Requirement</th>
+                                            <th>Class</th>
+                                            <th>Priority</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>R01</strong></td><td>Students can register and log in securely.</td><td>Functional</td><td>Must</td></tr>
+                                        <tr><td><strong>R02</strong></td><td>A dashboard gives access to services and funding information.</td><td>Functional</td><td>Must</td></tr>
+                                        <tr><td><strong>R03</strong></td><td>Forms are divided into sections completed one at a time (&le; 6 fields per screen).</td><td>Functional</td><td>Must</td></tr>
+                                        <tr><td><strong>R04</strong></td><td>Students can upload the required supporting documents.</td><td>Functional</td><td>Must</td></tr>
+                                        <tr><td><strong>R05</strong></td><td>A review stage appears before submission.</td><td>Functional</td><td>Must</td></tr>
+                                        <tr><td><strong>R06</strong></td><td>Clear confirmation follows a successful submission.</td><td>Functional</td><td>Must</td></tr>
+                                        <tr><td><strong>R07</strong></td><td>Students can view progress and status of applications.</td><td>Functional</td><td>Must</td></tr>
+                                        <tr><td><strong>R08</strong></td><td>Navigation, layouts, and instructions are clear and consistent.</td><td>Usability</td><td>Must</td></tr>
+                                        <tr><td><strong>R09</strong></td><td>Missing or wrong input is identified with correction guidance.</td><td>Usability</td><td>Must</td></tr>
+                                        <tr><td><strong>R10</strong></td><td>Progress indicators show completed and remaining sections.</td><td>Usability</td><td>Should</td></tr>
+                                        <tr><td><strong>R11</strong></td><td>The interface adapts to phones, tablets, and computers (down to 360 px).</td><td>Accessibility</td><td>Must</td></tr>
+                                        <tr><td><strong>R12</strong></td><td>Colour contrast (WCAG 2.2 AA), text size, and touch targets (&ge; 44 px) are sufficient.</td><td>Accessibility</td><td>Must</td></tr>
+                                        <tr><td><strong>R13</strong></td><td>Clear labels, screen-reader, and keyboard support are provided.</td><td>Accessibility</td><td>Should</td></tr>
+                                        <tr><td><strong>R14</strong></td><td>Only personal data needed for the activity is collected.</td><td>Data</td><td>Must</td></tr>
+                                        <tr><td><strong>R15</strong></td><td>Personal data is protected; collection and use are explained.</td><td>Ethical</td><td>Must</td></tr>
+                                        <tr><td><strong>R16</strong></td><td>Privacy and security measures apply at login and submission (visible sign-out, masked IDs).</td><td>Ethical</td><td>Must</td></tr>
+                                        <tr><td><strong>R17</strong></td><td>The interface works across devices and varying connectivity.</td><td>Contextual</td><td>Must</td></tr>
+                                        <tr><td><strong>R18</strong></td><td>Students can save incomplete applications and resume later.</td><td>Usability</td><td>Should</td></tr>
+                                        <tr><td><strong>R19</strong></td><td>Contextual help explains unfamiliar requirements and terms.</td><td>Usability</td><td>Should</td></tr>
+                                        <tr><td><strong>R20</strong></td><td>Reminders and notifications about important updates.</td><td>Functional</td><td>Could</td></tr>
+                                        <tr><td><strong>R21</strong></td><td>Human support is reachable from key screens, including a route to report a wrong status.</td><td>Functional</td><td>Must</td></tr>
+                                        <tr><td><strong>R22</strong></td><td>Status is the same wherever it is shown, with a last-updated time.</td><td>Usability</td><td>Must</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: PART 3 DESIGN ALTERNATIVES -->
+                    <div id="panel-part3" class="doc-panel" role="tabpanel" hidden>
+                        <div class="alt-subnav" role="tablist" aria-label="Design alternatives">
+                            <button type="button" class="alt-pill" role="tab" aria-selected="true" data-alt="alt2">Selected: Alt 2 — Guided Task-Based (28/30)</button>
+                            <button type="button" class="alt-pill" role="tab" aria-selected="false" data-alt="alt1">Alt 1 — Dashboard-Centred (19/30)</button>
+                            <button type="button" class="alt-pill" role="tab" aria-selected="false" data-alt="alt3">Alt 3 — Service-Centred Navigation (22/30)</button>
+                        </div>
+
+                        <!-- ALT 2 (SELECTED) -->
+                        <div id="alt-alt2" class="alt-view doc-block">
+                            <h3>Selected Alternative: Alternative 2 — Guided Task-Based Design (28 / 30)</h3>
+                            <p><strong>Organising Idea (Organised by Task):</strong> After signing in, students see the tasks matching their funding status. Each task is divided into short steps of 4–6 related fields, with an upfront requirements checklist, progress indicator, inline validation, automatic draft saving, and a review screen before submission.</p>
+                            <h4>Refinements Borrowed from Alternatives 1 &amp; 3</h4>
+                            <ul>
+                                <li><strong>Home screen status summary (from Alt. 1):</strong> Displays application status, outstanding requirements, funding allocation, and disbursement in one place.</li>
+                                <li><strong>Quick shortcuts (from Alt. 1 &amp; 3):</strong> Direct links to resume application, check status, and view disbursement for returning students.</li>
+                                <li><strong>Clickable progress indicator:</strong> Lets students revisit completed steps without tedious one-screen-at-a-time backtracking.</li>
+                                <li><strong>Pre-filled verified details:</strong> Eliminates repeated data entry for continuing students.</li>
+                                <li><strong>Plain-language status explanations (from Alt. 1):</strong> Explains what statuses like "Pending" mean and the student's next action.</li>
+                                <li><strong>Visible Help &amp; Support entry (from Alt. 3):</strong> Includes a clear route to report or correct wrong funding status records.</li>
+                            </ul>
+                        </div>
+
+                        <!-- ALT 1 -->
+                        <div id="alt-alt1" class="alt-view doc-block" hidden>
+                            <h3>Alternative 1: Dashboard-Centred Design (19 / 30)</h3>
+                            <p><strong>Organising Idea (Organised by Information):</strong> After login, the student lands on a personalised dashboard of summary cards, notifications, and quick actions tailored to first-time or continuing status.</p>
+                            <ul>
+                                <li><strong>Strengths:</strong> Central visibility of status and requirements; quick actions reduce steps for returning students; narrows Norman's Gulf of Evaluation.</li>
+                                <li><strong>Weaknesses:</strong> Card and alert overload causes long scrolling on phones; provides little guidance inside complex multi-stage forms (Gulf of Execution).</li>
+                            </ul>
+                        </div>
+
+                        <!-- ALT 3 -->
+                        <div id="alt-alt3" class="alt-view doc-block" hidden>
+                            <h3>Alternative 3: Service-Centred Navigation Design (22 / 30)</h3>
+                            <p><strong>Organising Idea (Organised by Service):</strong> All students share one common home screen with a progress summary and five clearly labelled service sections: <em>Applications, Funding Information, Loan Management, Notifications,</em> and <em>Help and Support</em>.</p>
+                            <ul>
+                                <li><strong>Strengths:</strong> Consistent structure across all students; direct service access without category-based menus; scalable for new services.</li>
+                                <li><strong>Weaknesses:</strong> Ambiguous labels (e.g., "Loan Management") can confuse novices; tasks span multiple sections; forms remain complex without step-by-step guidance.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: PART 4 EVALUATION CRITERIA -->
+                    <div id="panel-part4" class="doc-panel" role="tabpanel" hidden>
+                        <div class="doc-block">
+                            <h3>2.14 Ten Success Criteria &amp; Proposed Targets (Top 5 Marked ★)</h3>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Criterion</th>
+                                            <th>Possible Measurement</th>
+                                            <th>Proposed Target</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>1 ★</strong></td><td><strong>Task completion:</strong> can users finish key activities?</td><td>Percentage who complete assigned tasks.</td><td>90% or more unaided</td></tr>
+                                        <tr><td><strong>2 ★</strong></td><td><strong>Task efficiency:</strong> how quickly and easily?</td><td>Time on task and number of steps.</td><td>Set after a pilot run</td></tr>
+                                        <tr><td><strong>3</strong></td><td><strong>Ease of navigation:</strong> can users find services and sections?</td><td>Navigation errors; features located.</td><td>90% or more locate key features</td></tr>
+                                        <tr><td><strong>4 ★</strong></td><td><strong>Error prevention and recovery:</strong> are mistakes prevented or fixed?</td><td>Errors made; percentage corrected.</td><td>80% or more recover unaided</td></tr>
+                                        <tr><td><strong>5 ★</strong></td><td><strong>Clarity of feedback:</strong> do users understand outcomes?</td><td>Percentage who read messages correctly.</td><td>90% or more</td></tr>
+                                        <tr><td><strong>6 ★</strong></td><td><strong>Mobile usability:</strong> does it work on phones?</td><td>Task success by screen size.</td><td>No task fails only on a phone</td></tr>
+                                        <tr><td><strong>7</strong></td><td><strong>Accessibility:</strong> can users with different abilities operate it?</td><td>Contrast, scaling, keyboard &amp; screen-reader checks.</td><td>Pass WCAG 2.2 AA items tested</td></tr>
+                                        <tr><td><strong>8</strong></td><td><strong>User satisfaction:</strong> how do users feel?</td><td>SUS questionnaire, ratings, comments.</td><td>SUS of 68 or more</td></tr>
+                                        <tr><td><strong>9</strong></td><td><strong>Learnability:</strong> can first-time users begin without help?</td><td>Time to understand; help requests.</td><td>90% start unaided</td></tr>
+                                        <tr><td><strong>10</strong></td><td><strong>Information clarity:</strong> are instructions understood?</td><td>Correct reading of instructions.</td><td>90% or more</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <a class="btn" href="projects.html" data-page="projects">&larr; Back to Projects</a>
+                    </div>
+                </div>
+            </section>
+        </div>
 
     </main>
-
 
     <!-- FOOTER -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <p>&copy; 2026 Servora Technologies. All rights reserved.</p>
-            <p><a href="A:[company-email]">[company-email]</a></p>
+            <p><a href="mailto:[company-email]">[company-email]</a></p>
         </div>
     </footer>
 
+    <script>
+        (function () {
+            const titles = {
+                'home': 'Home | Servora Technologies',
+                'projects': 'Projects | Servora Technologies',
+                'team': 'Team | Servora Technologies',
+                'project-hef': 'HEF Student Portal Redesign | Servora Technologies'
+            };
+
+            const navToggle = document.querySelector('.nav-toggle');
+            const primaryNav = document.getElementById('primary-nav');
+
+            function closeMobileMenu() {
+                if (navToggle && primaryNav) {
+                    navToggle.setAttribute('aria-expanded', 'false');
+                    primaryNav.classList.remove('is-open');
+                }
+            }
+
+            if (navToggle && primaryNav) {
+                navToggle.addEventListener('click', function () {
+                    const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+                    navToggle.setAttribute('aria-expanded', String(!isExpanded));
+                    primaryNav.classList.toggle('is-open', !isExpanded);
+                });
+
+                window.addEventListener('resize', function () {
+                    if (window.innerWidth > 900) {
+                        closeMobileMenu();
+                    }
+                });
+            }
+
+            function switchView(pageKey) {
+                const views = document.querySelectorAll('.page-view');
+                views.forEach(view => {
+                    view.hidden = (view.id !== 'view-' + pageKey);
+                });
+
+                const navKey = (pageKey === 'project-hef') ? 'projects' : pageKey;
+                document.querySelectorAll('.nav-list a[data-page]').forEach(link => {
+                    if (link.dataset.page === navKey) {
+                        link.setAttribute('aria-current', 'page');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+
+                closeMobileMenu();
+                document.title = titles[pageKey] || 'Servora Technologies';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            document.addEventListener('click', function (event) {
+                const trigger = event.target.closest('a[data-page]');
+                if (trigger) {
+                    event.preventDefault();
+                    switchView(trigger.dataset.page);
+                    return;
+                }
+
+                if (primaryNav && navToggle && primaryNav.classList.contains('is-open')) {
+                    if (!event.target.closest('#primary-nav') && !event.target.closest('.nav-toggle')) {
+                        closeMobileMenu();
+                    }
+                }
+
+                const tabBtn = event.target.closest('.tab-btn[data-tab]');
+                if (tabBtn) {
+                    const target = tabBtn.dataset.tab;
+                    document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+                        btn.setAttribute('aria-selected', String(btn === tabBtn));
+                    });
+                    document.querySelectorAll('.doc-panel').forEach(panel => {
+                        panel.hidden = (panel.id !== 'panel-' + target);
+                    });
+                    return;
+                }
+
+                const altBtn = event.target.closest('.alt-pill[data-alt]');
+                if (altBtn) {
+                    const targetAlt = altBtn.dataset.alt;
+                    document.querySelectorAll('.alt-pill[data-alt]').forEach(btn => {
+                        btn.setAttribute('aria-selected', String(btn === altBtn));
+                    });
+                    document.querySelectorAll('.alt-view').forEach(view => {
+                        view.hidden = (view.id !== 'alt-' + targetAlt);
+                    });
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
