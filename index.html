@@ -267,6 +267,108 @@
         }
         .data-table tr:nth-child(even) td{background:var(--mint-50)}
 
+        /* ---------- Contact Page Layout & Form ---------- */
+        .contact-layout{
+          display:grid;
+          grid-template-columns:1fr 1.2fr;
+          gap:1.75rem;
+          align-items:start;
+        }
+        .contact-channels{
+          display:flex;
+          flex-direction:column;
+          gap:1rem;
+        }
+        .channel-card{
+          background:var(--white);
+          border:1px solid var(--line);
+          border-radius:6px;
+          padding:1.25rem 1.4rem;
+        }
+        .channel-card h3{
+          font-size:1.1rem;
+          margin:0 0 .3rem;
+        }
+        .channel-card p{
+          margin:0 0 .4rem;
+          color:var(--muted);
+          font-size:.96rem;
+        }
+        .channel-detail{
+          font-family:var(--sans);
+          font-size:.96rem;
+          font-weight:600;
+          color:var(--teal-900);
+        }
+        .channel-note{
+          display:block;
+          margin-top:.35rem;
+          font-family:var(--sans);
+          font-size:.85rem;
+          color:var(--muted);
+        }
+
+        .contact-form-card{
+          background:var(--white);
+          border:1px solid var(--line);
+          border-radius:6px;
+          padding:1.6rem 1.75rem;
+        }
+        .contact-form-card h3{
+          margin:0 0 .4rem;
+          font-size:1.26rem;
+        }
+        .contact-form-card > p{
+          margin:0 0 1.25rem;
+          color:var(--muted);
+          font-size:.96rem;
+        }
+        .form-group{
+          margin-bottom:1.1rem;
+        }
+        .form-group label{
+          display:block;
+          margin-bottom:.35rem;
+          font-family:var(--sans);
+          font-size:.92rem;
+          font-weight:600;
+          color:var(--teal-900);
+        }
+        .form-control{
+          width:100%;
+          min-height:44px;
+          padding:.6rem .85rem;
+          font-family:var(--sans);
+          font-size:.96rem;
+          color:var(--ink);
+          background:var(--white);
+          border:1.5px solid var(--line);
+          border-radius:4px;
+        }
+        .form-control:focus{
+          border-color:var(--teal-600);
+          outline:3px solid rgba(13,115,112,.18);
+          outline-offset:0;
+        }
+        textarea.form-control{
+          min-height:120px;
+          resize:vertical;
+          line-height:1.5;
+        }
+        .form-status{
+          margin-top:1.15rem;
+          padding:1rem 1.15rem;
+          border-radius:5px;
+          background:var(--mint-50);
+          border:1px solid var(--mint-300);
+          font-family:var(--sans);
+          font-size:.93rem;
+          color:var(--teal-900);
+        }
+        .form-status[hidden]{display:none}
+        .form-status strong{display:block;margin-bottom:.3rem}
+        .form-status .btn{margin-top:.75rem}
+
         /* ---------- Embedded Presentation Viewer ---------- */
         .ppt-viewer-card{
           background:var(--white);
@@ -415,6 +517,9 @@
             font-size:1rem;
             border-radius:6px;
           }
+          .contact-layout{
+            grid-template-columns:1fr;
+          }
         }
 
         @media (max-width:640px){
@@ -422,7 +527,7 @@
           .page-hero{padding:2rem 0 1.65rem}
           .section{padding:2rem 0}
           .footer-inner{flex-direction:column;text-align:center}
-          .project-card,.member,.doc-block,.ppt-viewer-card{padding:1.2rem}
+          .project-card,.member,.doc-block,.ppt-viewer-card,.contact-form-card{padding:1.2rem}
           .ppt-frame-wrap{min-height:240px}
         }
 
@@ -462,7 +567,7 @@
                     <li><a href="#home" data-page="home" aria-current="page">Home</a></li>
                     <li><a href="#projects" data-page="projects">Projects</a></li>
                     <li><a href="#team" data-page="team">Team</a></li>
-                    <li><a href="mailto:[company-email]">Contact</a></li>
+                    <li><a href="#contact" data-page="contact">Contact</a></li>
                 </ul>
             </nav>
         </div>
@@ -892,13 +997,111 @@
             </section>
         </div>
 
+        <!-- =========================================================
+             VIEW 8: CONTACT
+             ========================================================= -->
+        <div id="view-contact" class="page-view" hidden>
+            <section class="page-hero" aria-labelledby="contact-title">
+                <div class="container">
+                    <p class="eyebrow">Get in touch</p>
+                    <h1 id="contact-title">Contact Servora Technologies</h1>
+                    <p class="lead">
+                        Have a question about our research, interface design work, or the HEF Student Portal Redesign?
+                        Reach out to our team through any of the channels below or send us a direct message.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="contact-channels-heading">
+                <div class="container">
+                    <h2 id="contact-channels-heading" class="visually-hidden">Contact channels and inquiry form</h2>
+
+                    <div class="contact-layout">
+                        <!-- Left Column: Company Contact Channels -->
+                        <div class="contact-channels">
+                            <article class="channel-card">
+                                <h3>General &amp; Project Inquiries</h3>
+                                <p>For project documentation, usability feedback, or academic collaboration:</p>
+                                <a class="channel-detail" href="mailto:[company-email]">[company-email]</a>
+                                <span class="channel-note">We aim to respond within 1–2 business days.</span>
+                            </article>
+
+                            <article class="channel-card">
+                                <h3>Phone &amp; WhatsApp</h3>
+                                <p>Speak directly with our project coordination desk during working hours:</p>
+                                <a class="channel-detail" href="tel:[company-phone]">[+254 700 000 000]</a>
+                                <span class="channel-note">Monday – Friday, 8:00 AM – 5:00 PM EAT</span>
+                            </article>
+
+                            <article class="channel-card">
+                                <h3>Location &amp; Working Hours</h3>
+                                <p>Digital service research, interaction design, and usability evaluation:</p>
+                                <span class="channel-detail">Juja / Nairobi, Kenya</span>
+                                <span class="channel-note">Remote-first team &bull; In-person user testing by appointment</span>
+                            </article>
+
+                            <article class="channel-card">
+                                <h3>Team &amp; Source Repository</h3>
+                                <p>Need to contact a specific lead researcher, designer, or architect?</p>
+                                <a class="channel-detail" href="#team" data-page="team">View Team Contacts &rarr;</a>
+                                <span class="channel-note">Individual member emails and profiles are listed on our Team page.</span>
+                            </article>
+                        </div>
+
+                        <!-- Right Column: Interactive Message Form -->
+                        <div class="contact-form-card">
+                            <h3>Send Us a Message</h3>
+                            <p>Fill in your details below and we will get back to you shortly.</p>
+
+                            <form id="contact-form">
+                                <div class="form-group">
+                                    <label for="contact-name">Full Name</label>
+                                    <input type="text" id="contact-name" name="name" class="form-control" placeholder="e.g., Jane Mwangi" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-email">Email Address</label>
+                                    <input type="email" id="contact-email" name="email" class="form-control" placeholder="e.g., jane@example.com" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-topic">Topic</label>
+                                    <select id="contact-topic" name="topic" class="form-control">
+                                        <option value="General Inquiry">General Inquiry</option>
+                                        <option value="HEF Student Portal Redesign">HEF Student Portal Redesign</option>
+                                        <option value="Usability Testing & Feedback">Usability Testing &amp; Feedback</option>
+                                        <option value="Collaboration / Partnership">Collaboration / Partnership</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-message">Message</label>
+                                    <textarea id="contact-message" name="message" class="form-control" placeholder="Tell us how we can help..." required></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+
+                            <div id="contact-form-status" class="form-status" role="status" aria-live="polite" hidden>
+                                <strong>Message prepared for Servora Technologies</strong>
+                                <span id="contact-status-text"></span>
+                                <div>
+                                    <a id="contact-mailto-btn" class="btn btn-primary" href="mailto:[company-email]">Open in Email App</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
     </main>
 
     <!-- FOOTER -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <p>&copy; 2026 Servora Technologies. All rights reserved.</p>
-            <p><a href="mailto:[company-email]">[company-email]</a></p>
+            <p><a href="#contact" data-page="contact">Contact us</a> &bull; <a href="mailto:[company-email]">[company-email]</a></p>
         </div>
     </footer>
 
@@ -911,7 +1114,8 @@
                 'hef-problem': 'Problem Domain — HEF Student Portal Redesign | Servora Technologies',
                 'hef-alternatives': 'Design Alternatives — HEF Student Portal Redesign | Servora Technologies',
                 'hef-slides': 'Presentation Slides — HEF Student Portal Redesign | Servora Technologies',
-                'team': 'Team | Servora Technologies'
+                'team': 'Team | Servora Technologies',
+                'contact': 'Contact | Servora Technologies'
             };
 
             const projectViews = ['project-hef', 'hef-problem', 'hef-alternatives', 'hef-slides'];
@@ -1002,6 +1206,37 @@
                     }
                 }
             });
+
+            const contactForm = document.getElementById('contact-form');
+            const contactStatus = document.getElementById('contact-form-status');
+            const contactStatusText = document.getElementById('contact-status-text');
+            const contactMailtoBtn = document.getElementById('contact-mailto-btn');
+
+            if (contactForm && contactStatus) {
+                contactForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const name = document.getElementById('contact-name').value.trim();
+                    const email = document.getElementById('contact-email').value.trim();
+                    const topic = document.getElementById('contact-topic').value;
+                    const message = document.getElementById('contact-message').value.trim();
+
+                    const subject = encodeURIComponent('[' + topic + '] Inquiry from ' + name);
+                    const body = encodeURIComponent(
+                        'Name: ' + name + '\n' +
+                        'Email: ' + email + '\n' +
+                        'Topic: ' + topic + '\n\n' +
+                        message
+                    );
+
+                    if (contactMailtoBtn) {
+                        contactMailtoBtn.href = 'mailto:[company-email]?subject=' + subject + '&body=' + body;
+                    }
+                    if (contactStatusText) {
+                        contactStatusText.textContent = 'Thank you, ' + name + '. Click below to launch your email client with your "' + topic + '" message ready to send.';
+                    }
+                    contactStatus.hidden = false;
+                });
+            }
         })();
     </script>
 
