@@ -45,8 +45,17 @@
             background-color: var(--bg-midnight);
             color: #F8FAFC;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            overflow-x: hidden;
+            overflow-x: clip;
             scroll-behavior: smooth;
+        }
+
+        /* Smart Sticky Header: Hides on scroll down, immediately reveals on scroll up */
+        #site-header {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+        }
+
+        #site-header.header-hidden {
+            transform: translateY(-100%);
         }
 
         /* Sweeping Planetary Horizon Arc Backdrop */
@@ -206,7 +215,7 @@
     <!-- =================================================================
          STICKY TRANSLUCENT DARK GLASS HEADER
          ================================================================= -->
-    <header class="sticky top-0 z-40 w-full bg-midnight/75 backdrop-blur-xl border-b border-white/[0.07]">
+    <header id="site-header" class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
 
             <!-- Brand Logo with Glowing Cyan Wave Mark -->
@@ -939,7 +948,7 @@
     </footer>
 
     <!-- =================================================================
-         CLIENT-SIDE ROUTING, PRESENTATION EMBED & FORM INTERACTION
+         CLIENT-SIDE ROUTING, SMART HEADER, PRESENTATION & FORM INTERACTION
          ================================================================= -->
     <script>
         (function () {
@@ -956,6 +965,7 @@
 
             const projectViews = ['project-hef', 'hef-problem', 'hef-alternatives', 'hef-slides'];
 
+            const siteHeader = document.getElementById('site-header');
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
             const iconHamburger = document.getElementById('icon-hamburger');
@@ -1017,7 +1027,35 @@
                 });
             }
 
-            function switchView(pageKey) {
+            // Smart Header: Hide on scroll down, immediately reveal on scroll up
+            let lastScrollY = window.scrollY;
+            let scrollTicking = false;
+
+            window.addEventListener('scroll', function () {
+                if (!scrollTicking) {
+                    window.requestAnimationFrame(function () {
+                        const currentScrollY = window.scrollY;
+                        const isMobileMenuOpen = mobileNavDrawer && !mobileNavDrawer.classList.contains('hidden');
+
+                        if (siteHeader) {
+                            if (currentScrollY <= 80 || isMobileMenuOpen) {
+                                siteHeader.classList.remove('header-hidden');
+                            } else if (currentScrollY > lastScrollY + 6) {
+                                siteHeader.classList.add('header-hidden');
+                            } else if (currentScrollY < lastScrollY - 4) {
+                                siteHeader.classList.remove('header-hidden');
+                            }
+                        }
+
+                        lastScrollY = currentScrollY;
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+
+            function switchView(pageKey, options = {}) {
+                const { pushHistory = true, instantScroll = false } = options;
                 const targetView = document.getElementById('view-' + pageKey);
                 if (!targetView) return;
 
@@ -1030,6 +1068,28 @@
                 }
 
                 const navKey = projectViews.includes(pageKey) ? 'projects' : pageKey;
+
+                // Hide top-right Contact button when on the Contact page
+                const navCta = document.querySelector('.nav-cta');
+                if (navCta) {
+                    if (pageKey === 'contact') {
+                        navCta.classList.add('hidden', 'md:inline-flex', 'md:invisible', 'md:pointer-events-none');
+                        navCta.classList.remove('inline-flex');
+                        navCta.setAttribute('aria-hidden', 'true');
+                        navCta.setAttribute('tabindex', '-1');
+                    } else {
+                        navCta.classList.remove('hidden', 'md:inline-flex', 'md:invisible', 'md:pointer-events-none');
+                        navCta.classList.add('inline-flex');
+                        navCta.removeAttribute('aria-hidden');
+                        navCta.removeAttribute('tabindex');
+                    }
+                }
+
+                // Hide Contact Us CTA inside mobile drawer when on the Contact page
+                const mobileContactCta = document.querySelector('.mobile-nav-link.btn-electric-pill');
+                if (mobileContactCta) {
+                    mobileContactCta.classList.toggle('hidden', pageKey === 'contact');
+                }
 
                 // Update Desktop Nav Active State
                 document.querySelectorAll('.nav-link[data-page]').forEach(link => {
@@ -1059,15 +1119,38 @@
                 });
 
                 closeMobileMenu();
+                if (siteHeader) siteHeader.classList.remove('header-hidden');
                 document.title = titles[pageKey] || 'Servora Technologies';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                if (pushHistory && window.location.hash !== '#' + pageKey) {
+                    history.pushState({ page: pageKey }, '', '#' + pageKey);
+                }
+
+                window.scrollTo({ top: 0, behavior: instantScroll ? 'auto' : 'smooth' });
             }
+
+            // Initialize history state & support direct hash URLs
+            const initialHash = window.location.hash.replace('#', '');
+            if (titles[initialHash]) {
+                history.replaceState({ page: initialHash }, '', '#' + initialHash);
+                switchView(initialHash, { pushHistory: false, instantScroll: true });
+            } else {
+                history.replaceState({ page: 'home' }, '', '#home');
+            }
+
+            // Browser Back & Forward buttons
+            window.addEventListener('popstate', function (event) {
+                const targetPage = (event.state && event.state.page) || window.location.hash.replace('#', '') || 'home';
+                if (titles[targetPage]) {
+                    switchView(targetPage, { pushHistory: false, instantScroll: true });
+                }
+            });
 
             document.addEventListener('click', function (event) {
                 const trigger = event.target.closest('a[data-page]');
                 if (trigger) {
                     event.preventDefault();
-                    switchView(trigger.dataset.page);
+                    switchView(trigger.dataset.page, { pushHistory: true });
                     return;
                 }
 
