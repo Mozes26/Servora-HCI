@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Servora Technologies designs and tests practical, user-centred digital services.">
     <title>Home | Servora Technologies</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
     <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,25 +54,13 @@
         class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
 
-            <!-- Brand Logo with Glowing Cyan Wave Mark -->
+            <!-- Brand Logo -->
             <a href="index.html"
                 class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl"
                 aria-label="Servora Technologies, Home">
                 <div
-                    class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#0E2448] to-[#061126] border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/60 transition">
-                    <svg class="w-6 h-6" viewBox="0 0 40 40" aria-hidden="true">
-                        <defs>
-                            <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
-                                <feGaussianBlur stdDeviation="2" result="blur" />
-                                <feMerge>
-                                    <feMergeNode in="blur" />
-                                    <feMergeNode in="SourceGraphic" />
-                                </feMerge>
-                            </filter>
-                        </defs>
-                        <path d="M8 24 C12 13, 17 13, 20 20 S28 27, 32 15" fill="none" stroke="#38BDF8"
-                            stroke-width="3.2" stroke-linecap="round" filter="url(#cyan-glow)" />
-                    </svg>
+                    class="relative w-10 h-10 rounded-xl overflow-hidden bg-white border border-cyan-400/35 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/70 transition">
+                    <img src="logo.jpeg" alt="Servora Technologies logo" class="w-full h-full object-cover">
                 </div>
                 <div class="flex flex-col leading-tight">
                     <span class="text-base sm:text-lg font-bold tracking-tight text-white">Servora</span>
@@ -143,11 +133,15 @@
             <section class="horizon-wrapper pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 text-center">
                 <div class="horizon-arc" aria-hidden="true"></div>
                 <div class="max-w-3xl mx-auto">
+                    <div
+                        class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-6 rounded-2xl overflow-hidden bg-white border border-cyan-400/40 shadow-[0_0_32px_rgba(31,162,255,0.35)]">
+                        <img src="logo.jpeg" alt="Servora Technologies emblem" class="w-full h-full object-cover">
+                    </div>
                     <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
                         Servora Technologies
                     </h1>
                     <p class="text-base sm:text-lg text-slateText max-w-2xl mx-auto leading-relaxed">
-                        We design, develop and test practical digital services that people can require, use and trust.
+                        We design, develop and test practical digital services that people can use and trust.
                         Our work starts with the people who will use a service and ends with evidence that it works for
                         them.
                     </p>

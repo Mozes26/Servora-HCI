@@ -25,7 +25,7 @@
                              !['localhost', '127.0.0.1'].includes(window.location.hostname);
 
         if (isPublicHttp) {
-            const publicPptUrl = new URL('HEF Student Portal Redesign Problem Domain and Design Alternatives.pptx', window.location.href).href;
+            const publicPptUrl = new URL('hef-portal.pptx', window.location.href).href;
             if (!pptFrame.src) {
                 pptFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(publicPptUrl);
             }
@@ -98,7 +98,7 @@
         }
     }, { passive: true });
 
-    // Sub-view switching inside projects.html (Projects list + HEF sub-sections)
+    // Sub-view switching inside projects.html
     function switchProjectSubView(pageKey, options = {}) {
         const { pushHistory = true, instantScroll = false } = options;
         const targetView = document.getElementById('view-' + pageKey);
@@ -186,7 +186,7 @@
             );
 
             if (contactMailtoBtn) {
-                contactMailtoBtn.href = 'mailto:[company-email]?subject=' + subject + '&body=' + body;
+                contactMailtoBtn.href = 'mailto:servoratech@gmail.com?subject=' + subject + '&body=' + body;
             }
             if (contactStatusText) {
                 contactStatusText.textContent = 'Thank you, ' + firstName + '. Click below to open your pre-filled message in your email app.';

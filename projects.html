@@ -7,6 +7,8 @@
     <meta name="description"
         content="Explore Servora Technologies' current user-centred digital service design projects.">
     <title>Projects | Servora Technologies</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
     <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,25 +55,13 @@
         class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
 
-            <!-- Brand Logo with Glowing Cyan Wave Mark -->
+            <!-- Brand Logo -->
             <a href="index.html"
                 class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl"
                 aria-label="Servora Technologies, Home">
                 <div
-                    class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#0E2448] to-[#061126] border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/60 transition">
-                    <svg class="w-6 h-6" viewBox="0 0 40 40" aria-hidden="true">
-                        <defs>
-                            <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
-                                <feGaussianBlur stdDeviation="2" result="blur" />
-                                <feMerge>
-                                    <feMergeNode in="blur" />
-                                    <feMergeNode in="SourceGraphic" />
-                                </feMerge>
-                            </filter>
-                        </defs>
-                        <path d="M8 24 C12 13, 17 13, 20 20 S28 27, 32 15" fill="none" stroke="#38BDF8"
-                            stroke-width="3.2" stroke-linecap="round" filter="url(#cyan-glow)" />
-                    </svg>
+                    class="relative w-10 h-10 rounded-xl overflow-hidden bg-white border border-cyan-400/35 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/70 transition">
+                    <img src="logo.jpeg" alt="Servora Technologies logo" class="w-full h-full object-cover">
                 </div>
                 <div class="flex flex-col leading-tight">
                     <span class="text-base sm:text-lg font-bold tracking-tight text-white">Servora</span>
@@ -136,7 +126,7 @@
     </header>
 
     <!-- =================================================================
-         MAIN CONTENT AREA (PROJECTS + HEF PROJECT VIEWS)
+         MAIN CONTENT AREA (PROJECTS + PROJECT DETAIL VIEWS)
          ================================================================= -->
     <main id="main" class="flex-1">
 
@@ -285,7 +275,7 @@
                                 <h3 class="text-lg font-bold text-white mt-1 mb-2 group-hover:text-cyan-300 transition">
                                     Presentation Slides &rarr;</h3>
                                 <p class="text-sm text-slateText">View or download the project presentation deck
-                                    (HEF Student Portal Redesign Problem Domain and Design Alternatives.pptx).</p>
+                                    (hef-portal.pptx).</p>
                             </a>
                         </div>
                     </div>
@@ -570,8 +560,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                             <h2 class="text-xl font-bold text-white">HEF Student Portal Redesign Deck</h2>
                             <span
-                                class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">HEF
-                                Student Portal Redesign Problem Domain and Design Alternatives.pptx</span>
+                                class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">hef-portal.pptx</span>
                         </div>
 
                         <div
@@ -592,26 +581,21 @@
                                 </div>
                                 <p class="text-slateText text-sm sm:text-base max-w-md">
                                     You are viewing this prototype locally or in a sandboxed preview. When hosted on a
-                                    public HTTPS domain, <code
-                                        class="text-cyan-300">HEF Student Portal Redesign Problem Domain and Design Alternatives.pptx</code>
-                                    embeds
+                                    public HTTPS domain, <code class="text-cyan-300">hef-portal.pptx</code> embeds
                                     interactively here.
                                 </p>
-                                <a href="HEF Student Portal Redesign Problem Domain and Design Alternatives.pptx"
+                                <a href="hef-portal.pptx"
                                     class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Open Presentation
                                     (.pptx)</a>
                             </div>
                         </div>
 
                         <div class="flex flex-wrap gap-3.5 mt-6">
-                            <a href="HEF Student Portal Redesign Problem Domain and Design Alternatives.pptx"
-                                download="HEF Student Portal Redesign Problem Domain and Design Alternatives.pptx"
+                            <a href="hef-portal.pptx" download="hef-portal.pptx"
                                 class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">
                                 Download Presentation (.pptx)
                             </a>
-                            <a id="ppt-fullscreen-link"
-                                href="HEF Student Portal Redesign Problem Domain and Design Alternatives.pptx"
-                                target="_blank" rel="noopener"
+                            <a id="ppt-fullscreen-link" href="hef-portal.pptx" target="_blank" rel="noopener"
                                 class="btn-outline-pill px-6 py-2.5 rounded-full text-sm font-semibold">
                                 Open Fullscreen in New Tab
                             </a>
