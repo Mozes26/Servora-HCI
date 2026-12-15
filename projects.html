@@ -1,115 +1,443 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Projects by Servora Technologies, including our redesign of the HEF Student Portal.">
+    <meta name="description" content="Explore Servora Technologies' current user-centred digital service design projects.">
     <title>Projects | Servora Technologies</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#030813',
+                        surface: '#0A1222',
+                        surfaceLight: '#0F1A2E',
+                        electric: '#1FA2FF',
+                        electricHover: '#3BB0FF',
+                        cyanGlow: '#38BDF8',
+                        slateText: '#94A3B8',
+                        crispWhite: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
+<body class="min-h-screen flex flex-col bg-midnight text-crispWhite antialiased selection:bg-electric selection:text-midnight">
 
+    <!-- Skip Link for Accessibility -->
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-electric focus:text-midnight focus:font-semibold">
+        Skip to main content
+    </a>
 
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <!-- =================================================================
+         STICKY TRANSLUCENT DARK GLASS HEADER
+         ================================================================= -->
+    <header id="site-header" class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
 
-
-    <!-- HEADER -->
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="index.html" class="brand" aria-label="Servora Technologies, home">
-                <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                    <rect width="40" height="40" rx="10" fill="#0A5E5C"/>
-                    <path d="M9 24 C13 14, 17 14, 20 20 S27 26, 31 16" fill="none" stroke="#9FE3D8" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-                <span class="brand-text">
-                    <strong>Servora</strong>
-                    <span>Technologies</span>
-                </span>
+            <!-- Brand Logo with Glowing Cyan Wave Mark -->
+            <a href="index.html" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl" aria-label="Servora Technologies, Home">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#0E2448] to-[#061126] border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/60 transition">
+                    <svg class="w-6 h-6" viewBox="0 0 40 40" aria-hidden="true">
+                        <defs>
+                            <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="2" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <path d="M8 24 C12 13, 17 13, 20 20 S28 27, 32 15" fill="none" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" filter="url(#cyan-glow)"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-base sm:text-lg font-bold tracking-tight text-white">Servora</span>
+                    <span class="text-[11px] font-medium uppercase tracking-widest text-cyan-400/90">Technologies</span>
+                </div>
             </a>
-            <nav aria-label="Main navigation">
-                <ul class="nav-list">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="projects.html" aria-current="page">Projects</a></li>
-                    <li><a href="team.html">Team</a></li>
-                    <li><a href="mailto:[company-email]">Contact</a></li>
-                </ul>
+
+            <!-- Desktop Center Navigation -->
+            <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1">
+                <a href="index.html" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Home</a>
+                <a href="projects.html" aria-current="page" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-white bg-white/[0.09] transition">Projects</a>
+                <a href="team.html" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Team</a>
+            </nav>
+
+            <!-- Right Electric-Blue Pill CTA & Mobile Hamburger -->
+            <div class="flex items-center gap-3">
+                <a href="contact.html" class="nav-cta btn-electric-pill inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold">
+                    <span>Contact</span>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.05] border border-white/[0.12] text-white hover:bg-white/[0.1] transition">
+                    <svg id="icon-hamburger" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav-drawer" class="hidden md:hidden bg-[#060E1F]/95 backdrop-blur-2xl border-b border-cyan-500/20 px-4 pt-3 pb-5">
+            <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5">
+                <a href="index.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05]">Home</a>
+                <a href="projects.html" aria-current="page" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-white bg-electric/15 border border-electric/30">Projects</a>
+                <a href="team.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05]">Team</a>
+                <a href="contact.html" class="mobile-nav-link mt-2 btn-electric-pill text-center py-3 rounded-full text-sm font-bold">Contact Us</a>
             </nav>
         </div>
     </header>
 
+    <!-- =================================================================
+         MAIN CONTENT AREA (PROJECTS + HEF PROJECT VIEWS)
+         ================================================================= -->
+    <main id="main" class="flex-1">
 
-    <main id="main">
+        <!-- =============================================================
+             VIEW: PROJECTS LIST
+             ============================================================= -->
+        <div id="view-projects" class="page-view">
+            <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
+                <div class="horizon-arc" aria-hidden="true"></div>
+                <div class="max-w-5xl mx-auto">
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Projects</h1>
+                    <p class="text-slateText text-base sm:text-lg max-w-2xl">
+                        Select a project below to view its overview, problem domain, design alternatives, and presentation slides.
+                    </p>
+                </div>
+            </section>
 
-
-        <!-- PAGE HEADER -->
-        <section class="page-hero" aria-labelledby="projects-title">
-            <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb">
-                    <ol>
-                        <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">Projects</li>
-                    </ol>
-                </nav>
-                <p class="eyebrow">Our work</p>
-                <h1 id="projects-title">Projects</h1>
-                <p class="lead">
-                    Each project follows the full design cycle, from problem discovery to evaluated prototype.
-                    Select a project to see its research, requirements, design alternatives, and progress.
-                </p>
-            </div>
-        </section>
-
-
-        <!-- PROJECT LIST -->
-        <section class="section" aria-labelledby="list-title">
-            <div class="container">
-                <h2 id="list-title" class="visually-hidden">Project list</h2>
-
-
-                <div class="project-grid">
-                    <article class="project-card">
-                        <div class="meta">
-                            <span class="tag">Government</span>
-                            <span class="tag">Higher education</span>
-                            <span class="tag">Mobile usability</span>
-                            <span class="status status-progress">In progress</span>
-                        </div>
-                        <h3><a href="project-hef.html">HEF Student Portal Redesign</a></h3>
-                        <p>
+            <section class="py-14 px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto">
+                    <article class="glass-card glass-card-interactive rounded-2xl p-7 sm:p-9">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">HEF Student Portal Redesign</h2>
+                        <p class="text-slateText leading-relaxed mb-4">
                             Redesigning the student-facing interface of the Higher Education Financing (HEF) Student Portal in Kenya,
-                            so that first-time applicants can register, understand the requirements, complete an application on a
-                            smartphone, and confirm that it has been submitted.
+                            so that first-time and continuing students can register, understand the requirements, complete an application
+                            across smartphones, tablets, and computers, and track their funding status.
                         </p>
-                        <p>
-                            Current stage: problem investigation (Part 2) is in progress, and four design alternatives have been drafted (Part 3).
-                        </p>
-                        <p>
+                        <p class="text-slateText/85 text-sm leading-relaxed mb-7">
                             This is an academic project focused on interface design. It does not change eligibility rules,
                             funding decisions or government systems, and prototypes use fictional data only.
                         </p>
-                        <div class="card-footer">
-                            <a class="btn btn-primary" href="project-hef.html">Open project</a>
+                        <div>
+                            <a href="#project-hef" data-page="project-hef" class="btn-electric-pill inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm">
+                                <span>Open project</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
                         </div>
                     </article>
+
+                    <p class="mt-8 text-sm text-slateText/75">More projects will be added here as Servora Technologies takes on new work.</p>
                 </div>
+            </section>
+        </div>
 
+        <!-- =============================================================
+             VIEW: HEF PROJECT OVERVIEW (project-hef)
+             ============================================================= -->
+        <div id="view-project-hef" class="page-view" hidden>
+            <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
+                <div class="horizon-arc" aria-hidden="true"></div>
+                <div class="max-w-5xl mx-auto">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 mb-3">Project Overview</p>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">HEF Student Portal Redesign</h1>
+                    <p class="text-slateText text-base sm:text-lg max-w-3xl">
+                        Redesigning the student-facing interface of Kenya's Higher Education Financing (HEF) Student Portal
+                        so first-time and continuing students can apply for scholarships and loans and track funding clearly across smartphones, tablets, and computers.
+                    </p>
+                </div>
+            </section>
 
-                <p class="note">More projects will be added here as Servora Technologies takes on new work.</p>
-            </div>
-        </section>
+            <section class="py-14 px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto space-y-10">
+                    <!-- About This Project Card -->
+                    <div class="glass-card rounded-2xl p-7 sm:p-8">
+                        <h2 class="text-xl sm:text-2xl font-bold text-white pb-4 mb-4 border-b border-white/[0.08]">About This Project</h2>
+                        <p class="text-slateText leading-relaxed mb-4">
+                            The Higher Education Financing (HEF) Student Portal is the primary online gateway for Kenyan tertiary students applying for government scholarships and loans under the Student-Centred Funding Model.
+                        </p>
+                        <p class="text-slateText leading-relaxed">
+                            Our work focuses strictly on improving the <strong class="text-white font-semibold">student-facing user interface and interaction flow</strong>—making multi-stage applications simpler, clarifying document requirements, improving mobile responsiveness, and providing transparent status feedback. It does not alter government eligibility criteria or backend allocation policies, and all prototype screens use fictional sample data.
+                        </p>
+                    </div>
 
+                    <!-- Project Sections Navigation Cards -->
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white mb-5">Explore Project Sections</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <a href="#hef-problem" data-page="hef-problem" class="glass-card glass-card-interactive rounded-2xl p-6 block group">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Section 01</span>
+                                <h3 class="text-lg font-bold text-white mt-1 mb-2 group-hover:text-cyan-300 transition">Problem Domain &rarr;</h3>
+                                <p class="text-sm text-slateText">Problem statement, 6 core student tasks, and P1–P11 usability barriers.</p>
+                            </a>
+
+                            <a href="#hef-alternatives" data-page="hef-alternatives" class="glass-card glass-card-interactive rounded-2xl p-6 block group">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Section 02</span>
+                                <h3 class="text-lg font-bold text-white mt-1 mb-2 group-hover:text-cyan-300 transition">Design Alternatives &rarr;</h3>
+                                <p class="text-sm text-slateText">Comparison of 3 design concepts and our selected Guided Task-Based design (28/30).</p>
+                            </a>
+
+                            <a href="#hef-slides" data-page="hef-slides" class="glass-card glass-card-interactive rounded-2xl p-6 block group">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Section 03</span>
+                                <h3 class="text-lg font-bold text-white mt-1 mb-2 group-hover:text-cyan-300 transition">Presentation Slides &rarr;</h3>
+                                <p class="text-sm text-slateText">View or download the project presentation deck (hef-portal.pptx).</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#projects" data-page="projects" class="btn-outline-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
+                            <span>&larr; Back to Projects</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =============================================================
+             VIEW: PROBLEM DOMAIN (hef-problem)
+             ============================================================= -->
+        <div id="view-hef-problem" class="page-view" hidden>
+            <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
+                <div class="horizon-arc" aria-hidden="true"></div>
+                <div class="max-w-5xl mx-auto">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 mb-3">HEF Student Portal Redesign</p>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Problem Domain</h1>
+                    <p class="text-slateText text-base sm:text-lg max-w-3xl">
+                        Understanding what students need to accomplish on the HEF Student Portal and where the existing interface creates friction.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-14 px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto space-y-8">
+                    <!-- Problem Statement & Core Tasks -->
+                    <div class="glass-card rounded-2xl p-7 sm:p-8">
+                        <h2 class="text-xl sm:text-2xl font-bold text-white pb-4 mb-5 border-b border-white/[0.08]">Problem Statement</h2>
+                        <div class="bg-electric/[0.08] border-l-4 border-electric rounded-r-xl p-5 mb-7">
+                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                                Students seeking government scholarships and loans through the HEF Student Portal need a quick, understandable, and confident way to apply for funding and follow its progress. The current portal is inadequate because the application is long and multi-stage, instructions and document requirements may be unclear, feedback after actions is limited, status messages can contradict each other, and the interface may be difficult to use on mobile phones. First-time applicants need step-by-step guidance, while continuing students need a clear view of their funding status and available actions.
+                            </p>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-cyan-400 mb-4">Core Student Tasks</h3>
+                        <ol class="space-y-3 text-slateText text-sm sm:text-base list-decimal pl-5">
+                            <li><strong class="text-white">Register and activate an account:</strong> Create an account using national ID/KCSE details, email, and password, and verify via email.</li>
+                            <li><strong class="text-white">Complete the student profile:</strong> Enter personal, residential, educational, institutional, and parental/guardian information.</li>
+                            <li><strong class="text-white">Upload supporting documents:</strong> Identify required documents and attach files in supported formats and sizes.</li>
+                            <li><strong class="text-white">Submit a funding application:</strong> Select scholarship and/or loan options, provide guarantor and payment details, review, and submit.</li>
+                            <li><strong class="text-white">Track application progress:</strong> Check processing updates and receive a PDF confirmation copy.</li>
+                            <li><strong class="text-white">Manage existing funding (continuing students):</strong> View allocation and disbursement records, check requirements, reapply, or submit appeals.</li>
+                        </ol>
+                    </div>
+
+                    <!-- P1–P11 Dark Glass Table -->
+                    <div class="glass-card rounded-2xl p-7 sm:p-8">
+                        <h2 class="text-xl sm:text-2xl font-bold text-white pb-4 mb-5 border-b border-white/[0.08]">Problems Identified in the Current System (P1–P11)</h2>
+                        <div class="overflow-x-auto rounded-xl border border-white/[0.09]">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-[#0E1E3A] text-cyan-300 border-b border-white/[0.1]">
+                                        <th class="py-3.5 px-4 font-bold">ID</th>
+                                        <th class="py-3.5 px-4 font-bold">Problem / Barrier</th>
+                                        <th class="py-3.5 px-4 font-bold">Impact on Students</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/[0.06] text-slateText">
+                                    <tr class="hover:bg-white/[0.02]"><td class="py-3 px-4 font-bold text-white">P1</td><td class="py-3 px-4 text-slate-200">Complex, multi-stage application process</td><td class="py-3 px-4">Students lose track of overall steps and what remains to be completed.</td></tr>
+                                    <tr class="bg-white/[0.015] hover:bg-white/[0.03]"><td class="py-3 px-4 font-bold text-white">P2</td><td class="py-3 px-4 text-slate-200">Extensive information requirements</td><td class="py-3 px-4">Long forms covering personal, school, and family data cause cognitive overload.</td></tr>
+                                    <tr class="hover:bg-white/[0.02]"><td class="py-3 px-4 font-bold text-white">P3</td><td class="py-3 px-4 text-slate-200">Unclear document preparation and upload rules</td><td class="py-3 px-4">Confusion over exact documents, file formats, and size limits leads to upload failures.</td></tr>
+                                    <tr class="bg-white/[0.015] hover:bg-white/[0.03]"><td class="py-3 px-4 font-bold text-white">P4</td><td class="py-3 px-4 text-slate-200">Poor mobile interface usability</td><td class="py-3 px-4">Small controls and dense layouts make completion difficult on smartphones.</td></tr>
+                                    <tr class="hover:bg-white/[0.02]"><td class="py-3 px-4 font-bold text-white">P5</td><td class="py-3 px-4 text-slate-200">Technical funding terminology</td><td class="py-3 px-4">Unexplained terms make eligibility and form instructions hard to understand.</td></tr>
+                                    <tr class="bg-white/[0.015] hover:bg-white/[0.03]"><td class="py-3 px-4 font-bold text-white">P6</td><td class="py-3 px-4 text-slate-200">Limited feedback after actions</td><td class="py-3 px-4">Students are unsure whether entries saved, files uploaded, or forms submitted.</td></tr>
+                                    <tr class="hover:bg-white/[0.02]"><td class="py-3 px-4 font-bold text-white">P7</td><td class="py-3 px-4 text-slate-200">Account registration and verification locks</td><td class="py-3 px-4">Expiring activation links or missed emails leave an ID locked as "already registered".</td></tr>
+                                    <tr class="bg-white/[0.015] hover:bg-white/[0.03]"><td class="py-3 px-4 font-bold text-white">P8</td><td class="py-3 px-4 text-slate-200">Session interruptions and raw errors</td><td class="py-3 px-4">Network drops or vague "service unavailable" messages force restarts without recovery guidance.</td></tr>
+                                    <tr class="hover:bg-white/[0.02]"><td class="py-3 px-4 font-bold text-white">P9</td><td class="py-3 px-4 text-slate-200">Contradictory status messages</td><td class="py-3 px-4">Warning alerts appear alongside "profile complete" banners, reducing trust.</td></tr>
+                                    <tr class="bg-white/[0.015] hover:bg-white/[0.03]"><td class="py-3 px-4 font-bold text-white">P10</td><td class="py-3 px-4 text-slate-200">Misleading decorative visuals</td><td class="py-3 px-4">Coloured decorative bars can be mistaken for actual application progress indicators.</td></tr>
+                                    <tr class="hover:bg-white/[0.02]"><td class="py-3 px-4 font-bold text-white">P11</td><td class="py-3 px-4 text-slate-200">Duplicate or obsolete menu items</td><td class="py-3 px-4">Navigation clutter slows down task completion and confuses first-time users.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3.5 pt-2">
+                        <a href="#project-hef" data-page="project-hef" class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">&larr; Back to Project Overview</a>
+                        <a href="#hef-alternatives" data-page="hef-alternatives" class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Next: Design Alternatives &rarr;</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =============================================================
+             VIEW: DESIGN ALTERNATIVES (hef-alternatives)
+             ============================================================= -->
+        <div id="view-hef-alternatives" class="page-view" hidden>
+            <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
+                <div class="horizon-arc" aria-hidden="true"></div>
+                <div class="max-w-5xl mx-auto">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 mb-3">HEF Student Portal Redesign</p>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Design Alternatives</h1>
+                    <p class="text-slateText text-base sm:text-lg max-w-3xl">
+                        We explored three distinct ways to structure the student experience before selecting the strongest concept for prototyping.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-14 px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto space-y-8">
+                    <!-- Selected Concept Card -->
+                    <div class="glass-card rounded-2xl p-7 sm:p-8 border-cyan-400/40 shadow-[0_0_40px_rgba(31,162,255,0.12)]">
+                        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">
+                                Selected Concept (28 / 30)
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-electric/15 text-cyan-300 border border-electric/30">
+                                Highest Usability Score
+                            </span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-3">Alternative 2: Guided Task-Based Design</h2>
+                        <p class="text-slateText leading-relaxed mb-6">
+                            <strong class="text-white">Core Idea:</strong> Organizes the portal around the student's specific task (first-time application vs. continuing funding management). Long forms are broken into short steps of 4–6 related fields with an upfront document checklist, a clickable progress indicator, inline error guidance, automatic draft saving, and a pre-submission review screen.
+                        </p>
+                        <h3 class="text-base font-bold text-cyan-400 mb-3">Enhancements Incorporated from Alternatives 1 &amp; 3</h3>
+                        <ul class="space-y-2.5 text-slateText text-sm sm:text-base list-disc pl-5">
+                            <li><strong class="text-white">Home status summary:</strong> Shows current application stage, missing documents, and disbursement status immediately upon sign-in.</li>
+                            <li><strong class="text-white">Quick shortcuts for returning users:</strong> Direct one-tap access to resume an incomplete application or check disbursement updates.</li>
+                            <li><strong class="text-white">Plain-language status explanations:</strong> Explains what statuses such as "Pending" mean and what action (if any) the student needs to take.</li>
+                            <li><strong class="text-white">Visible Help &amp; Support route:</strong> Provides an accessible path to report or resolve incorrect funding records.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Other Two Alternatives Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <article class="glass-card rounded-2xl p-7">
+                            <div class="mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/[0.07] text-slate-300 border border-white/[0.1]">Score: 19 / 30</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Alternative 1: Dashboard-Centred Design</h3>
+                            <p class="text-slateText text-sm sm:text-base leading-relaxed">
+                                Organizes the interface around summary cards and notifications on a single dashboard. While effective for checking status at a glance, card overload creates heavy scrolling on mobile phones and leaves complex multi-stage forms unguided.
+                            </p>
+                        </article>
+
+                        <article class="glass-card rounded-2xl p-7">
+                            <div class="mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/[0.07] text-slate-300 border border-white/[0.1]">Score: 22 / 30</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Alternative 3: Service-Centred Navigation</h3>
+                            <p class="text-slateText text-sm sm:text-base leading-relaxed">
+                                Provides all users with one fixed five-section menu (<em class="text-slate-200">Applications, Funding Information, Loan Management, Notifications, Help &amp; Support</em>). Consistent across cohorts, but service labels can confuse novices and tasks span multiple sections.
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3.5 pt-2">
+                        <a href="#project-hef" data-page="project-hef" class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">&larr; Back to Project Overview</a>
+                        <a href="#hef-slides" data-page="hef-slides" class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Next: Presentation Slides &rarr;</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =============================================================
+             VIEW: PRESENTATION SLIDES (hef-slides)
+             ============================================================= -->
+        <div id="view-hef-slides" class="page-view" hidden>
+            <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
+                <div class="horizon-arc" aria-hidden="true"></div>
+                <div class="max-w-5xl mx-auto">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 mb-3">HEF Student Portal Redesign</p>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Presentation Slides</h1>
+                    <p class="text-slateText text-base sm:text-lg max-w-2xl">
+                        Browse the project presentation slides directly below or download the PowerPoint file.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-14 px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto space-y-8">
+                    <div class="glass-card rounded-2xl p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <h2 class="text-xl font-bold text-white">HEF Student Portal Redesign Deck</h2>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">hef-portal.pptx</span>
+                        </div>
+
+                        <div class="relative w-full aspect-video min-h-[300px] sm:min-h-[420px] rounded-xl overflow-hidden bg-[#060D1B] border border-white/[0.1]">
+                            <iframe
+                                id="ppt-embed-frame"
+                                title="HEF Student Portal Redesign PowerPoint Presentation"
+                                class="w-full h-full border-0 block"
+                                loading="lazy"
+                                allowfullscreen>
+                            </iframe>
+
+                            <div id="ppt-local-fallback" class="hidden flex-col items-center justify-center text-center h-full p-6 sm:p-10 gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <p class="text-slateText text-sm sm:text-base max-w-md">
+                                    You are viewing this prototype locally or in a sandboxed preview. When hosted on a public HTTPS domain, <code class="text-cyan-300">hef-portal.pptx</code> embeds interactively here.
+                                </p>
+                                <a href="hef-portal.pptx" class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Open hef-portal.pptx</a>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3.5 mt-6">
+                            <a href="hef-portal.pptx" download="hef-portal.pptx" class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">
+                                Download Presentation (.pptx)
+                            </a>
+                            <a id="ppt-fullscreen-link" href="hef-portal.pptx" target="_blank" rel="noopener" class="btn-outline-pill px-6 py-2.5 rounded-full text-sm font-semibold">
+                                Open Fullscreen in New Tab
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <a href="#project-hef" data-page="project-hef" class="btn-outline-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
+                            <span>&larr; Back to Project Overview</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
 
     </main>
 
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container footer-inner">
+    <!-- =================================================================
+         FOOTER
+         ================================================================= -->
+    <footer class="border-t border-white/[0.07] bg-[#02060E] py-7 px-4 sm:px-6 text-xs sm:text-sm text-slateText">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <p>&copy; 2026 Servora Technologies. All rights reserved.</p>
-            <p><a href="mailto:[company-email]">[company-email]</a></p>
+            <p class="flex items-center gap-3">
+                <a href="contact.html" class="text-slate-300 hover:text-cyan-400 transition">Contact us</a>
+            </p>
         </div>
     </footer>
 
-
+    <script src="script.js"></script>
 </body>
 </html>
