@@ -202,9 +202,6 @@
                             </a>
                         </div>
                     </article>
-
-                    <p class="pt-2 text-sm text-slateText/75">More projects will be added here as Servora Technologies
-                        takes on new work.</p>
                 </div>
             </section>
         </div>
@@ -831,13 +828,32 @@
     <!-- =================================================================
          FOOTER
          ================================================================= -->
-    <footer class="border-t border-white/[0.07] bg-[#02060E] py-7 px-4 sm:px-6 text-xs sm:text-sm text-slateText">
-        <div
-            class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-            <p>&copy; 2026 Servora Technologies. All rights reserved.</p>
-            <p class="flex items-center gap-3">
-                <a href="contact.html" class="text-slate-300 hover:text-cyan-400 transition">Contact us</a>
-            </p>
+    <footer class="border-t border-white/[0.07] bg-[#02060E] py-8 sm:py-10 px-4 sm:px-6 text-sm text-slateText">
+        <div class="max-w-6xl mx-auto">
+            <div
+                class="grid grid-cols-1 gap-6 border-b border-white/[0.07] pb-7 sm:grid-cols-2 sm:items-center lg:grid-cols-[1fr_auto_auto]">
+                <a href="index.html"
+                    class="inline-flex w-fit items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                    aria-label="Servora Technologies, Home">
+                    <img src="logo.jpeg" alt="" class="h-10 w-10 rounded-xl object-cover">
+                    <span class="flex flex-col leading-tight">
+                        <span class="font-bold tracking-tight text-white">Servora</span>
+                        <span
+                            class="text-[10px] font-medium uppercase tracking-widest text-cyan-400/90">Technologies</span>
+                    </span>
+                </a>
+                <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <a href="index.html" class="footer-nav-link text-slateText transition hover:text-white">Home</a>
+                    <a href="projects.html"
+                        class="footer-nav-link text-slateText transition hover:text-white">Projects</a>
+                    <a href="team.html" class="footer-nav-link text-slateText transition hover:text-white">Team</a>
+                </nav>
+                <a href="contact.html"
+                    class="btn-outline-pill w-fit px-5 py-2.5 rounded-full text-sm font-semibold">Contact us</a>
+            </div>
+            <div class="pt-6 text-center text-xs text-slateText/80 sm:text-left">
+                <p>&copy; 2026 Servora Technologies. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 

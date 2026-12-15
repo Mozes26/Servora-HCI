@@ -76,6 +76,51 @@ textarea:focus-visible {
     }
 }
 
+.team-member-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.team-member-card::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.8), transparent);
+    content: "";
+    pointer-events: none;
+}
+
+.team-avatar-frame {
+    flex: none;
+    padding: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.8), rgba(31, 162, 255, 0.12) 65%);
+    box-shadow: 0 0 28px rgba(31, 162, 255, 0.18);
+}
+
+.team-avatar-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(3, 8, 19, 0.9);
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.team-member-role {
+    max-width: 100%;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: rgba(31, 162, 255, 0.08);
+    color: #BAE6FD;
+}
+
+.footer-nav-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+}
+
 /* Smart Sticky Header: Hides on scroll down, immediately reveals on scroll up */
 #site-header {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
