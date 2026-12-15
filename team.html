@@ -1,134 +1,194 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="The Servora Technologies team: research, interaction design, technology, and evaluation.">
+    <meta name="description" content="Meet the multidisciplinary team behind Servora Technologies.">
     <title>Team | Servora Technologies</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#030813',
+                        surface: '#0A1222',
+                        surfaceLight: '#0F1A2E',
+                        electric: '#1FA2FF',
+                        electricHover: '#3BB0FF',
+                        cyanGlow: '#38BDF8',
+                        slateText: '#94A3B8',
+                        crispWhite: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
+<body class="min-h-screen flex flex-col bg-midnight text-crispWhite antialiased selection:bg-electric selection:text-midnight">
 
+    <!-- Skip Link for Accessibility -->
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-electric focus:text-midnight focus:font-semibold">
+        Skip to main content
+    </a>
 
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <!-- =================================================================
+         STICKY TRANSLUCENT DARK GLASS HEADER
+         ================================================================= -->
+    <header id="site-header" class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
 
-
-    <!-- HEADER -->
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="index.html" class="brand" aria-label="Servora Technologies, home">
-                <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                    <rect width="40" height="40" rx="10" fill="#0A5E5C"/>
-                    <path d="M9 24 C13 14, 17 14, 20 20 S27 26, 31 16" fill="none" stroke="#9FE3D8" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-                <span class="brand-text">
-                    <strong>Servora</strong>
-                    <span>Technologies</span>
-                </span>
+            <!-- Brand Logo with Glowing Cyan Wave Mark -->
+            <a href="index.html" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl" aria-label="Servora Technologies, Home">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#0E2448] to-[#061126] border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/60 transition">
+                    <svg class="w-6 h-6" viewBox="0 0 40 40" aria-hidden="true">
+                        <defs>
+                            <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="2" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <path d="M8 24 C12 13, 17 13, 20 20 S28 27, 32 15" fill="none" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" filter="url(#cyan-glow)"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-base sm:text-lg font-bold tracking-tight text-white">Servora</span>
+                    <span class="text-[11px] font-medium uppercase tracking-widest text-cyan-400/90">Technologies</span>
+                </div>
             </a>
-            <nav aria-label="Main navigation">
-                <ul class="nav-list">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="team.html" aria-current="page">Team</a></li>
-                    <li><a href="mailto:[company-email]">Contact</a></li>
-                </ul>
+
+            <!-- Desktop Center Navigation -->
+            <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1">
+                <a href="index.html" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Home</a>
+                <a href="projects.html" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Projects</a>
+                <a href="team.html" aria-current="page" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-white bg-white/[0.09] transition">Team</a>
+            </nav>
+
+            <!-- Right Electric-Blue Pill CTA & Mobile Hamburger -->
+            <div class="flex items-center gap-3">
+                <a href="contact.html" class="nav-cta btn-electric-pill inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold">
+                    <span>Contact</span>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.05] border border-white/[0.12] text-white hover:bg-white/[0.1] transition">
+                    <svg id="icon-hamburger" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-nav-drawer" class="hidden md:hidden bg-[#060E1F]/95 backdrop-blur-2xl border-b border-cyan-500/20 px-4 pt-3 pb-5">
+            <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5">
+                <a href="index.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05]">Home</a>
+                <a href="projects.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05]">Projects</a>
+                <a href="team.html" aria-current="page" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-white bg-electric/15 border border-electric/30">Team</a>
+                <a href="contact.html" class="mobile-nav-link mt-2 btn-electric-pill text-center py-3 rounded-full text-sm font-bold">Contact Us</a>
             </nav>
         </div>
     </header>
 
-
-    <main id="main">
-
-
-        <!-- PAGE HEADER -->
-        <section class="page-hero" aria-labelledby="team-title">
-            <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb">
-                    <ol>
-                        <li><a href="index.html">Home</a></li>
-                        <li aria-current="page">Team</li>
-                    </ol>
-                </nav>
-                <p class="eyebrow">Our people</p>
-                <h1 id="team-title">The team behind Servora Technologies</h1>
-                <p class="lead">
-                    We are a multidisciplinary group covering research, interaction design, technology, and evaluation.
-                    Our current project is the <a href="projects.html">HEF Student Portal Redesign</a>.
-                </p>
-            </div>
-        </section>
-
-
-        <!-- TEAM GRID -->
-        <section class="section" aria-labelledby="members-title">
-            <div class="container">
-                <h2 id="members-title" class="visually-hidden">Team members</h2>
-
-
-                <div class="team-grid">
-                    <article class="member">
-                        <div class="avatar" aria-hidden="true">M1</div>
-                        <h3>[Member 1 Name]</h3>
-                        <p class="role">Lead HCI Researcher</p>
-                        <p>Leads the problem investigation, including the online feedback review, portal inspection, student interviews and task analysis.</p>
-                        <div class="member-links">
-                            <a href="mailto:[email1]">Email</a>
-                            <a href="[profile-link-1]">Profile</a>
-                        </div>
-                    </article>
-
-
-                    <article class="member">
-                        <div class="avatar" aria-hidden="true">M2</div>
-                        <h3>[Member 2 Name]</h3>
-                        <p class="role">UI/UX Designer and Prototyper</p>
-                        <p>Leads the design alternatives, wireframes, interactive prototype and visual design system.</p>
-                        <div class="member-links">
-                            <a href="mailto:[email2]">Email</a>
-                            <a href="[profile-link-2]">Portfolio</a>
-                        </div>
-                    </article>
-
-
-                    <article class="member">
-                        <div class="avatar" aria-hidden="true">M3</div>
-                        <h3>[Member 3 Name]</h3>
-                        <p class="role">Systems and Technology Architect</p>
-                        <p>Leads the technology review, prototype implementation and maintenance of this website.</p>
-                        <div class="member-links">
-                            <a href="mailto:[email3]">Email</a>
-                            <a href="[profile-link-3]">GitHub</a>
-                        </div>
-                    </article>
-
-
-                    <article class="member">
-                        <div class="avatar" aria-hidden="true">M4</div>
-                        <h3>[Member 4 Name]</h3>
-                        <p class="role">Usability Analyst and Ethics Lead</p>
-                        <p>Leads the evaluation plan, SUS questionnaire, accessibility audit and data protection review.</p>
-                        <div class="member-links">
-                            <a href="mailto:[email4]">Email</a>
-                            <a href="[profile-link-4]">Profile</a>
-                        </div>
-                    </article>
+    <!-- =================================================================
+         MAIN CONTENT AREA (TEAM)
+         ================================================================= -->
+    <main id="main" class="flex-1">
+        <div class="page-view">
+            <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
+                <div class="horizon-arc" aria-hidden="true"></div>
+                <div class="max-w-6xl mx-auto">
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">The team behind Servora Technologies</h1>
+                    <p class="text-slateText text-base sm:text-lg max-w-3xl">
+                        We are a multidisciplinary group covering user research, interaction design, systems engineering, and usability evaluation. Together, we plan, prototype, and test digital services to make sure every interface is clear, accessible, and dependable for the people who use it.
+                    </p>
                 </div>
-            </div>
-        </section>
+            </section>
 
+            <section class="py-16 px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                    <!-- Member 1 -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-cyan-400/35 bg-[#0A162B] shadow-[0_0_24px_rgba(31,162,255,0.2)] mb-4">
+                            <img src="image1.jpeg"
+                                 alt="[Member 1 Name]"
+                                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 fill=%22%230A162B%22/><circle cx=%2264%22 cy=%2248%22 r=%2222%22 fill=%22%2338BDF8%22 fill-opacity=%220.35%22/><path d=%22M24 114c4-22 20-34 40-34s36 12 40 34%22 fill=%22%2338BDF8%22 fill-opacity=%220.35%22/></svg>';"
+                                 class="w-full h-full object-cover object-center">
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-white">[Member 1 Name]</h2>
+                        <p class="text-xs sm:text-sm font-medium text-cyan-400 mt-1">Lead HCI Researcher</p>
+                    </div>
 
+                    <!-- Member 2 -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-cyan-400/35 bg-[#0A162B] shadow-[0_0_24px_rgba(31,162,255,0.2)] mb-4">
+                            <img src="image2.jpeg"
+                                 alt="[Member 2 Name]"
+                                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 fill=%22%230A162B%22/><circle cx=%2264%22 cy=%2248%22 r=%2222%22 fill=%22%2338BDF8%22 fill-opacity=%220.35%22/><path d=%22M24 114c4-22 20-34 40-34s36 12 40 34%22 fill=%22%2338BDF8%22 fill-opacity=%220.35%22/></svg>';"
+                                 class="w-full h-full object-cover object-center">
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-white">[Member 2 Name]</h2>
+                        <p class="text-xs sm:text-sm font-medium text-cyan-400 mt-1">Systems &amp; Technology Architect</p>
+                    </div>
+
+                    <!-- Member 3 (UI/UX Designer - image3.jpeg) -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-cyan-400/35 bg-[#0A162B] shadow-[0_0_24px_rgba(31,162,255,0.2)] mb-4">
+                            <img src="image3.jpeg"
+                                 alt="Moses Nyamanyi"
+                                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 fill=%22%230A162B%22/><circle cx=%2264%22 cy=%2248%22 r=%2222%22 fill=%22%2338BDF8%22 fill-opacity=%220.35%22/><path d=%22M24 114c4-22 20-34 40-34s36 12 40 34%22 fill=%22%2338BDF8%22 fill-opacity=%220.35%22/></svg>';"
+                                 class="w-full h-full object-cover object-center">
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-white">Moses Nyamanyi</h2>
+                        <p class="text-xs sm:text-sm font-medium text-cyan-400 mt-1">UI/UX Designer</p>
+                    </div>
+
+                    <!-- Member 4 -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-cyan-400/35 bg-[#0A162B] shadow-[0_0_24px_rgba(31,162,255,0.2)] mb-4">
+                            <img src="image4.jpeg"
+                                 alt="[Member 4 Name]"
+                                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><rect width=%22128%22 height=%22128%22 fill=%22%230A162B%22/><circle cx=%2264%22 cy=%2248%22 r=%2222%22 fill=%22%2338BDF8%22 fill-opacity=%220.35%22/><path d=%22M24 114c4-22 20-34 40-34s36 12 40 34%22 fill=%22%2338BDF8%22 fill-opacity=%220.35%22/></svg>';"
+                                 class="w-full h-full object-cover object-center">
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-white">[Member 4 Name]</h2>
+                        <p class="text-xs sm:text-sm font-medium text-cyan-400 mt-1">Usability Analyst &amp; Ethics Lead</p>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container footer-inner">
+    <!-- =================================================================
+         FOOTER
+         ================================================================= -->
+    <footer class="border-t border-white/[0.07] bg-[#02060E] py-7 px-4 sm:px-6 text-xs sm:text-sm text-slateText">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <p>&copy; 2026 Servora Technologies. All rights reserved.</p>
-            <p><a href="mailto:[company-email]">[company-email]</a></p>
+            <p class="flex items-center gap-3">
+                <a href="contact.html" class="text-slate-300 hover:text-cyan-400 transition">Contact us</a>
+            </p>
         </div>
     </footer>
 
-
+    <script src="script.js"></script>
 </body>
 </html>
