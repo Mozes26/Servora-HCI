@@ -4,7 +4,9 @@
         'project-hef': 'HEF Student Portal Redesign | Servora Technologies',
         'hef-problem': 'Problem Domain — HEF Student Portal Redesign | Servora Technologies',
         'hef-alternatives': 'Design Alternatives — HEF Student Portal Redesign | Servora Technologies',
-        'hef-slides': 'Presentation Slides — HEF Student Portal Redesign | Servora Technologies'
+        'hef-slides': 'Presentation Slides — HEF Student Portal Redesign | Servora Technologies',
+        'project-real-estate': 'Real Estate Management System | Servora Technologies',
+        'project-farm': 'Farm Management Information System | Servora Technologies'
     };
 
     const siteHeader = document.getElementById('site-header');

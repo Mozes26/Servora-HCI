@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,22 +35,29 @@
     </script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen flex flex-col bg-midnight text-crispWhite antialiased selection:bg-electric selection:text-midnight">
+
+<body
+    class="min-h-screen flex flex-col bg-midnight text-crispWhite antialiased selection:bg-electric selection:text-midnight">
 
     <!-- Skip Link for Accessibility -->
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-electric focus:text-midnight focus:font-semibold">
+    <a href="#main"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-electric focus:text-midnight focus:font-semibold">
         Skip to main content
     </a>
 
     <!-- =================================================================
          STICKY TRANSLUCENT DARK GLASS HEADER
          ================================================================= -->
-    <header id="site-header" class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
+    <header id="site-header"
+        class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
 
             <!-- Brand Logo with Glowing Cyan Wave Mark -->
-            <a href="index.html" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl" aria-label="Servora Technologies, Home">
-                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#0E2448] to-[#061126] border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/60 transition">
+            <a href="index.html"
+                class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl"
+                aria-label="Servora Technologies, Home">
+                <div
+                    class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#0E2448] to-[#061126] border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/60 transition">
                     <svg class="w-6 h-6" viewBox="0 0 40 40" aria-hidden="true">
                         <defs>
                             <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
@@ -60,7 +68,8 @@
                                 </feMerge>
                             </filter>
                         </defs>
-                        <path d="M8 24 C12 13, 17 13, 20 20 S28 27, 32 15" fill="none" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" filter="url(#cyan-glow)"/>
+                        <path d="M8 24 C12 13, 17 13, 20 20 S28 27, 32 15" fill="none" stroke="#38BDF8"
+                            stroke-width="3.2" stroke-linecap="round" filter="url(#cyan-glow)" />
                     </svg>
                 </div>
                 <div class="flex flex-col leading-tight">
@@ -70,27 +79,38 @@
             </a>
 
             <!-- Desktop Center Navigation -->
-            <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1">
-                <a href="index.html" aria-current="page" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-white bg-white/[0.09] transition">Home</a>
-                <a href="projects.html" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Projects</a>
-                <a href="team.html" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Team</a>
+            <nav aria-label="Main navigation"
+                class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1">
+                <a href="index.html" aria-current="page"
+                    class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-white bg-white/[0.09] transition">Home</a>
+                <a href="projects.html"
+                    class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Projects</a>
+                <a href="team.html"
+                    class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Team</a>
             </nav>
 
             <!-- Right Electric-Blue Pill CTA & Mobile Hamburger -->
             <div class="flex items-center gap-3">
-                <a href="contact.html" class="nav-cta btn-electric-pill inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold">
+                <a href="contact.html"
+                    class="nav-cta btn-electric-pill inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold">
                     <span>Contact</span>
                     <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+                        <path fill-rule="evenodd"
+                            d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                            clip-rule="evenodd" />
                     </svg>
                 </a>
 
                 <!-- Mobile Menu Toggle -->
-                <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.05] border border-white/[0.12] text-white hover:bg-white/[0.1] transition">
-                    <svg id="icon-hamburger" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer"
+                    aria-label="Toggle navigation menu"
+                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.05] border border-white/[0.12] text-white hover:bg-white/[0.1] transition">
+                    <svg id="icon-hamburger" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
-                    <svg id="icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg id="icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
@@ -98,12 +118,18 @@
         </div>
 
         <!-- Mobile Dropdown Drawer -->
-        <div id="mobile-nav-drawer" class="hidden md:hidden bg-[#060E1F]/95 backdrop-blur-2xl border-b border-cyan-500/20 px-4 pt-3 pb-5">
+        <div id="mobile-nav-drawer"
+            class="hidden md:hidden bg-[#060E1F]/95 backdrop-blur-2xl border-b border-cyan-500/20 px-4 pt-3 pb-5">
             <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5">
-                <a href="index.html" aria-current="page" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-white bg-electric/15 border border-electric/30">Home</a>
-                <a href="projects.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05]">Projects</a>
-                <a href="team.html" class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05]">Team</a>
-                <a href="contact.html" class="mobile-nav-link mt-2 btn-electric-pill text-center py-3 rounded-full text-sm font-bold">Contact Us</a>
+                <a href="index.html" aria-current="page"
+                    class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-semibold text-white bg-electric/15 border border-electric/30">Home</a>
+                <a href="projects.html"
+                    class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05]">Projects</a>
+                <a href="team.html"
+                    class="mobile-nav-link px-4 py-3 rounded-xl text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05]">Team</a>
+                <a href="contact.html"
+                    class="mobile-nav-link mt-2 btn-electric-pill text-center py-3 rounded-full text-sm font-bold">Contact
+                    Us</a>
             </nav>
         </div>
     </header>
@@ -121,8 +147,9 @@
                         Servora Technologies
                     </h1>
                     <p class="text-base sm:text-lg text-slateText max-w-2xl mx-auto leading-relaxed">
-                        We design and test practical digital services that people can understand, use and trust.
-                        Our work starts with the people who will use a service and ends with evidence that it works for them.
+                        We design, develop and test practical digital services that people can require, use and trust.
+                        Our work starts with the people who will use a service and ends with evidence that it works for
+                        them.
                     </p>
                 </div>
             </section>
@@ -136,38 +163,50 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <article class="glass-card glass-card-interactive rounded-2xl p-7">
-                            <div class="w-11 h-11 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400 mb-5">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            <div
+                                class="w-11 h-11 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400 mb-5">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-2.5">Research</h3>
                             <p class="text-slateText text-sm sm:text-base leading-relaxed">
-                                We study how people really use a service, where they struggle, and what they need from it.
+                                We study how people really use a service, where they struggle, and what they need from
+                                it.
                             </p>
                         </article>
 
                         <article class="glass-card glass-card-interactive rounded-2xl p-7">
-                            <div class="w-11 h-11 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400 mb-5">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                            <div
+                                class="w-11 h-11 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400 mb-5">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
                                 </svg>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-2.5">Design</h3>
                             <p class="text-slateText text-sm sm:text-base leading-relaxed">
-                                We develop clear, accessible interfaces and test alternative designs before choosing one to build.
+                                We develop clear, accessible interfaces and test alternative designs before choosing one
+                                to build.
                             </p>
                         </article>
 
                         <article class="glass-card glass-card-interactive rounded-2xl p-7">
-                            <div class="w-11 h-11 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400 mb-5">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <div
+                                class="w-11 h-11 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400 mb-5">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-2.5">Evaluation</h3>
                             <p class="text-slateText text-sm sm:text-base leading-relaxed">
-                                We test prototypes with real users, check accessibility against WCAG 2.2, and report what we find.
+                                We test prototypes with real users, check accessibility against WCAG 2.2, and report
+                                what we find.
                             </p>
                         </article>
                     </div>
@@ -184,11 +223,14 @@
                     <article class="glass-card glass-card-interactive rounded-2xl p-7 sm:p-9 relative overflow-hidden">
                         <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">HEF Student Portal Redesign</h3>
                         <p class="text-slateText text-base max-w-3xl leading-relaxed mb-7">
-                            A redesign of the student-facing interface of the Higher Education Financing (HEF) Student Portal in Kenya,
-                            focused on helping first-time and continuing students complete applications and track funding across smartphones, tablets, and computers.
+                            A redesign of the student-facing interface of the Higher Education Financing (HEF) Student
+                            Portal in Kenya,
+                            focused on helping first-time and continuing students complete applications and track
+                            funding across smartphones, tablets, and computers.
                         </p>
                         <div class="flex flex-wrap gap-3.5">
-                            <a href="projects.html#project-hef" class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Open project</a>
+                            <a href="projects.html#project-hef"
+                                class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Open project</a>
                         </div>
                     </article>
                 </div>
@@ -200,22 +242,26 @@
                     <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8">Explore</h2>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <article class="glass-card glass-card-interactive rounded-2xl p-7 flex flex-col justify-between">
+                        <article
+                            class="glass-card glass-card-interactive rounded-2xl p-7 flex flex-col justify-between">
                             <div>
                                 <h3 class="text-xl font-bold text-white mb-2">Projects</h3>
                                 <p class="text-slateText text-sm sm:text-base mb-6">
-                                    See our current work, explore the problem domain, design alternatives, and presentation slides.
+                                    See our current work, explore the problem domain, design alternatives, and
+                                    presentation slides.
                                 </p>
                             </div>
                             <div>
-                                <a href="projects.html" class="btn-outline-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
+                                <a href="projects.html"
+                                    class="btn-outline-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
                                     <span>View projects</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
                             </div>
                         </article>
 
-                        <article class="glass-card glass-card-interactive rounded-2xl p-7 flex flex-col justify-between">
+                        <article
+                            class="glass-card glass-card-interactive rounded-2xl p-7 flex flex-col justify-between">
                             <div>
                                 <h3 class="text-xl font-bold text-white mb-2">Team</h3>
                                 <p class="text-slateText text-sm sm:text-base mb-6">
@@ -223,7 +269,8 @@
                                 </p>
                             </div>
                             <div>
-                                <a href="team.html" class="btn-outline-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
+                                <a href="team.html"
+                                    class="btn-outline-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
                                     <span>Meet the team</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
@@ -239,7 +286,8 @@
          FOOTER
          ================================================================= -->
     <footer class="border-t border-white/[0.07] bg-[#02060E] py-7 px-4 sm:px-6 text-xs sm:text-sm text-slateText">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div
+            class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <p>&copy; 2026 Servora Technologies. All rights reserved.</p>
             <p class="flex items-center gap-3">
                 <a href="contact.html" class="text-slate-300 hover:text-cyan-400 transition">Contact us</a>
@@ -249,4 +297,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
