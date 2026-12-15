@@ -256,3 +256,28 @@ input:checked + .toggle-track .toggle-thumb {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Force Navigation Bar Full-Width Edge Alignment */
+#site-header > div:first-child {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 1rem !important;  /* 16px from far left edge */
+    padding-right: 1rem !important; /* 16px from far right edge */
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    position: relative !important;
+}
+
+@media (min-width: 768px) {
+    #site-header > div:first-child {
+        padding-left: 1.5rem !important;  /* 24px from far left edge on desktop */
+        padding-right: 1.5rem !important; /* 24px from far right edge on desktop */
+    }
+
+    #site-header nav[aria-label="Main navigation"] {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+}

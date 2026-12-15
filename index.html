@@ -52,11 +52,11 @@
          ================================================================= -->
     <header id="site-header"
         class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <div class="relative w-full px-4 md:px-6 h-16 sm:h-[72px] flex items-center justify-between">
 
-            <!-- Brand Logo -->
+            <!-- Brand Logo & Company Name (Far Left) -->
             <a href="index.html"
-                class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl"
+                class="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-electric rounded-xl"
                 aria-label="Servora Technologies, Home">
                 <div
                     class="relative w-10 h-10 rounded-xl overflow-hidden bg-white border border-cyan-400/35 flex items-center justify-center shadow-[0_0_20px_rgba(31,162,255,0.28)] group-hover:border-cyan-300/70 transition">
@@ -68,9 +68,9 @@
                 </div>
             </a>
 
-            <!-- Desktop Center Navigation -->
+            <!-- Desktop Center Navigation (Centered in Viewport) -->
             <nav aria-label="Main navigation"
-                class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1">
+                class="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1">
                 <a href="index.html" aria-current="page"
                     class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-white bg-white/[0.09] transition">Home</a>
                 <a href="projects.html"
@@ -79,8 +79,8 @@
                     class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-slateText hover:text-white hover:bg-white/[0.05] transition">Team</a>
             </nav>
 
-            <!-- Right Electric-Blue Pill CTA & Mobile Hamburger -->
-            <div class="flex items-center gap-3">
+            <!-- Right Electric-Blue Contact Pill & Mobile Hamburger (Far Right) -->
+            <div class="flex items-center gap-3 shrink-0">
                 <a href="contact.html"
                     class="nav-cta btn-electric-pill hidden md:inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-bold">
                     <span>Contact</span>
