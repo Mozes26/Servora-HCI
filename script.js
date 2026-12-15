@@ -25,7 +25,7 @@
                              !['localhost', '127.0.0.1'].includes(window.location.hostname);
 
         if (isPublicHttp) {
-            const publicPptUrl = new URL('hef-portal.pptx', window.location.href).href;
+            const publicPptUrl = new URL('HEF Student Portal Redesign Problem Domain and Design Alternatives.pptx', window.location.href).href;
             if (!pptFrame.src) {
                 pptFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(publicPptUrl);
             }
