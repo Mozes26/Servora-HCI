@@ -120,7 +120,8 @@
             history.pushState({ page: pageKey }, '', '#' + pageKey);
         }
 
-        window.scrollTo({ top: 0, behavior: instantScroll ? 'auto' : 'smooth' });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: instantScroll || reduceMotion ? 'auto' : 'smooth' });
     }
 
     if (document.getElementById('view-projects')) {
