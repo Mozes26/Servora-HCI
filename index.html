@@ -457,7 +457,7 @@
           outline:none;
         }
         textarea.form-control{
-          min-height:125px;
+          min-height:135px;
           resize:vertical;
           line-height:1.5;
         }
@@ -1218,8 +1218,8 @@
 
                                     <div class="form-row-2">
                                         <div class="form-group">
-                                            <label for="contact-email">Work Email</label>
-                                            <input type="email" id="contact-email" name="email" class="form-control" placeholder="Enter work email" required>
+                                            <label for="contact-email">Email Address</label>
+                                            <input type="email" id="contact-email" name="email" class="form-control" placeholder="Enter email address" required>
                                         </div>
 
                                         <div class="form-group">
@@ -1234,18 +1234,6 @@
                                                 </select>
                                                 <input type="tel" id="contact-phone" name="phone" class="phone-number-field" placeholder="Enter phone number">
                                             </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-row-2">
-                                        <div class="form-group">
-                                            <label for="contact-job">Job Title</label>
-                                            <input type="text" id="contact-job" name="jobTitle" class="form-control" placeholder="Enter job title">
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label for="contact-company">Company Name</label>
-                                            <input type="text" id="contact-company" name="company" class="form-control" placeholder="Enter company name">
                                         </div>
                                     </div>
 
@@ -1397,8 +1385,6 @@
                     const email = document.getElementById('contact-email').value.trim();
                     const code = document.getElementById('contact-code').value;
                     const phone = document.getElementById('contact-phone').value.trim();
-                    const job = document.getElementById('contact-job').value.trim();
-                    const company = document.getElementById('contact-company').value.trim();
                     const message = document.getElementById('contact-message').value.trim();
 
                     const fullName = (firstName + ' ' + lastName).trim();
@@ -1407,10 +1393,8 @@
                     const subject = encodeURIComponent('Website Inquiry from ' + fullName);
                     const body = encodeURIComponent(
                         'Name: ' + fullName + '\n' +
-                        'Work Email: ' + email + '\n' +
-                        'Phone: ' + fullPhone + '\n' +
-                        'Job Title: ' + (job || 'Not provided') + '\n' +
-                        'Company: ' + (company || 'Not provided') + '\n\n' +
+                        'Email: ' + email + '\n' +
+                        'Phone: ' + fullPhone + '\n\n' +
                         message
                     );
 
