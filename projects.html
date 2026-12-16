@@ -265,9 +265,9 @@
                             <a href="#hef-slides" data-page="hef-slides"
                                 class="glass-card glass-card-interactive rounded-2xl p-6 block group">
                                 <h3 class="text-lg font-bold text-white mt-1 mb-2 group-hover:text-cyan-300 transition">
-                                    Presentation Slides &rarr;</h3>
-                                <p class="text-sm text-slateText">View or download the project presentation deck
-                                    (hef-portal.pptx).</p>
+                                    Presentation &amp; Report &rarr;</h3>
+                                <p class="text-sm text-slateText">View or download the presentation slides
+                                    (hef-portal.pptx) and Word report (hef-portal-word.docx).</p>
                             </a>
                         </div>
                     </div>
@@ -524,7 +524,7 @@
                             class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">&larr; Back to
                             Project Overview</a>
                         <a href="#hef-slides" data-page="hef-slides"
-                            class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Next: Presentation Slides
+                            class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Next: Presentation &amp; Report
                             &rarr;</a>
                     </div>
                 </div>
@@ -532,65 +532,116 @@
         </div>
 
         <!-- =============================================================
-             VIEW: PRESENTATION SLIDES (hef-slides)
+             VIEW: PRESENTATION SLIDES & WORD REPORT (hef-slides)
              ============================================================= -->
         <div id="view-hef-slides" class="page-view" hidden>
             <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
                 <div class="horizon-arc" aria-hidden="true"></div>
-                <div class="max-w-5xl mx-auto">
+                <div class="max-w-6xl mx-auto">
 
-                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Presentation Slides</h1>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Presentation &amp; Report</h1>
                     <p class="text-slateText text-base sm:text-lg max-w-2xl">
-                        Browse the project presentation slides directly below or download the PowerPoint file.
+                        Browse the project presentation slides and full Word documentation side by side, or download
+                        either file.
                     </p>
                 </div>
             </section>
 
             <section class="py-14 px-4 sm:px-6">
-                <div class="max-w-5xl mx-auto space-y-8">
-                    <div class="glass-card rounded-2xl p-6 sm:p-8">
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                            <h2 class="text-xl font-bold text-white">HEF Student Portal Redesign Deck</h2>
-                            <span
-                                class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">hef-portal.pptx</span>
-                        </div>
+                <div class="max-w-6xl mx-auto space-y-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- PowerPoint Presentation Card -->
+                        <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                                <h2 class="text-xl font-bold text-white">HEF Student Portal Redesign Deck</h2>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">hef-portal.pptx</span>
+                            </div>
 
-                        <div
-                            class="relative w-full aspect-video min-h-[300px] sm:min-h-[420px] rounded-xl overflow-hidden bg-[#060D1B] border border-white/[0.1]">
-                            <iframe id="ppt-embed-frame" title="HEF Student Portal Redesign PowerPoint Presentation"
-                                class="w-full h-full border-0 block" loading="lazy" allowfullscreen>
-                            </iframe>
+                            <div
+                                class="relative w-full aspect-video min-h-[280px] sm:min-h-[340px] rounded-xl overflow-hidden bg-[#060D1B] border border-white/[0.1]">
+                                <iframe id="ppt-embed-frame" title="HEF Student Portal Redesign PowerPoint Presentation"
+                                    class="w-full h-full border-0 block" loading="lazy" allowfullscreen>
+                                </iframe>
 
-                            <div id="ppt-local-fallback"
-                                class="hidden flex-col items-center justify-center text-center h-full p-6 sm:p-10 gap-4">
-                                <div
-                                    class="w-12 h-12 rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400">
-                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                    </svg>
+                                <div id="ppt-local-fallback"
+                                    class="hidden flex-col items-center justify-center text-center h-full p-6 sm:p-8 gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400">
+                                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-slateText text-sm max-w-md">
+                                        You are viewing this prototype locally or in a sandboxed preview. When hosted on
+                                        a public HTTPS domain, <code class="text-cyan-300">hef-portal.pptx</code> embeds
+                                        interactively here.
+                                    </p>
+                                    <a href="hef-portal.pptx"
+                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Presentation
+                                        (.pptx)</a>
                                 </div>
-                                <p class="text-slateText text-sm sm:text-base max-w-md">
-                                    You are viewing this prototype locally or in a sandboxed preview. When hosted on a
-                                    public HTTPS domain, <code class="text-cyan-300">hef-portal.pptx</code> embeds
-                                    interactively here.
-                                </p>
-                                <a href="hef-portal.pptx"
-                                    class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Open Presentation
-                                    (.pptx)</a>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3 mt-6 pt-1">
+                                <a href="hef-portal.pptx" download="hef-portal.pptx"
+                                    class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
+                                    Download Slides (.pptx)
+                                </a>
+                                <a id="ppt-fullscreen-link" href="hef-portal.pptx" target="_blank" rel="noopener"
+                                    class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">
+                                    Open Fullscreen
+                                </a>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-3.5 mt-6">
-                            <a href="hef-portal.pptx" download="hef-portal.pptx"
-                                class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">
-                                Download Presentation (.pptx)
-                            </a>
-                            <a id="ppt-fullscreen-link" href="hef-portal.pptx" target="_blank" rel="noopener"
-                                class="btn-outline-pill px-6 py-2.5 rounded-full text-sm font-semibold">
-                                Open Fullscreen in New Tab
-                            </a>
+                        <!-- Word Document Report Card -->
+                        <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                                <h2 class="text-xl font-bold text-white">HEF Student Portal Redesign Report</h2>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">hef-portal-word.docx</span>
+                            </div>
+
+                            <div
+                                class="relative w-full aspect-video min-h-[280px] sm:min-h-[340px] rounded-xl overflow-hidden bg-[#060D1B] border border-white/[0.1]">
+                                <iframe id="doc-embed-frame" title="HEF Student Portal Redesign Word Document"
+                                    class="w-full h-full border-0 block" loading="lazy" allowfullscreen>
+                                </iframe>
+
+                                <div id="doc-local-fallback"
+                                    class="hidden flex-col items-center justify-center text-center h-full p-6 sm:p-8 gap-4">
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyan-400">
+                                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-slateText text-sm max-w-md">
+                                        You are viewing this prototype locally or in a sandboxed preview. When hosted on
+                                        a public HTTPS domain, <code class="text-cyan-300">hef-portal-word.docx</code>
+                                        embeds interactively here.
+                                    </p>
+                                    <a href="hef-portal-word.docx"
+                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Document
+                                        (.docx)</a>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3 mt-6 pt-1">
+                                <a href="hef-portal-word.docx" download="hef-portal-word.docx"
+                                    class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
+                                    Download Report (.docx)
+                                </a>
+                                <a id="doc-fullscreen-link" href="hef-portal-word.docx" target="_blank" rel="noopener"
+                                    class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">
+                                    Open Fullscreen
+                                </a>
+                            </div>
                         </div>
                     </div>
 
@@ -852,6 +903,28 @@
         </div>
     </footer>
 
+    <script>
+        (function () {
+            const docFrame = document.getElementById('doc-embed-frame');
+            const docFallback = document.getElementById('doc-local-fallback');
+            const docFullscreen = document.getElementById('doc-fullscreen-link');
+            if (!docFrame || !docFallback) return;
+
+            const isPublicHttps = window.location.protocol === 'https:' &&
+                !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+
+            if (isPublicHttps) {
+                const fileUrl = new URL('hef-portal-word.docx', window.location.href).href;
+                const embedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(fileUrl);
+                docFrame.src = embedUrl;
+                if (docFullscreen) docFullscreen.href = embedUrl;
+            } else {
+                docFrame.classList.add('hidden');
+                docFallback.classList.remove('hidden');
+                docFallback.classList.add('flex');
+            }
+        })();
+    </script>
     <script src="script.js"></script>
 </body>
 
