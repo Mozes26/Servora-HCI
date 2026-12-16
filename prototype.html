@@ -31,6 +31,11 @@
         }
     </script>
     <style>
+        /* Ensure [hidden] always overrides Tailwind flex/grid classes */
+        [hidden] {
+            display: none !important;
+        }
+
         button,
         a,
         input,
@@ -424,7 +429,7 @@
                         </div>
                     </div>
 
-                    <!-- STEP 2: PERSONAL & CONTACT DETAILS (Blank inputs) -->
+                    <!-- STEP 2: PERSONAL & CONTACT DETAILS -->
                     <div class="wizard-step space-y-5" data-step-panel="1" hidden>
                         <div class="border-b border-slate-100 pb-4">
                             <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 2 of 6 &bull;
@@ -482,7 +487,7 @@
                         </div>
                     </div>
 
-                    <!-- STEP 3: INSTITUTION & PROGRAMME DETAILS (Blank inputs) -->
+                    <!-- STEP 3: INSTITUTION & PROGRAMME DETAILS -->
                     <div class="wizard-step space-y-5" data-step-panel="2" hidden>
                         <div class="border-b border-slate-100 pb-4">
                             <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 3 of 6 &bull;
@@ -541,7 +546,7 @@
                         </div>
                     </div>
 
-                    <!-- STEP 4: HOUSEHOLD & GUARANTOR DETAILS (Blank inputs) -->
+                    <!-- STEP 4: HOUSEHOLD & GUARANTOR DETAILS -->
                     <div class="wizard-step space-y-5" data-step-panel="3" hidden>
                         <div class="border-b border-slate-100 pb-4">
                             <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 4 of 6 &bull;
@@ -602,7 +607,7 @@
                         </div>
                     </div>
 
-                    <!-- STEP 5: DOCUMENT UPLOADS (Starts empty; user selects files) -->
+                    <!-- STEP 5: DOCUMENT UPLOADS -->
                     <div class="wizard-step space-y-5" data-step-panel="4" hidden>
                         <div class="border-b border-slate-100 pb-4">
                             <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 5 of 6 &bull;
@@ -657,7 +662,7 @@
                         </div>
                     </div>
 
-                    <!-- STEP 6: REVIEW & SUBMIT (Populated dynamically from user inputs) -->
+                    <!-- STEP 6: REVIEW & SUBMIT -->
                     <div class="wizard-step space-y-6" data-step-panel="5" hidden>
                         <div class="border-b border-slate-100 pb-4">
                             <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 6 of 6 &bull;
@@ -1090,13 +1095,11 @@
          ================================================================= -->
     <script>
         (function () {
-            // Core Views
             const authGateway = document.getElementById('auth-gateway');
             const firstTimePortal = document.getElementById('first-time-portal');
             const continuingPortal = document.getElementById('continuing-portal');
             const headerSignoutBtn = document.getElementById('header-signout-btn');
 
-            // Auth Elements
             const tabSignin = document.getElementById('tab-signin');
             const tabSignup = document.getElementById('tab-signup');
             const signinForm = document.getElementById('signin-form');
@@ -1104,6 +1107,14 @@
             const authHeading = document.getElementById('auth-heading');
             const authSubheading = document.getElementById('auth-subheading');
             const authErrorBox = document.getElementById('auth-error-box');
+
+            function openPortalView(view) {
+                authGateway.hidden = view !== 'auth';
+                firstTimePortal.hidden = view !== 'first-time';
+                continuingPortal.hidden = view !== 'continuing';
+                headerSignoutBtn.hidden = view === 'auth';
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
 
             function showAuthMode(mode) {
                 authErrorBox.hidden = true;
@@ -1137,7 +1148,7 @@
                 document.getElementById('forgot-password-msg').hidden = false;
             });
 
-            // Handle Continuing Student Sign In
+            // Continuing Student Sign In -> Opens left-navigation portal cleanly
             signinForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const identifier = document.getElementById('signin-identifier').value.trim();
@@ -1150,16 +1161,12 @@
                 }
 
                 authErrorBox.hidden = true;
-                authGateway.hidden = true;
-                firstTimePortal.hidden = true;
-                continuingPortal.hidden = false;
-                headerSignoutBtn.hidden = false;
-
                 document.getElementById('cont-sidebar-user').textContent = identifier;
                 switchContinuingView('overview');
+                openPortalView('continuing');
             });
 
-            // Handle First-Time Applicant Sign Up -> Guided Application
+            // First-Time Applicant Sign Up -> Opens guided wizard cleanly
             signupForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const idType = document.getElementById('signup-id-type').value;
@@ -1174,31 +1181,22 @@
                     return;
                 }
 
-                // Carry registration ID forward into Step 2 so user doesn't retype it
                 document.getElementById('id-type').value = idType;
                 document.getElementById('id-number').value = idNum;
-
                 document.getElementById('ft-account-identifier').textContent = 'Applicant ID: ' + idNum;
                 document.getElementById('ft-account-subtext').textContent = 'KCSE Index: ' + kcse + ' • Email: ' + email;
 
                 authErrorBox.hidden = true;
-                authGateway.hidden = true;
-                continuingPortal.hidden = true;
-                firstTimePortal.hidden = false;
-                headerSignoutBtn.hidden = false;
-
                 showStep(0);
+                openPortalView('first-time');
             });
 
             // Sign Out -> Return to Sign In Gateway
             headerSignoutBtn.addEventListener('click', () => {
-                firstTimePortal.hidden = true;
-                continuingPortal.hidden = true;
-                headerSignoutBtn.hidden = true;
-                authGateway.hidden = false;
                 signinForm.reset();
                 signupForm.reset();
                 showAuthMode('signin');
+                openPortalView('auth');
             });
 
             // =================================================================
