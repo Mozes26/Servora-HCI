@@ -203,6 +203,7 @@
 
         <!-- =============================================================
              VIEW: HEF PROJECT OVERVIEW (project-hef)
+             Brief info + 3 clickable button links (Word Doc, PPTX, Prototype)
              ============================================================= -->
         <div id="view-project-hef" class="page-view" hidden>
             <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
@@ -220,8 +221,8 @@
             </section>
 
             <section class="py-14 px-4 sm:px-6">
-                <div class="max-w-5xl mx-auto space-y-10">
-                    <!-- About This Project Card -->
+                <div class="max-w-5xl mx-auto space-y-8">
+                    <!-- Brief Info About This Project -->
                     <div class="glass-card rounded-2xl p-7 sm:p-8">
                         <h2 class="text-xl sm:text-2xl font-bold text-white pb-4 mb-4 border-b border-white/[0.08]">
                             About This Project</h2>
@@ -230,7 +231,7 @@
                             tertiary students applying for government scholarships and loans under the Student-Centred
                             Funding Model.
                         </p>
-                        <p class="text-slateText leading-relaxed">
+                        <p class="text-slateText leading-relaxed mb-8">
                             Our work focuses strictly on improving the <strong
                                 class="text-white font-semibold">student-facing user interface and interaction
                                 flow</strong>—making multi-stage applications simpler, clarifying document requirements,
@@ -238,37 +239,30 @@
                             alter government eligibility criteria or backend allocation policies, and all prototype
                             screens use fictional sample data.
                         </p>
-                    </div>
 
-                    <!-- Project Sections Navigation Cards -->
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-white mb-5">Explore Project Sections</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            <a href="#hef-problem" data-page="hef-problem"
-                                class="glass-card glass-card-interactive rounded-2xl p-6 block group">
+                        <!-- Three Clickable Button Links: Word Doc, PPTX, and Prototype -->
+                        <div class="pt-6 border-t border-white/[0.08]">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">Project
+                                Deliverables</h3>
+                            <div class="flex flex-wrap gap-3.5">
+                                <a href="hef-portal-word.docx" target="_blank" rel="noopener noreferrer"
+                                    class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
+                                    <span>Open Word Report (.docx)</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
 
-                                <h3 class="text-lg font-bold text-white mt-1 mb-2 group-hover:text-cyan-300 transition">
-                                    Problem Domain &rarr;</h3>
-                                <p class="text-sm text-slateText">Problem statement, 6 core student tasks, and P1–P11
-                                    usability barriers.</p>
-                            </a>
+                                <a href="hef-portal.pptx" target="_blank" rel="noopener noreferrer"
+                                    class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
+                                    <span>Open Presentation (.pptx)</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
 
-                            <a href="#hef-alternatives" data-page="hef-alternatives"
-                                class="glass-card glass-card-interactive rounded-2xl p-6 block group">
-
-                                <h3 class="text-lg font-bold text-white mt-1 mb-2 group-hover:text-cyan-300 transition">
-                                    Design Alternatives &rarr;</h3>
-                                <p class="text-sm text-slateText">Comparison of 3 design concepts and our selected
-                                    Guided Task-Based design (28/30).</p>
-                            </a>
-
-                            <a href="#hef-slides" data-page="hef-slides"
-                                class="glass-card glass-card-interactive rounded-2xl p-6 block group">
-                                <h3 class="text-lg font-bold text-white mt-1 mb-2 group-hover:text-cyan-300 transition">
-                                    Slides, Report &amp; Prototype &rarr;</h3>
-                                <p class="text-sm text-slateText">View the presentation (hef-portal.pptx), Word report
-                                    (hef-portal-word.docx), and interactive prototype.</p>
-                            </a>
+                                <a href="prototype.html" target="_blank" rel="noopener noreferrer"
+                                    class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
+                                    <span>Open Live Prototype</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
@@ -645,7 +639,7 @@
                         </div>
                     </div>
 
-                    <!-- Interactive Prototype Card (No mini cards, launches in new tab) -->
+                    <!-- Interactive Prototype Card -->
                     <div
                         class="glass-card rounded-2xl p-6 sm:p-8 border-cyan-400/40 shadow-[0_0_40px_rgba(31,162,255,0.12)]">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
