@@ -159,40 +159,57 @@
         }
     });
 
-    // Contact Form Submission -> Mailto Preparation
-    const contactForm = document.getElementById('contact-form');
+    // Contact Form Redirect Feedback (after standard POST to form-submition.php)
     const contactStatus = document.getElementById('contact-form-status');
+    const contactStatusIconWrap = document.getElementById('contact-status-icon-wrap');
+    const contactStatusIcon = document.getElementById('contact-status-icon');
+    const contactStatusTitle = document.getElementById('contact-status-title');
     const contactStatusText = document.getElementById('contact-status-text');
-    const contactMailtoBtn = document.getElementById('contact-mailto-btn');
 
-    if (contactForm && contactStatus) {
-        contactForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-            const firstName = document.getElementById('contact-first-name').value.trim();
-            const lastName = document.getElementById('contact-last-name').value.trim();
-            const email = document.getElementById('contact-email').value.trim();
-            const code = document.getElementById('contact-code').value;
-            const phone = document.getElementById('contact-phone').value.trim();
-            const message = document.getElementById('contact-message').value.trim();
+    if (contactStatus) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirectStatus = urlParams.get('status');
+        const redirectMessage = urlParams.get('message');
 
-            const fullName = (firstName + ' ' + lastName).trim();
-            const fullPhone = phone ? (code + ' ' + phone) : 'Not provided';
+        if (redirectStatus && redirectMessage) {
+            const isSuccess = redirectStatus === 'success';
 
-            const subject = encodeURIComponent('Website Inquiry from ' + fullName);
-            const body = encodeURIComponent(
-                'Name: ' + fullName + '\n' +
-                'Email: ' + email + '\n' +
-                'Phone: ' + fullPhone + '\n\n' +
-                message
+            contactStatus.classList.remove(
+                'hidden',
+                'bg-electric/10',
+                'border-electric/35',
+                'bg-red-500/10',
+                'border-red-400/35'
+            );
+            contactStatus.classList.add(
+                isSuccess ? 'bg-electric/10' : 'bg-red-500/10',
+                isSuccess ? 'border-electric/35' : 'border-red-400/35'
             );
 
-            if (contactMailtoBtn) {
-                contactMailtoBtn.href = 'mailto:servoratech@gmail.com?subject=' + subject + '&body=' + body;
+            if (contactStatusIconWrap) {
+                contactStatusIconWrap.classList.remove('bg-electric/20', 'text-cyan-300', 'bg-red-500/20', 'text-red-300');
+                contactStatusIconWrap.classList.add(
+                    isSuccess ? 'bg-electric/20' : 'bg-red-500/20',
+                    isSuccess ? 'text-cyan-300' : 'text-red-300'
+                );
+            }
+
+            if (contactStatusIcon) {
+                contactStatusIcon.innerHTML = isSuccess
+                    ? '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />'
+                    : '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.66 18h16.68a1 1 0 00.87-1.5l-7.5-13a1 1 0 00-1.72 0z" />';
+            }
+
+            if (contactStatusTitle) {
+                contactStatusTitle.textContent = isSuccess
+                    ? 'Message sent to Servora Technologies'
+                    : 'Unable to send message';
             }
             if (contactStatusText) {
-                contactStatusText.textContent = 'Thank you, ' + firstName + '. Click below to open your pre-filled message in your email app.';
+                contactStatusText.textContent = redirectMessage;
             }
-            contactStatus.classList.remove('hidden');
-        });
+
+            history.replaceState(null, '', window.location.pathname + window.location.hash);
+        }
     }
 })();
