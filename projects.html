@@ -233,18 +233,20 @@
                             screens use fictional sample data.
                         </p>
 
-                        <!-- Deliverables: Word & PPT in current tab, Prototype in new tab -->
+                        <!-- Deliverables: Word, PPT, and Prototype all open in a new tab -->
                         <div class="pt-6 border-t border-white/[0.08]">
                             <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">Project
                                 Deliverables</h3>
                             <div class="flex flex-wrap gap-3.5">
                                 <a id="btn-open-word" href="elimupay-project-report.docx" data-file-viewer="report"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Open Word Report</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
 
                                 <a id="btn-open-ppt" href="elimupay.pptx" data-file-viewer="presentation"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Open Presentation</span>
                                     <span aria-hidden="true">&rarr;</span>
@@ -567,6 +569,7 @@
                                         interactively here.
                                     </p>
                                     <a href="elimupay.pptx" data-file-viewer="presentation"
+                                        target="_blank" rel="noopener noreferrer"
                                         class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Presentation
                                         (.pptx)</a>
                                 </div>
@@ -574,6 +577,7 @@
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
                                 <a href="elimupay.pptx" data-file-viewer="presentation"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Open Slides (.pptx)
                                 </a>
@@ -610,6 +614,7 @@
                                         embeds interactively here.
                                     </p>
                                     <a href="elimupay-project-report.docx" data-file-viewer="report"
+                                        target="_blank" rel="noopener noreferrer"
                                         class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Report
                                         (.docx)</a>
                                 </div>
@@ -617,6 +622,7 @@
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
                                 <a href="elimupay-project-report.docx" data-file-viewer="report"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Open Report (.docx)
                                 </a>
@@ -929,7 +935,7 @@
                 lastScrollY = currentScrollY;
             }, { passive: true });
 
-            // 2. Configure Word & PowerPoint links (open in current tab)
+            // 2. Configure Word & PowerPoint links (open in a new tab)
             const isPublicHttps = window.location.protocol === 'https:' &&
                 !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
@@ -938,18 +944,21 @@
             const wordViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(wordUrl);
             const pptViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(pptUrl);
 
-            if (isPublicHttps) {
-                document.querySelectorAll('[data-file-viewer="report"]').forEach(function (link) {
+            document.querySelectorAll('[data-file-viewer="report"]').forEach(function (link) {
+                if (isPublicHttps) {
                     link.href = wordViewerUrl;
-                    link.removeAttribute('target');
-                    link.removeAttribute('rel');
-                });
-                document.querySelectorAll('[data-file-viewer="presentation"]').forEach(function (link) {
+                }
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+            });
+
+            document.querySelectorAll('[data-file-viewer="presentation"]').forEach(function (link) {
+                if (isPublicHttps) {
                     link.href = pptViewerUrl;
-                    link.removeAttribute('target');
-                    link.removeAttribute('rel');
-                });
-            }
+                }
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+            });
 
             // Configure embedded iframes in #elimupay-slides view
             const docFrame = document.getElementById('doc-embed-frame');
