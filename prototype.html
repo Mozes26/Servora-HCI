@@ -22,7 +22,6 @@
                         hefNavy: '#0B2545',
                         hefGreen: '#0F6E43',
                         hefGreenHover: '#0B5533',
-                        hefGold: '#C68B17',
                         hefBg: '#F4F7FA',
                         hefInk: '#102136',
                         hefMuted: '#475569',
@@ -111,8 +110,8 @@
             </div>
 
             <div class="flex items-center gap-2.5">
-                <!-- Visible Help & Support on Every Key Screen (R21) -->
-                <button type="button" id="open-help-btn"
+                <!-- Scrolls smoothly to the non-blocking inline Help & Support section (R21) -->
+                <a href="#help-support-section"
                     class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
                         aria-hidden="true">
@@ -120,7 +119,7 @@
                             d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>Help &amp; Support</span>
-                </button>
+                </a>
 
                 <!-- Clear Sign Out for Shared Devices / Cybercafes (R16) -->
                 <button type="button" id="signout-btn"
@@ -175,8 +174,7 @@
     <main id="main-workspace" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
 
         <!-- =============================================================
-             REFINEMENT FROM ALT 1 & 3: UNIFIED HOME STATUS & QUICK SHORTCUTS
-             (Addresses P9 contradictory banners & returning user efficiency)
+             UNIFIED HOME STATUS & QUICK SHORTCUTS (No mini cards)
              ============================================================= -->
         <section aria-labelledby="home-summary-heading"
             class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
@@ -193,23 +191,18 @@
                     </p>
                 </div>
 
-                <!-- Single Honest Status Badge in Plain Words (P9, P10, R22) -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:min-w-[270px]">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-500 uppercase">Current Status</span>
-                        <span id="single-status-pill"
-                            class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                            Draft In Progress
-                        </span>
-                    </div>
-                    <p id="single-status-meaning" class="text-xs text-slate-700 mt-1.5 leading-relaxed">
-                        <strong>What this means:</strong> Complete the remaining sections and submit on the Review
-                        screen.
+                <!-- Plain-Language Status Summary (No mini badge/pill) -->
+                <div class="sm:max-w-sm">
+                    <p class="text-sm font-bold text-hefNavy" id="single-status-title">
+                        Status: Draft In Progress
+                    </p>
+                    <p id="single-status-meaning" class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                        Complete the remaining sections and submit on the Review screen.
                     </p>
                 </div>
             </div>
 
-            <!-- Quick Shortcuts for Returning Users (Refinement from Alt 1 & 3) -->
+            <!-- Quick Shortcuts for Returning Users -->
             <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap gap-2.5" id="quick-shortcuts-bar">
                     <button type="button" data-jump-step="0"
@@ -226,10 +219,10 @@
                     </button>
                 </div>
 
-                <button type="button" id="report-wrong-status-btn"
-                    class="text-xs sm:text-sm font-semibold text-rose-700 hover:underline py-1">
-                    Incorrect status or locked ID? Report here
-                </button>
+                <a href="#help-support-section" id="report-wrong-status-link"
+                    class="inline-flex items-center text-xs sm:text-sm font-semibold text-rose-700 hover:underline">
+                    Incorrect status or locked ID? Report below
+                </a>
             </div>
         </section>
 
@@ -238,18 +231,13 @@
              ============================================================= -->
         <section id="continuing-student-panel" hidden aria-labelledby="continuing-heading"
             class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div>
-                    <h2 id="continuing-heading" class="text-lg sm:text-xl font-bold text-hefNavy">
-                        2026/2027 Funding Allocation &amp; Disbursement
-                    </h2>
-                    <p class="text-sm text-hefMuted">
-                        Previously verified profile details are pre-filled so you do not re-enter unchanged records.
-                    </p>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">
-                    Band 3 &bull; Active Beneficiary
-                </span>
+            <div class="border-b border-slate-100 pb-4">
+                <h2 id="continuing-heading" class="text-lg sm:text-xl font-bold text-hefNavy">
+                    2026/2027 Funding Allocation &amp; Disbursement (Band 3 &bull; Active Beneficiary)
+                </h2>
+                <p class="text-sm text-hefMuted mt-1">
+                    Previously verified profile details are pre-filled so you do not re-enter unchanged records.
+                </p>
             </div>
 
             <!-- Plain-Language Definitions of Allocation vs Disbursement (Section 1.5) -->
@@ -282,10 +270,10 @@
                     class="px-5 py-2.5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold transition">
                     Apply for Subsequent Year Funding &rarr;
                 </button>
-                <button type="button" id="open-appeal-btn"
-                    class="px-5 py-2.5 rounded-xl bg-white border-2 border-hefNavy text-hefNavy hover:bg-slate-50 text-sm font-bold transition">
+                <a href="#help-support-section" id="open-appeal-link"
+                    class="inline-flex items-center px-5 py-2.5 rounded-xl bg-white border-2 border-hefNavy text-hefNavy hover:bg-slate-50 text-sm font-bold transition">
                     Request Band Review / Appeal
-                </button>
+                </a>
             </div>
         </section>
 
@@ -303,7 +291,6 @@
                 </p>
             </div>
 
-            <!-- Horizontal Scrollable / Responsive Step Buttons -->
             <ol id="stepper-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                 <li>
                     <button type="button" data-step="0"
@@ -365,7 +352,7 @@
 
             <!-- =========================================================
                  STEP 1: UPFRONT REQUIREMENTS CHECKLIST & PRIVACY NOTICE
-                 (Addresses P1, P3, R15)
+                 (Addresses P1, P3, R15 — clean list without mini cards)
                  ========================================================= -->
             <div class="wizard-step space-y-6" data-step-panel="0">
                 <div class="border-b border-slate-100 pb-4">
@@ -389,34 +376,25 @@
                     </p>
                 </div>
 
-                <!-- Upfront Checklist -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                        <p class="font-bold text-sm text-hefNavy">1. Student Identification</p>
-                        <p class="text-xs text-slate-600 mt-1">
-                            National ID number, or KCSE Index Number + Birth Certificate number if under 18 (inclusive
-                            access).
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                        <p class="font-bold text-sm text-hefNavy">2. Admission Details</p>
-                        <p class="text-xs text-slate-600 mt-1">
-                            University or TVET institution name, admission letter, and student registration number.
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                        <p class="font-bold text-sm text-hefNavy">3. Parent / Guardian &amp; Guarantor</p>
-                        <p class="text-xs text-slate-600 mt-1">
-                            National ID numbers and active mobile numbers for household assessment and loan guarantee.
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                        <p class="font-bold text-sm text-hefNavy">4. Digital Copies (PDF, JPG, PNG)</p>
-                        <p class="text-xs text-slate-600 mt-1">
-                            Clear scans or phone photos under <strong>2 MB</strong> per file.
-                        </p>
-                    </div>
-                </div>
+                <!-- Upfront Checklist (Single clean structured list, no mini cards) -->
+                <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
+                    <li>
+                        <strong class="text-hefNavy">Student Identification:</strong> National ID number, or KCSE
+                        Index Number + Birth Certificate number if under 18 (inclusive access).
+                    </li>
+                    <li>
+                        <strong class="text-hefNavy">Admission Details:</strong> University or TVET institution name,
+                        admission letter, and student registration number.
+                    </li>
+                    <li>
+                        <strong class="text-hefNavy">Parent / Guardian &amp; Guarantor:</strong> National ID numbers
+                        and active mobile numbers for household assessment and loan guarantee.
+                    </li>
+                    <li>
+                        <strong class="text-hefNavy">Digital Copies (PDF, JPG, PNG):</strong> Clear scans or phone
+                        photos under <strong>2 MB</strong> per file.
+                    </li>
+                </ol>
 
                 <div>
                     <label for="funding-choice" class="block text-sm font-bold text-hefNavy mb-1.5">
@@ -542,9 +520,8 @@
                         <label for="course-name" class="block text-sm font-bold text-hefNavy mb-1.5">
                             Course / Programme Title <span class="text-rose-600">*</span>
                         </label>
-                        <input type="text" id="course-name" name="courseName"
-                            value="BSc. Information Technology" required
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                        <input type="text" id="course-name" name="courseName" value="BSc. Information Technology"
+                            required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
                         <p class="field-error text-xs text-rose-700 font-semibold mt-1 hidden"></p>
                     </div>
                 </div>
@@ -626,7 +603,8 @@
 
                 <div class="space-y-4">
                     <!-- Document 1 -->
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div
+                        class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <p class="font-bold text-sm text-hefNavy">1. Student National ID or Birth Certificate <span
                                     class="text-rose-600">*</span></p>
@@ -644,7 +622,8 @@
                     </div>
 
                     <!-- Document 2 -->
-                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div
+                        class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <p class="font-bold text-sm text-hefNavy">2. University / TVET Admission Letter <span
                                     class="text-rose-600">*</span></p>
@@ -782,63 +761,60 @@
                 </button>
             </div>
         </form>
-    </main>
 
-    <!-- =================================================================
-         HELP, SUPPORT & WRONG-STATUS REPORT MODAL (R21)
-         ================================================================= -->
-    <div id="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-modal-title"
-        class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h2 id="help-modal-title" class="text-lg font-extrabold text-hefNavy">Help, Support &amp; Issue Report
+        <!-- =============================================================
+             INLINE HELP, SUPPORT & WRONG-STATUS SECTION (Non-blocking - R21)
+             ============================================================= -->
+        <section id="help-support-section" aria-labelledby="help-support-title"
+            class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+                <h2 id="help-support-title" class="text-lg sm:text-xl font-extrabold text-hefNavy">
+                    Help, Support &amp; Issue Report
                 </h2>
-                <button type="button" id="close-help-btn" aria-label="Close help dialog"
-                    class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">
-                    Close
-                </button>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                    Need help with an expired activation link, locked National ID, or incorrect funding status? Submit a
+                    direct support request below without losing your draft.
+                </p>
             </div>
 
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Need help with an expired activation link, locked National ID, or incorrect funding status? Submit a
-                direct support ticket without losing your draft.
-            </p>
-
-            <div class="space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label for="support-issue-type" class="block text-xs font-bold text-hefNavy mb-1">Issue
-                        Category</label>
+                    <label for="support-issue-type" class="block text-xs sm:text-sm font-bold text-hefNavy mb-1.5">
+                        Issue Category
+                    </label>
                     <select id="support-issue-type"
-                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                        class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm">
                         <option>Account Locked / Activation Link Expired</option>
                         <option>Incorrect Application or Disbursement Status</option>
                         <option>Document Upload Error</option>
                         <option>Other Portal Inquiry</option>
                     </select>
                 </div>
+
                 <div>
-                    <label for="support-notes" class="block text-xs font-bold text-hefNavy mb-1">Describe the
-                        Issue</label>
-                    <textarea id="support-notes" rows="3"
-                        placeholder="Include your National ID or KCSE Index Number for faster assistance..."
-                        class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+                    <label for="support-notes" class="block text-xs sm:text-sm font-bold text-hefNavy mb-1.5">
+                        Describe the Issue
+                    </label>
+                    <input type="text" id="support-notes"
+                        placeholder="Include your National ID or KCSE Index Number..."
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
                 </div>
             </div>
 
             <div id="support-sent-msg" hidden
-                class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold">
+                class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-semibold">
                 &#10003; Support ticket logged (Ref #SUP-4092). Our helpdesk will respond via SMS &amp; email within 24
                 hours.
             </div>
 
-            <div class="flex justify-end gap-2.5 pt-2">
+            <div>
                 <button type="button" id="send-support-btn"
-                    class="px-5 py-2.5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold">
+                    class="px-5 py-2.5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold transition">
                     Submit Support Request
                 </button>
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <!-- =================================================================
          FOOTER
@@ -1001,16 +977,13 @@
                 if (currentStep < stepPanels.length - 1) {
                     showStep(currentStep + 1);
                 } else {
-                    // Complete submission
                     stepPanels.forEach(p => p.hidden = true);
                     wizardControls.hidden = true;
                     receiptPanel.hidden = false;
 
-                    const statusPill = document.getElementById('single-status-pill');
-                    const statusMeaning = document.getElementById('single-status-meaning');
-                    statusPill.textContent = 'Submitted — Under Review';
-                    statusPill.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
-                    statusMeaning.innerHTML = '<strong>What this means:</strong> Your application (Ref: HEF-2026-884192) is received. No further action is needed right now.';
+                    document.getElementById('single-status-title').textContent = 'Status: Submitted — Under Review';
+                    document.getElementById('single-status-meaning').textContent =
+                        'Your application (Ref: HEF-2026-884192) is received. No further action is needed right now.';
                     recordAutoSave('Application submitted & synced');
                 }
             });
@@ -1064,6 +1037,9 @@
                 continuingPanel.hidden = true;
                 cohortBadge.textContent = 'First-Time Undergraduate Applicant';
                 studentSubtext.textContent = 'KCSE Index: 12345678901/2026 • Account Verified';
+                document.getElementById('single-status-title').textContent = 'Status: Draft In Progress';
+                document.getElementById('single-status-meaning').textContent =
+                    'Complete the remaining sections and submit on the Review screen.';
                 showStep(0);
             });
 
@@ -1073,16 +1049,22 @@
                 continuingPanel.hidden = false;
                 cohortBadge.textContent = 'Continuing Undergraduate Student (Year 2)';
                 studentSubtext.textContent = 'Reg No: SCT221-0418/2025 • Pre-filled Verified Profile';
-                const statusPill = document.getElementById('single-status-pill');
-                const statusMeaning = document.getElementById('single-status-meaning');
-                statusPill.textContent = 'Disbursed — Semester 1';
-                statusPill.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
-                statusMeaning.innerHTML = '<strong>What this means:</strong> Semester 1 scholarship & loan funds are active. You may apply for subsequent funding or request a review.';
+                document.getElementById('single-status-title').textContent = 'Status: Disbursed — Semester 1';
+                document.getElementById('single-status-meaning').textContent =
+                    'Semester 1 scholarship & loan funds are active. You may apply for subsequent funding or request a review.';
             });
 
             document.getElementById('start-subsequent-btn').addEventListener('click', () => {
                 showStep(1);
                 document.getElementById('guided-application-form').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Pre-select wrong status category when clicking report links
+            document.getElementById('report-wrong-status-link').addEventListener('click', () => {
+                document.getElementById('support-issue-type').selectedIndex = 1;
+            });
+            document.getElementById('open-appeal-link').addEventListener('click', () => {
+                document.getElementById('support-issue-type').selectedIndex = 1;
             });
 
             // Offline / Error Recovery Simulation (P8)
@@ -1095,26 +1077,9 @@
                 recordAutoSave('Reconnected — draft restored');
             });
 
-            // Help & Support / Wrong Status Modal (R21)
-            const helpModal = document.getElementById('help-modal');
-            const supportSentMsg = document.getElementById('support-sent-msg');
-
-            function openHelp(defaultIssueIndex) {
-                if (typeof defaultIssueIndex === 'number') {
-                    document.getElementById('support-issue-type').selectedIndex = defaultIssueIndex;
-                }
-                supportSentMsg.hidden = true;
-                helpModal.hidden = false;
-            }
-
-            document.getElementById('open-help-btn').addEventListener('click', () => openHelp(0));
-            document.getElementById('report-wrong-status-btn').addEventListener('click', () => openHelp(1));
-            document.getElementById('open-appeal-btn').addEventListener('click', () => openHelp(1));
-            document.getElementById('close-help-btn').addEventListener('click', () => {
-                helpModal.hidden = true;
-            });
+            // Inline Help & Support submission
             document.getElementById('send-support-btn').addEventListener('click', () => {
-                supportSentMsg.hidden = false;
+                document.getElementById('support-sent-msg').hidden = false;
             });
 
             // Receipt Download & Reset
