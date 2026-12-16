@@ -250,20 +250,22 @@
                             screens use fictional sample data.
                         </p>
 
-                        <!-- Three Clickable Button Links: Word Doc (same tab), PPTX (same tab), Prototype (new tab) -->
+                        <!-- Open the original deliverable files without leaving the project page -->
                         <div class="pt-6 border-t border-white/[0.08]">
                             <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">Project
                                 Deliverables</h3>
                             <div class="flex flex-wrap gap-3.5">
-                                <a id="btn-open-word" href="#elimupay-slides" data-page="elimupay-slides"
+                                <a id="btn-open-word" href="elimupay-project-report.docx" data-file-viewer="report"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
-                                    <span>View Word Report</span>
+                                    <span>Open Word Report</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
 
-                                <a id="btn-open-ppt" href="#elimupay-slides" data-page="elimupay-slides"
+                                <a id="btn-open-ppt" href="elimupay-presentation.pptx" data-file-viewer="presentation"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
-                                    <span>View Presentation</span>
+                                    <span>Open Presentation</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
 
@@ -555,7 +557,7 @@
                 <div class="max-w-6xl mx-auto space-y-8">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <!-- PowerPoint Presentation Card -->
-                        <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
+                        <div id="elimupay-presentation" class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
                             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                                 <h2 class="text-xl font-bold text-white">ElimuPay Student Funding Platform Deck</h2>
                                 <span
@@ -583,22 +585,24 @@
                                         a public HTTPS domain, <code class="text-cyan-300">elimupay-presentation.pptx</code> embeds
                                         interactively here.
                                     </p>
-                                    <a href="elimupay-presentation.pptx" download="elimupay-presentation.pptx"
-                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Download Presentation
+                                    <a href="elimupay-presentation.pptx" data-file-viewer="presentation" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Presentation
                                         (.pptx)</a>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
-                                <a href="elimupay-presentation.pptx" download="elimupay-presentation.pptx"
+                                <a href="elimupay-presentation.pptx" data-file-viewer="presentation" target="_blank"
+                                    rel="noopener noreferrer"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
-                                    Download Slides (.pptx)
+                                    Open Slides (.pptx)
                                 </a>
                             </div>
                         </div>
 
                         <!-- Word Document Report Card -->
-                        <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
+                        <div id="elimupay-report" class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
                             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                                 <h2 class="text-xl font-bold text-white">ElimuPay Student Funding Platform Report</h2>
                                 <span
@@ -626,16 +630,18 @@
                                         a public HTTPS domain, <code class="text-cyan-300">elimupay-project-report.docx</code>
                                         embeds interactively here.
                                     </p>
-                                    <a href="elimupay-project-report.docx" download="elimupay-project-report.docx"
-                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Download Report
+                                    <a href="elimupay-project-report.docx" data-file-viewer="report" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Report
                                         (.docx)</a>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
-                                <a href="elimupay-project-report.docx" download="elimupay-project-report.docx"
+                                <a href="elimupay-project-report.docx" data-file-viewer="report" target="_blank"
+                                    rel="noopener noreferrer"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
-                                    Download Report (.docx)
+                                    Open Report (.docx)
                                 </a>
                             </div>
                         </div>
@@ -930,6 +936,18 @@
                 !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
             const wordUrl = new URL('elimupay-project-report.docx', window.location.href).href;
+            const pptUrl = new URL('elimupay-presentation.pptx', window.location.href).href;
+            const wordViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(wordUrl);
+            const pptViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(pptUrl);
+            if (isPublicHttps) {
+                document.querySelectorAll('[data-file-viewer="report"]').forEach(function (link) {
+                    link.href = wordViewerUrl;
+                });
+                document.querySelectorAll('[data-file-viewer="presentation"]').forEach(function (link) {
+                    link.href = pptViewerUrl;
+                });
+            }
+
             // Configure embedded iframes in #elimupay-slides view
             const docFrame = document.getElementById('doc-embed-frame');
             const docFallback = document.getElementById('doc-local-fallback');
