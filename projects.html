@@ -49,10 +49,10 @@
     </a>
 
     <!-- =================================================================
-         STICKY TRANSLUCENT DARK GLASS HEADER
+         STICKY TRANSLUCENT DARK GLASS HEADER (Hides on scroll down, reveals on scroll up)
          ================================================================= -->
     <header id="site-header"
-        class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07]">
+        class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07] transition-transform duration-300 ease-in-out">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
 
             <!-- Brand Logo -->
@@ -129,18 +129,6 @@
          MAIN CONTENT AREA (PROJECTS + PROJECT DETAIL VIEWS)
          ================================================================= -->
     <main id="main" class="flex-1">
-        <nav id="project-section-nav" class="project-section-nav" aria-label="ElimuPay project navigation" hidden>
-            <div class="max-w-6xl mx-auto flex items-center gap-3 px-4 sm:px-6">
-                <span class="project-section-brand" aria-hidden="true">ElimuPay</span>
-                <div class="project-section-links">
-                    <a href="#project-elimupay" data-page="project-elimupay">Overview</a>
-                    <a href="#elimupay-problem" data-page="elimupay-problem">Problem domain</a>
-                    <a href="#elimupay-alternatives" data-page="elimupay-alternatives">Design alternatives</a>
-                    <a href="#elimupay-slides" data-page="elimupay-slides">Slides &amp; deliverables</a>
-                    <a href="prototype.html">Prototype</a>
-                </div>
-            </div>
-        </nav>
 
         <!-- =============================================================
              VIEW: PROJECTS LIST
@@ -213,10 +201,6 @@
 
         <!-- =============================================================
              VIEW: ElimuPay PROJECT OVERVIEW (project-elimupay)
-             Brief info + 3 clickable button links:
-             - Word Doc (same tab)
-             - PPTX (same tab)
-             - Prototype (new tab)
              ============================================================= -->
         <div id="view-project-elimupay" class="page-view" hidden>
             <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
@@ -250,20 +234,18 @@
                             screens use fictional sample data.
                         </p>
 
-                        <!-- Open the original deliverable files without leaving the project page -->
+                        <!-- Open deliverables in the current tab -->
                         <div class="pt-6 border-t border-white/[0.08]">
                             <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">Project
                                 Deliverables</h3>
                             <div class="flex flex-wrap gap-3.5">
                                 <a id="btn-open-word" href="elimupay-project-report.docx" data-file-viewer="report"
-                                    target="_blank" rel="noopener noreferrer"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Open Word Report</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
 
                                 <a id="btn-open-ppt" href="elimupay-presentation.pptx" data-file-viewer="presentation"
-                                    target="_blank" rel="noopener noreferrer"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Open Presentation</span>
                                     <span aria-hidden="true">&rarr;</span>
@@ -585,16 +567,14 @@
                                         a public HTTPS domain, <code class="text-cyan-300">elimupay-presentation.pptx</code> embeds
                                         interactively here.
                                     </p>
-                                    <a href="elimupay-presentation.pptx" data-file-viewer="presentation" target="_blank"
-                                        rel="noopener noreferrer"
+                                    <a href="elimupay-presentation.pptx" data-file-viewer="presentation"
                                         class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Presentation
                                         (.pptx)</a>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
-                                <a href="elimupay-presentation.pptx" data-file-viewer="presentation" target="_blank"
-                                    rel="noopener noreferrer"
+                                <a href="elimupay-presentation.pptx" data-file-viewer="presentation"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Open Slides (.pptx)
                                 </a>
@@ -630,16 +610,14 @@
                                         a public HTTPS domain, <code class="text-cyan-300">elimupay-project-report.docx</code>
                                         embeds interactively here.
                                     </p>
-                                    <a href="elimupay-project-report.docx" data-file-viewer="report" target="_blank"
-                                        rel="noopener noreferrer"
+                                    <a href="elimupay-project-report.docx" data-file-viewer="report"
                                         class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Report
                                         (.docx)</a>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
-                                <a href="elimupay-project-report.docx" data-file-viewer="report" target="_blank"
-                                    rel="noopener noreferrer"
+                                <a href="elimupay-project-report.docx" data-file-viewer="report"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Open Report (.docx)
                                 </a>
@@ -932,6 +910,27 @@
 
     <script>
         (function () {
+            // 1. Smart Header: Hide on scroll down, reveal on scroll up
+            const siteHeader = document.getElementById('site-header');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+            let lastScrollY = window.scrollY;
+
+            window.addEventListener('scroll', function () {
+                const currentScrollY = window.scrollY;
+                const isMobileMenuOpen = mobileDrawer && !mobileDrawer.classList.contains('hidden');
+
+                if (isMobileMenuOpen || currentScrollY <= 80) {
+                    siteHeader.classList.remove('-translate-y-full');
+                } else if (currentScrollY > lastScrollY + 6) {
+                    siteHeader.classList.add('-translate-y-full');
+                } else if (currentScrollY < lastScrollY - 6) {
+                    siteHeader.classList.remove('-translate-y-full');
+                }
+
+                lastScrollY = currentScrollY;
+            }, { passive: true });
+
+            // 2. Configure Word & PowerPoint links (open in current tab)
             const isPublicHttps = window.location.protocol === 'https:' &&
                 !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
@@ -939,27 +938,43 @@
             const pptUrl = new URL('elimupay-presentation.pptx', window.location.href).href;
             const wordViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(wordUrl);
             const pptViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(pptUrl);
+
             if (isPublicHttps) {
                 document.querySelectorAll('[data-file-viewer="report"]').forEach(function (link) {
                     link.href = wordViewerUrl;
+                    link.removeAttribute('target');
+                    link.removeAttribute('rel');
                 });
                 document.querySelectorAll('[data-file-viewer="presentation"]').forEach(function (link) {
                     link.href = pptViewerUrl;
+                    link.removeAttribute('target');
+                    link.removeAttribute('rel');
                 });
             }
 
             // Configure embedded iframes in #elimupay-slides view
             const docFrame = document.getElementById('doc-embed-frame');
             const docFallback = document.getElementById('doc-local-fallback');
+            const pptFrame = document.getElementById('ppt-embed-frame');
+            const pptFallback = document.getElementById('ppt-local-fallback');
 
             if (docFrame && docFallback) {
                 if (isPublicHttps) {
-                    const docEmbedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(wordUrl);
-                    docFrame.src = docEmbedUrl;
+                    docFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(wordUrl);
                 } else {
                     docFrame.classList.add('hidden');
                     docFallback.classList.remove('hidden');
                     docFallback.classList.add('flex');
+                }
+            }
+
+            if (pptFrame && pptFallback) {
+                if (isPublicHttps) {
+                    pptFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(pptUrl);
+                } else {
+                    pptFrame.classList.add('hidden');
+                    pptFallback.classList.remove('hidden');
+                    pptFallback.classList.add('flex');
                 }
             }
         })();
