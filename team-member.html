@@ -97,9 +97,13 @@
         <section class="horizon-wrapper min-h-[65vh] py-12 sm:py-16 px-4 sm:px-6" aria-labelledby="team-profile-heading">
             <div class="horizon-arc" aria-hidden="true"></div>
             <div class="max-w-3xl mx-auto">
-                <a href="team.html" class="inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-white mb-7">
-                    <span aria-hidden="true">&larr;</span> Back to the team
+                <a href="team.html" class="inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-white mb-5">
+                    <span aria-hidden="true">&larr;</span> All team members
                 </a>
+                <nav id="member-navigation" class="team-profile-navigation mb-6" aria-label="Team member profiles">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slateText mb-3">Explore the team</p>
+                    <div id="member-navigation-links" class="team-profile-navigation-links"></div>
+                </nav>
                 <div id="member-profile" aria-live="polite">
                     <noscript>
                         <p class="glass-card rounded-2xl p-8 text-center text-slateText">

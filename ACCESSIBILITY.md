@@ -8,11 +8,11 @@ This mapping records how the current Servora site supports Nielsen Norman's 10 u
 | --- | --- |
 | Visibility of system status | The current section is marked in navigation; project subviews update the URL and document title; contact submissions display a live status message. |
 | Match between system and the real world | Navigation and page headings use familiar labels; team profiles explain each member's displayed role in plain language. |
-| User control and freedom | Standard links support browser navigation; project views support Back/Forward; profile and project views provide clear return links; Escape closes the mobile menu. |
+| User control and freedom | Standard links support browser navigation; project views support Back/Forward and persistent section navigation; profile and project views provide clear return links; Escape closes the mobile menu. |
 | Consistency and standards | Shared navigation, focus styling, buttons, headings, cards, and spacing are used throughout the pages. |
 | Error prevention | Contact fields use native input types, visible labels, required constraints, and browser validation. |
-| Recognition rather than recall | Page titles, current navigation state, member roles, form labels, and section headings keep key context visible. |
-| Flexibility and efficiency of use | Keyboard-operable links and controls, a skip link, browser history, and responsive navigation support different ways of using the site. |
+| Recognition rather than recall | Page titles, current navigation state, member roles, form labels, and section headings keep key context visible; profile pages show direct links to every teammate. |
+| Flexibility and efficiency of use | Keyboard-operable links and controls, a skip link, browser history, responsive project navigation, and previous/next profile links support different ways of using the site. |
 | Aesthetic and minimalist design | Content is grouped under descriptive headings; decorative icons are hidden from assistive technology where appropriate. |
 | Help users recognize, diagnose, and recover from errors | Contact submission feedback distinguishes success from failure; unknown member links explain the issue and offer a route back to the team. |
 | Help and documentation | The Contact page provides direct email and phone links, office location, and working hours. |
@@ -45,7 +45,7 @@ This mapping records how the current Servora site supports Nielsen Norman's 10 u
 | 2.1.2 No Keyboard Trap (A) | The mobile menu does not trap focus and can be dismissed with Escape. |
 | 2.4.1 Bypass Blocks (A) | Every page provides a visible-on-focus skip link to the main content. |
 | 2.4.3 Focus Order (A) | Interactive controls follow document order; project subview changes move focus to the new heading. |
-| 2.4.4 Link Purpose (In Context) (A) | Team cards have profile-specific accessible names; navigation and return links describe their destination. |
+| 2.4.4 Link Purpose (In Context) (A) | Team cards have visible profile actions and profile-specific accessible names; member navigation, project section navigation, social links, and return links describe their destination. |
 | 2.4.6 Headings and Labels (AA) | Pages use descriptive headings and visible labels for form fields. |
 | 2.4.7 Focus Visible (AA) | Keyboard focus has a high-contrast outline; focused project headings remain visually identifiable. |
 | 3.2.3 Consistent Navigation (AA) | Primary navigation retains the same order and labels across pages. |

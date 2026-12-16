@@ -129,6 +129,18 @@
          MAIN CONTENT AREA (PROJECTS + PROJECT DETAIL VIEWS)
          ================================================================= -->
     <main id="main" class="flex-1">
+        <nav id="project-section-nav" class="project-section-nav" aria-label="ElimuPay project navigation" hidden>
+            <div class="max-w-6xl mx-auto flex items-center gap-3 px-4 sm:px-6">
+                <span class="project-section-brand" aria-hidden="true">ElimuPay</span>
+                <div class="project-section-links">
+                    <a href="#project-elimupay" data-page="project-elimupay">Overview</a>
+                    <a href="#elimupay-problem" data-page="elimupay-problem">Problem domain</a>
+                    <a href="#elimupay-alternatives" data-page="elimupay-alternatives">Design alternatives</a>
+                    <a href="#elimupay-slides" data-page="elimupay-slides">Slides &amp; deliverables</a>
+                    <a href="prototype.html">Prototype</a>
+                </div>
+            </div>
+        </nav>
 
         <!-- =============================================================
              VIEW: PROJECTS LIST
@@ -147,16 +159,14 @@
             <section class="py-14 px-4 sm:px-6">
                 <div class="max-w-5xl mx-auto space-y-6">
                     <article class="glass-card glass-card-interactive rounded-2xl p-7 sm:p-9">
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">HEF Student Portal Redesign</h2>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">ElimuPay Student Funding Platform</h2>
                         <p class="text-slateText leading-relaxed mb-7">
-                            Redesigning the student-facing interface of the Higher Education Financing (HEF) Student
-                            Portal in Kenya,
-                            so that first-time and continuing students can register, understand the requirements,
-                            complete an application
-                            across smartphones, tablets, and computers, and track their funding status.
+                            ElimuPay is a student funding platform that helps first-time and continuing students
+                            understand requirements, apply for scholarships and loans, and track their funding status
+                            across smartphones, tablets, and computers.
                         </p>
                         <div>
-                            <a href="#project-hef" data-page="project-hef"
+                            <a href="#project-elimupay" data-page="project-elimupay"
                                 class="btn-electric-pill inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm">
                                 <span>Open project</span>
                                 <span aria-hidden="true">&rarr;</span>
@@ -202,23 +212,21 @@
         </div>
 
         <!-- =============================================================
-             VIEW: HEF PROJECT OVERVIEW (project-hef)
+             VIEW: ElimuPay PROJECT OVERVIEW (project-elimupay)
              Brief info + 3 clickable button links:
              - Word Doc (same tab)
              - PPTX (same tab)
              - Prototype (new tab)
              ============================================================= -->
-        <div id="view-project-hef" class="page-view" hidden>
+        <div id="view-project-elimupay" class="page-view" hidden>
             <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
                 <div class="horizon-arc" aria-hidden="true"></div>
                 <div class="max-w-5xl mx-auto">
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 mb-3">Project Overview</p>
-                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">HEF Student Portal Redesign</h1>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">ElimuPay Student Funding Platform</h1>
                     <p class="text-slateText text-base sm:text-lg max-w-3xl">
-                        Redesigning the student-facing interface of Kenya's Higher Education Financing (HEF) Student
-                        Portal
-                        so first-time and continuing students can apply for scholarships and loans and track funding
-                        clearly across smartphones, tablets, and computers.
+                        ElimuPay helps Kenyan students apply for scholarships and loans, follow application progress,
+                        and manage funding tasks across smartphones, tablets, and computers.
                     </p>
                 </div>
             </section>
@@ -230,9 +238,8 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-white pb-4 mb-4 border-b border-white/[0.08]">
                             About This Project</h2>
                         <p class="text-slateText leading-relaxed mb-4">
-                            The Higher Education Financing (HEF) Student Portal is the primary online gateway for Kenyan
-                            tertiary students applying for government scholarships and loans under the Student-Centred
-                            Funding Model.
+                            ElimuPay is a student funding platform that guides Kenyan tertiary students through
+                            government scholarship and loan applications, funding-status tracking, and related tasks.
                         </p>
                         <p class="text-slateText leading-relaxed mb-8">
                             Our work focuses strictly on improving the <strong
@@ -248,19 +255,19 @@
                             <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">Project
                                 Deliverables</h3>
                             <div class="flex flex-wrap gap-3.5">
-                                <a id="btn-open-word" href="#hef-slides" data-page="hef-slides"
+                                <a id="btn-open-word" href="#elimupay-slides" data-page="elimupay-slides"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
-                                    <span>Open Word Report (.docx)</span>
+                                    <span>View Word Report</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
 
-                                <a id="btn-open-ppt" href="#hef-slides" data-page="hef-slides"
+                                <a id="btn-open-ppt" href="#elimupay-slides" data-page="elimupay-slides"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
-                                    <span>Open Presentation (.pptx)</span>
+                                    <span>View Presentation</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
 
-                                <a href="prototype.html" target="_blank" rel="noopener noreferrer"
+                                <a href="prototype.html"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Open Live Prototype</span>
                                     <span aria-hidden="true">&rarr;</span>
@@ -280,16 +287,16 @@
         </div>
 
         <!-- =============================================================
-             VIEW: PROBLEM DOMAIN (hef-problem)
+             VIEW: PROBLEM DOMAIN (elimupay-problem)
              ============================================================= -->
-        <div id="view-hef-problem" class="page-view" hidden>
+        <div id="view-elimupay-problem" class="page-view" hidden>
             <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
                 <div class="horizon-arc" aria-hidden="true"></div>
                 <div class="max-w-5xl mx-auto">
 
                     <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Problem Domain</h1>
                     <p class="text-slateText text-base sm:text-lg max-w-3xl">
-                        Understanding what students need to accomplish on the HEF Student Portal and where the existing
+                        Understanding what students need to accomplish on the ElimuPay Student Portal and where the existing
                         interface creates friction.
                     </p>
                 </div>
@@ -303,7 +310,7 @@
                             Problem Statement</h2>
                         <div class="bg-electric/[0.08] border-l-4 border-electric rounded-r-xl p-5 mb-7">
                             <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-                                Students seeking government scholarships and loans through the HEF Student Portal need a
+                                Students seeking government scholarships and loans through the ElimuPay Student Portal need a
                                 quick, understandable, and confident way to apply for funding and follow its progress.
                                 The current portal is inadequate because the application is long and multi-stage,
                                 instructions and document requirements may be unclear, feedback after actions is
@@ -420,10 +427,10 @@
                     </div>
 
                     <div class="flex flex-wrap gap-3.5 pt-2">
-                        <a href="#project-hef" data-page="project-hef"
+                        <a href="#project-elimupay" data-page="project-elimupay"
                             class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">&larr; Back to
                             Project Overview</a>
-                        <a href="#hef-alternatives" data-page="hef-alternatives"
+                        <a href="#elimupay-alternatives" data-page="elimupay-alternatives"
                             class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Next: Design Alternatives
                             &rarr;</a>
                     </div>
@@ -432,9 +439,9 @@
         </div>
 
         <!-- =============================================================
-             VIEW: DESIGN ALTERNATIVES (hef-alternatives)
+             VIEW: DESIGN ALTERNATIVES (elimupay-alternatives)
              ============================================================= -->
-        <div id="view-hef-alternatives" class="page-view" hidden>
+        <div id="view-elimupay-alternatives" class="page-view" hidden>
             <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
                 <div class="horizon-arc" aria-hidden="true"></div>
                 <div class="max-w-5xl mx-auto">
@@ -517,10 +524,10 @@
                     </div>
 
                     <div class="flex flex-wrap gap-3.5 pt-2">
-                        <a href="#project-hef" data-page="project-hef"
+                        <a href="#project-elimupay" data-page="project-elimupay"
                             class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">&larr; Back to
                             Project Overview</a>
-                        <a href="#hef-slides" data-page="hef-slides"
+                        <a href="#elimupay-slides" data-page="elimupay-slides"
                             class="btn-electric-pill px-6 py-2.5 rounded-full text-sm">Next: Slides, Report &amp;
                             Prototype &rarr;</a>
                     </div>
@@ -529,9 +536,9 @@
         </div>
 
         <!-- =============================================================
-             VIEW: PRESENTATION SLIDES, WORD REPORT & LIVE PROTOTYPE (hef-slides)
+             VIEW: PRESENTATION SLIDES, WORD REPORT & LIVE PROTOTYPE (elimupay-slides)
              ============================================================= -->
-        <div id="view-hef-slides" class="page-view" hidden>
+        <div id="view-elimupay-slides" class="page-view" hidden>
             <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
                 <div class="horizon-arc" aria-hidden="true"></div>
                 <div class="max-w-6xl mx-auto">
@@ -550,14 +557,14 @@
                         <!-- PowerPoint Presentation Card -->
                         <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
                             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                                <h2 class="text-xl font-bold text-white">HEF Student Portal Redesign Deck</h2>
+                                <h2 class="text-xl font-bold text-white">ElimuPay Student Funding Platform Deck</h2>
                                 <span
-                                    class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">hef-portal.pptx</span>
+                                    class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">elimupay-presentation.pptx</span>
                             </div>
 
                             <div
                                 class="relative w-full aspect-video min-h-[280px] sm:min-h-[340px] rounded-xl overflow-hidden bg-[#060D1B] border border-white/[0.1]">
-                                <iframe id="ppt-embed-frame" title="HEF Student Portal Redesign PowerPoint Presentation"
+                                <iframe id="ppt-embed-frame" title="ElimuPay Student Funding Platform PowerPoint Presentation"
                                     class="w-full h-full border-0 block" loading="lazy" allowfullscreen>
                                 </iframe>
 
@@ -573,23 +580,19 @@
                                     </div>
                                     <p class="text-slateText text-sm max-w-md">
                                         You are viewing this prototype locally or in a sandboxed preview. When hosted on
-                                        a public HTTPS domain, <code class="text-cyan-300">hef-portal.pptx</code> embeds
+                                        a public HTTPS domain, <code class="text-cyan-300">elimupay-presentation.pptx</code> embeds
                                         interactively here.
                                     </p>
-                                    <a href="hef-portal.pptx"
-                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Presentation
+                                    <a href="elimupay-presentation.pptx" download="elimupay-presentation.pptx"
+                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Download Presentation
                                         (.pptx)</a>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
-                                <a href="hef-portal.pptx" download="hef-portal.pptx"
+                                <a href="elimupay-presentation.pptx" download="elimupay-presentation.pptx"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Download Slides (.pptx)
-                                </a>
-                                <a id="ppt-fullscreen-link" href="hef-portal.pptx"
-                                    class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">
-                                    Open Fullscreen
                                 </a>
                             </div>
                         </div>
@@ -597,14 +600,14 @@
                         <!-- Word Document Report Card -->
                         <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
                             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                                <h2 class="text-xl font-bold text-white">HEF Student Portal Redesign Report</h2>
+                                <h2 class="text-xl font-bold text-white">ElimuPay Student Funding Platform Report</h2>
                                 <span
-                                    class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">hef-portal-word.docx</span>
+                                    class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">elimupay-project-report.docx</span>
                             </div>
 
                             <div
                                 class="relative w-full aspect-video min-h-[280px] sm:min-h-[340px] rounded-xl overflow-hidden bg-[#060D1B] border border-white/[0.1]">
-                                <iframe id="doc-embed-frame" title="HEF Student Portal Redesign Word Document"
+                                <iframe id="doc-embed-frame" title="ElimuPay Student Funding Platform Word Document"
                                     class="w-full h-full border-0 block" loading="lazy" allowfullscreen>
                                 </iframe>
 
@@ -620,35 +623,31 @@
                                     </div>
                                     <p class="text-slateText text-sm max-w-md">
                                         You are viewing this prototype locally or in a sandboxed preview. When hosted on
-                                        a public HTTPS domain, <code class="text-cyan-300">hef-portal-word.docx</code>
+                                        a public HTTPS domain, <code class="text-cyan-300">elimupay-project-report.docx</code>
                                         embeds interactively here.
                                     </p>
-                                    <a href="hef-portal-word.docx"
-                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Document
+                                    <a href="elimupay-project-report.docx" download="elimupay-project-report.docx"
+                                        class="btn-electric-pill px-5 py-2 rounded-full text-sm">Download Report
                                         (.docx)</a>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
-                                <a href="hef-portal-word.docx" download="hef-portal-word.docx"
+                                <a href="elimupay-project-report.docx" download="elimupay-project-report.docx"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Download Report (.docx)
-                                </a>
-                                <a id="doc-fullscreen-link" href="hef-portal-word.docx"
-                                    class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">
-                                    Open Fullscreen
                                 </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Interactive Prototype Card (Opens in new tab) -->
+                    <!-- Interactive Prototype Card -->
                     <div
                         class="glass-card rounded-2xl p-6 sm:p-8 border-cyan-400/40 shadow-[0_0_40px_rgba(31,162,255,0.12)]">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                             <div class="space-y-2.5 max-w-2xl">
                                 <h2 class="text-xl sm:text-2xl font-bold text-white">
-                                    HEF Student Portal — Guided Task-Based Prototype
+                                    ElimuPay Student Portal — Guided Task-Based Prototype
                                 </h2>
                                 <p class="text-slateText text-sm sm:text-base leading-relaxed">
                                     Experience our selected Alternative 2 design firsthand: test the 6-step guided
@@ -658,7 +657,7 @@
                             </div>
 
                             <div class="flex flex-wrap gap-3 shrink-0">
-                                <a href="prototype.html" target="_blank" rel="noopener noreferrer"
+                                <a href="prototype.html"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Launch Live Prototype</span>
                                     <span aria-hidden="true">&rarr;</span>
@@ -668,7 +667,7 @@
                     </div>
 
                     <div>
-                        <a href="#project-hef" data-page="project-hef"
+                        <a href="#project-elimupay" data-page="project-elimupay"
                             class="btn-outline-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
                             <span>&larr; Back to Project Overview</span>
                         </a>
@@ -930,42 +929,15 @@
             const isPublicHttps = window.location.protocol === 'https:' &&
                 !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
-            const wordUrl = new URL('hef-portal-word.docx', window.location.href).href;
-            const pptUrl = new URL('hef-portal.pptx', window.location.href).href;
-
-            const wordViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(wordUrl);
-            const pptViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(pptUrl);
-
-            // Configure deliverable buttons in Project Overview to open in the SAME tab
-            const btnOpenWord = document.getElementById('btn-open-word');
-            const btnOpenPpt = document.getElementById('btn-open-ppt');
-
-            if (isPublicHttps) {
-                if (btnOpenWord) {
-                    btnOpenWord.href = wordViewerUrl;
-                    btnOpenWord.removeAttribute('target');
-                    btnOpenWord.removeAttribute('data-page');
-                }
-                if (btnOpenPpt) {
-                    btnOpenPpt.href = pptViewerUrl;
-                    btnOpenPpt.removeAttribute('target');
-                    btnOpenPpt.removeAttribute('data-page');
-                }
-            }
-
-            // Configure embedded iframes in #hef-slides view
+            const wordUrl = new URL('elimupay-project-report.docx', window.location.href).href;
+            // Configure embedded iframes in #elimupay-slides view
             const docFrame = document.getElementById('doc-embed-frame');
             const docFallback = document.getElementById('doc-local-fallback');
-            const docFullscreen = document.getElementById('doc-fullscreen-link');
 
             if (docFrame && docFallback) {
                 if (isPublicHttps) {
                     const docEmbedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(wordUrl);
                     docFrame.src = docEmbedUrl;
-                    if (docFullscreen) {
-                        docFullscreen.href = wordViewerUrl;
-                        docFullscreen.removeAttribute('target');
-                    }
                 } else {
                     docFrame.classList.add('hidden');
                     docFallback.classList.remove('hidden');

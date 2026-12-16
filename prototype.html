@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Higher Education Financing (HEF) Student Portal — Guided Task-Based Prototype.">
-    <title>HEF Student Portal | Higher Education Financing (Kenya)</title>
+        content="ElimuPay student funding platform — guided application prototype.">
+    <title>ElimuPay | Student Funding Portal in Kenya</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,12 +19,12 @@
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
                     },
                     colors: {
-                        hefNavy: '#0B2545',
-                        hefGreen: '#0F6E43',
-                        hefGreenHover: '#0B5533',
-                        hefBg: '#F4F7FA',
-                        hefInk: '#102136',
-                        hefMuted: '#475569',
+                        elimupayNavy: '#0B2545',
+                        elimupayGreen: '#0F6E43',
+                        elimupayGreenHover: '#0B5533',
+                        elimupayBg: '#F4F7FA',
+                        elimupayInk: '#102136',
+                        elimupayMuted: '#475569',
                     }
                 }
             }
@@ -57,33 +57,33 @@
     </style>
 </head>
 
-<body class="min-h-screen flex flex-col bg-hefBg text-hefInk font-sans antialiased">
+<body class="min-h-screen flex flex-col bg-elimupayBg text-elimupayInk font-sans antialiased">
 
     <!-- Skip Link -->
     <a href="#main-content"
-        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-hefNavy focus:text-white focus:font-semibold">
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-elimupayNavy focus:text-white focus:font-semibold">
         Skip to main content
     </a>
 
     <!-- =================================================================
          OFFICIAL PORTAL HEADER
          ================================================================= -->
-    <header class="bg-hefNavy text-white shadow-sm">
+    <header class="sticky top-0 z-40 bg-elimupayNavy text-white shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-white text-hefNavy font-extrabold flex items-center justify-center text-lg shadow-sm"
+                <div class="w-11 h-11 rounded-xl bg-white text-elimupayNavy font-extrabold flex items-center justify-center text-lg shadow-sm"
                     aria-hidden="true">
-                    HEF
+                    ElimuPay
                 </div>
                 <div>
-                    <p class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Higher Education
-                        Financing</p>
+                    <p class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Student Funding
+                        Services</p>
                     <p class="text-xs text-slate-300">Student Scholarship &amp; Loan Portal &bull; Republic of Kenya</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2.5">
-                <a href="projects.html#project-hef"
+                <a href="projects.html#project-elimupay"
                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/20 transition">
                     <span aria-hidden="true">&larr;</span>
                     <span>Servora Project</span>
@@ -95,6 +95,30 @@
                 </button>
             </div>
         </div>
+        <nav aria-label="ElimuPay project navigation" class="border-t border-white/10">
+            <div class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-2">
+                <a href="projects.html#project-elimupay"
+                    class="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white sm:text-sm">
+                    Overview
+                </a>
+                <a href="projects.html#elimupay-problem"
+                    class="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white sm:text-sm">
+                    Problem domain
+                </a>
+                <a href="projects.html#elimupay-alternatives"
+                    class="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white sm:text-sm">
+                    Design alternatives
+                </a>
+                <a href="projects.html#elimupay-slides"
+                    class="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white sm:text-sm">
+                    Slides &amp; deliverables
+                </a>
+                <a href="prototype.html" aria-current="page"
+                    class="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-white/15 px-4 text-xs font-bold text-white sm:text-sm">
+                    Prototype
+                </a>
+            </div>
+        </nav>
     </header>
 
     <!-- =================================================================
@@ -105,8 +129,8 @@
         <section id="auth-gateway" class="flex-1 flex items-center justify-center px-4 py-10 sm:py-14">
             <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
                 <div class="text-center border-b border-slate-100 pb-5">
-                    <h1 class="text-2xl font-extrabold text-hefNavy" id="auth-heading">Student Portal Sign In</h1>
-                    <p class="text-xs sm:text-sm text-hefMuted mt-1.5" id="auth-subheading">
+                    <h1 class="text-2xl font-extrabold text-elimupayNavy" id="auth-heading">Student Portal Sign In</h1>
+                    <p class="text-xs sm:text-sm text-elimupayMuted mt-1.5" id="auth-subheading">
                         Sign in to manage your existing funding, or create an account if you are applying for the first
                         time.
                     </p>
@@ -116,11 +140,11 @@
                 <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100" role="tablist"
                     aria-label="Account access mode">
                     <button type="button" id="tab-signin" role="tab" aria-selected="true"
-                        class="py-2 px-3 rounded-lg bg-white text-hefNavy text-xs sm:text-sm font-bold shadow-sm transition">
+                        class="py-2 px-3 rounded-lg bg-white text-elimupayNavy text-xs sm:text-sm font-bold shadow-sm transition">
                         Sign In
                     </button>
                     <button type="button" id="tab-signup" role="tab" aria-selected="false"
-                        class="py-2 px-3 rounded-lg text-slate-600 hover:text-hefNavy text-xs sm:text-sm font-semibold transition">
+                        class="py-2 px-3 rounded-lg text-slate-600 hover:text-elimupayNavy text-xs sm:text-sm font-semibold transition">
                         Create Account
                     </button>
                 </div>
@@ -133,7 +157,7 @@
                 <!-- FORM A: CONTINUING STUDENT SIGN IN -->
                 <form id="signin-form" novalidate class="space-y-4">
                     <div>
-                        <label for="signin-identifier" class="block text-sm font-bold text-hefNavy mb-1.5">
+                        <label for="signin-identifier" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                             National ID Number or Email Address <span class="text-rose-600">*</span>
                         </label>
                         <input type="text" id="signin-identifier" autocomplete="username"
@@ -143,11 +167,11 @@
 
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label for="signin-password" class="block text-sm font-bold text-hefNavy">
+                            <label for="signin-password" class="block text-sm font-bold text-elimupayNavy">
                                 Password <span class="text-rose-600">*</span>
                             </label>
                             <button type="button" id="forgot-password-btn"
-                                class="text-xs font-semibold text-hefGreen hover:underline min-h-0">
+                                class="text-xs font-semibold text-elimupayGreen hover:underline min-h-0">
                                 Forgot password?
                             </button>
                         </div>
@@ -163,14 +187,14 @@
                     </div>
 
                     <button type="submit"
-                        class="w-full py-3 px-5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold shadow-sm transition">
+                        class="w-full py-3 px-5 rounded-xl bg-elimupayGreen hover:bg-elimupayGreenHover text-white text-sm font-bold shadow-sm transition">
                         Sign In to Portal &rarr;
                     </button>
 
                     <p class="text-xs text-center text-slate-500 pt-1">
                         First-time applicant?
                         <button type="button" id="switch-to-signup-link"
-                            class="font-bold text-hefNavy underline hover:text-hefGreen min-h-0">
+                            class="font-bold text-elimupayNavy underline hover:text-elimupayGreen min-h-0">
                             Create a new student account
                         </button>
                     </p>
@@ -179,7 +203,7 @@
                 <!-- FORM B: FIRST-TIME APPLICANT CREATE ACCOUNT -->
                 <form id="signup-form" novalidate hidden class="space-y-4">
                     <div>
-                        <label for="signup-id-type" class="block text-sm font-bold text-hefNavy mb-1.5">
+                        <label for="signup-id-type" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                             Identification Type <span class="text-rose-600">*</span>
                         </label>
                         <select id="signup-id-type"
@@ -190,7 +214,7 @@
                     </div>
 
                     <div>
-                        <label for="signup-id-number" class="block text-sm font-bold text-hefNavy mb-1.5">
+                        <label for="signup-id-number" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                             ID or Birth Certificate Number <span class="text-rose-600">*</span>
                         </label>
                         <input type="text" id="signup-id-number" placeholder="Enter your ID or Birth Certificate number"
@@ -198,7 +222,7 @@
                     </div>
 
                     <div>
-                        <label for="signup-kcse" class="block text-sm font-bold text-hefNavy mb-1.5">
+                        <label for="signup-kcse" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                             KCSE Index Number &amp; Year <span class="text-rose-600">*</span>
                         </label>
                         <input type="text" id="signup-kcse" placeholder="e.g. 12345678901/2025"
@@ -206,7 +230,7 @@
                     </div>
 
                     <div>
-                        <label for="signup-email" class="block text-sm font-bold text-hefNavy mb-1.5">
+                        <label for="signup-email" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                             Active Email Address <span class="text-rose-600">*</span>
                         </label>
                         <input type="email" id="signup-email" autocomplete="email"
@@ -215,7 +239,7 @@
                     </div>
 
                     <div>
-                        <label for="signup-password" class="block text-sm font-bold text-hefNavy mb-1.5">
+                        <label for="signup-password" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                             Create Password <span class="text-rose-600">*</span>
                         </label>
                         <input type="password" id="signup-password" autocomplete="new-password"
@@ -224,14 +248,14 @@
                     </div>
 
                     <button type="submit"
-                        class="w-full py-3 px-5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold shadow-sm transition">
+                        class="w-full py-3 px-5 rounded-xl bg-elimupayGreen hover:bg-elimupayGreenHover text-white text-sm font-bold shadow-sm transition">
                         Create Account &amp; Start Application &rarr;
                     </button>
 
                     <p class="text-xs text-center text-slate-500 pt-1">
                         Already have an account?
                         <button type="button" id="switch-to-signin-link"
-                            class="font-bold text-hefNavy underline hover:text-hefGreen min-h-0">
+                            class="font-bold text-elimupayNavy underline hover:text-elimupayGreen min-h-0">
                             Sign in here
                         </button>
                     </p>
@@ -254,7 +278,7 @@
                         </span>
                     </div>
                     <button type="button" id="simulate-offline-btn"
-                        class="text-xs font-semibold text-hefNavy underline hover:text-hefGreen min-h-0 py-1">
+                        class="text-xs font-semibold text-elimupayNavy underline hover:text-elimupayGreen min-h-0 py-1">
                         Test Offline Recovery
                     </button>
                 </div>
@@ -282,19 +306,19 @@
                 <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <p class="text-xs font-bold uppercase tracking-wider text-hefGreen">
+                            <p class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">
                                 First-Time Funding Application
                             </p>
-                            <h1 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-0.5"
+                            <h1 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-0.5"
                                 id="ft-account-identifier">
                                 Applicant Account
                             </h1>
-                            <p class="text-xs sm:text-sm text-hefMuted mt-1" id="ft-account-subtext">
+                            <p class="text-xs sm:text-sm text-elimupayMuted mt-1" id="ft-account-subtext">
                                 Complete each step below to submit your scholarship and/or loan application.
                             </p>
                         </div>
                         <div class="sm:text-right">
-                            <p class="text-sm font-bold text-hefNavy" id="ft-status-title">Status: Draft In Progress</p>
+                            <p class="text-sm font-bold text-elimupayNavy" id="ft-status-title">Status: Draft In Progress</p>
                             <p class="text-xs text-slate-600 mt-0.5" id="ft-status-desc">
                                 Follow Steps 1 to 6 and submit on the Review screen.
                             </p>
@@ -306,10 +330,10 @@
                 <nav aria-label="Application progress steps"
                     class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
                     <div class="flex items-center justify-between mb-3">
-                        <p class="text-xs sm:text-sm font-bold text-hefNavy" id="step-counter-label">
+                        <p class="text-xs sm:text-sm font-bold text-elimupayNavy" id="step-counter-label">
                             Step 1 of 6: Preparation Checklist
                         </p>
-                        <p class="text-xs font-semibold text-hefGreen" id="step-percent-label">
+                        <p class="text-xs font-semibold text-elimupayGreen" id="step-percent-label">
                             17% Complete
                         </p>
                     </div>
@@ -317,8 +341,8 @@
                     <ol id="stepper-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                         <li>
                             <button type="button" data-step="0"
-                                class="step-pill w-full text-left px-3 py-2.5 rounded-xl border-2 border-hefGreen bg-emerald-50 text-hefNavy text-xs font-bold transition">
-                                <span class="block text-[11px] text-hefGreen">Step 1</span>
+                                class="step-pill w-full text-left px-3 py-2.5 rounded-xl border-2 border-elimupayGreen bg-emerald-50 text-elimupayNavy text-xs font-bold transition">
+                                <span class="block text-[11px] text-elimupayGreen">Step 1</span>
                                 Checklist
                             </button>
                         </li>
@@ -374,19 +398,19 @@
                     <!-- STEP 1: REQUIREMENTS CHECKLIST -->
                     <div class="wizard-step space-y-6" data-step-panel="0">
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 1 of 6 &bull;
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Step 1 of 6 &bull;
                                 Preparation</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">
                                 Requirements Checklist
                             </h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Review what you need before filling out the application forms. Your progress saves
                                 automatically at each step.
                             </p>
                         </div>
 
                         <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-slate-800">
-                            <p class="font-bold text-hefNavy">Data Privacy &amp; Purpose Notice</p>
+                            <p class="font-bold text-elimupayNavy">Data Privacy &amp; Purpose Notice</p>
                             <p class="text-xs sm:text-sm mt-1 leading-relaxed">
                                 Your details are collected strictly to evaluate scholarship and student loan
                                 eligibility through the Universities Fund and HELB. Sensitive identification numbers are
@@ -396,29 +420,29 @@
 
                         <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
                             <li>
-                                <strong class="text-hefNavy">Applicant Identification:</strong> National ID or Birth
+                                <strong class="text-elimupayNavy">Applicant Identification:</strong> National ID or Birth
                                 Certificate number (for applicants under 18) and KCSE Index Number.
                             </li>
                             <li>
-                                <strong class="text-hefNavy">Institution &amp; Admission Details:</strong> University or
+                                <strong class="text-elimupayNavy">Institution &amp; Admission Details:</strong> University or
                                 TVET college name, admission number, and course title.
                             </li>
                             <li>
-                                <strong class="text-hefNavy">Parent / Guardian &amp; Guarantor:</strong> Full names,
+                                <strong class="text-elimupayNavy">Parent / Guardian &amp; Guarantor:</strong> Full names,
                                 National ID numbers, and active mobile numbers.
                             </li>
                             <li>
-                                <strong class="text-hefNavy">Supporting Documents:</strong> Clear digital copies in
+                                <strong class="text-elimupayNavy">Supporting Documents:</strong> Clear digital copies in
                                 <strong>PDF, JPG, or PNG</strong> format (maximum <strong>2 MB</strong> per file).
                             </li>
                         </ol>
 
                         <div>
-                            <label for="funding-choice" class="block text-sm font-bold text-hefNavy mb-1.5">
+                            <label for="funding-choice" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                 Select Funding Option <span class="text-rose-600">*</span>
                             </label>
                             <select id="funding-choice" name="fundingChoice" required
-                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-hefInk">
+                                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-elimupayInk">
                                 <option value="">-- Choose what you are applying for --</option>
                                 <option value="Both Government Scholarship & HELB Loan">Both Government Scholarship
                                     &amp; HELB Loan</option>
@@ -432,18 +456,18 @@
                     <!-- STEP 2: PERSONAL & CONTACT DETAILS -->
                     <div class="wizard-step space-y-5" data-step-panel="1" hidden>
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 2 of 6 &bull;
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Step 2 of 6 &bull;
                                 Personal Details</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">Personal &amp; Contact
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">Personal &amp; Contact
                                 Information</h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Enter your official details exactly as they appear on your identification document.
                             </p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
-                                <label for="full-name" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="full-name" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Full Legal Name <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="full-name" name="fullName" required
@@ -453,7 +477,7 @@
                             </div>
 
                             <div>
-                                <label for="id-type" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="id-type" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Identification Document <span class="text-rose-600">*</span>
                                 </label>
                                 <select id="id-type" name="idType"
@@ -464,7 +488,7 @@
                             </div>
 
                             <div>
-                                <label for="id-number" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="id-number" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     ID or Birth Certificate Number <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="id-number" name="idNumber" required
@@ -474,7 +498,7 @@
                             </div>
 
                             <div>
-                                <label for="phone-number" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="phone-number" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Registered M-Pesa Mobile Number <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="tel" id="phone-number" name="phoneNumber" required
@@ -490,18 +514,18 @@
                     <!-- STEP 3: INSTITUTION & PROGRAMME DETAILS -->
                     <div class="wizard-step space-y-5" data-step-panel="2" hidden>
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 3 of 6 &bull;
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Step 3 of 6 &bull;
                                 Education</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">Institution &amp; Programme
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">Institution &amp; Programme
                                 Details</h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Enter your university or TVET college details from your official admission letter.
                             </p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
-                                <label for="institution-type" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="institution-type" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Institution Category <span class="text-rose-600">*</span>
                                 </label>
                                 <select id="institution-type" name="institutionType" required
@@ -515,7 +539,7 @@
                             </div>
 
                             <div>
-                                <label for="institution-name" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="institution-name" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Institution Name <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="institution-name" name="institutionName" required
@@ -525,7 +549,7 @@
                             </div>
 
                             <div>
-                                <label for="admission-number" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="admission-number" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Admission / Registration Number <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="admission-number" name="admissionNumber" required
@@ -535,7 +559,7 @@
                             </div>
 
                             <div>
-                                <label for="course-name" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="course-name" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Course / Programme Title <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="course-name" name="courseName" required
@@ -549,24 +573,24 @@
                     <!-- STEP 4: HOUSEHOLD & GUARANTOR DETAILS -->
                     <div class="wizard-step space-y-5" data-step-panel="3" hidden>
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 4 of 6 &bull;
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Step 4 of 6 &bull;
                                 Household</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">Parent / Guardian &amp;
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">Parent / Guardian &amp;
                                 Guarantor</h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Provide contact details for your parent/guardian and your loan guarantor.
                             </p>
                         </div>
 
                         <div
                             class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
-                            <strong class="text-hefNavy">Who can be a Guarantor?</strong> Any Kenyan citizen aged 18 or
+                            <strong class="text-elimupayNavy">Who can be a Guarantor?</strong> Any Kenyan citizen aged 18 or
                             above with a valid National ID who agrees to vouch for your student loan.
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
-                                <label for="guardian-name" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="guardian-name" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Parent or Guardian Full Name <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="guardian-name" name="guardianName" required
@@ -576,7 +600,7 @@
                             </div>
 
                             <div>
-                                <label for="guardian-phone" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="guardian-phone" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Parent or Guardian Phone Number <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="tel" id="guardian-phone" name="guardianPhone" required
@@ -586,7 +610,7 @@
                             </div>
 
                             <div>
-                                <label for="guarantor-name" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="guarantor-name" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Loan Guarantor Full Name <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="guarantor-name" name="guarantorName" required
@@ -596,7 +620,7 @@
                             </div>
 
                             <div>
-                                <label for="guarantor-id" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="guarantor-id" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Guarantor National ID Number <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="text" id="guarantor-id" name="guarantorId" required
@@ -610,11 +634,11 @@
                     <!-- STEP 5: DOCUMENT UPLOADS -->
                     <div class="wizard-step space-y-5" data-step-panel="4" hidden>
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 5 of 6 &bull;
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Step 5 of 6 &bull;
                                 Documents</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">Upload Supporting
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">Upload Supporting
                                 Documents</h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Accepted formats: <strong>PDF, JPG, or PNG</strong> &bull; Maximum file size: <strong>2
                                     MB per file</strong>.
                             </p>
@@ -625,7 +649,7 @@
                             <div
                                 class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
-                                    <p class="font-bold text-sm text-hefNavy">1. Student National ID or Birth
+                                    <p class="font-bold text-sm text-elimupayNavy">1. Student National ID or Birth
                                         Certificate <span class="text-rose-600">*</span></p>
                                     <p class="text-xs text-slate-600 mt-0.5">Clear scan or photo (PDF, JPG, PNG &le; 2
                                         MB)</p>
@@ -634,7 +658,7 @@
                                     </p>
                                 </div>
                                 <label
-                                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-hefNavy hover:bg-slate-800 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0">
+                                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-elimupayNavy hover:bg-slate-800 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0">
                                     <span>Choose File</span>
                                     <input type="file" id="doc1-input" accept=".pdf,.jpg,.jpeg,.png" class="sr-only">
                                 </label>
@@ -644,7 +668,7 @@
                             <div
                                 class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
-                                    <p class="font-bold text-sm text-hefNavy">2. University / TVET Admission Letter
+                                    <p class="font-bold text-sm text-elimupayNavy">2. University / TVET Admission Letter
                                         <span class="text-rose-600">*</span>
                                     </p>
                                     <p class="text-xs text-slate-600 mt-0.5">Official admission letter showing course
@@ -654,7 +678,7 @@
                                     </p>
                                 </div>
                                 <label
-                                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-hefNavy hover:bg-slate-800 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0">
+                                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-elimupayNavy hover:bg-slate-800 text-xs sm:text-sm font-bold text-white cursor-pointer shrink-0">
                                     <span>Choose File</span>
                                     <input type="file" id="doc2-input" accept=".pdf,.jpg,.jpeg,.png" class="sr-only">
                                 </label>
@@ -665,11 +689,11 @@
                     <!-- STEP 6: REVIEW & SUBMIT -->
                     <div class="wizard-step space-y-6" data-step-panel="5" hidden>
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Step 6 of 6 &bull;
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Step 6 of 6 &bull;
                                 Review &amp; Submit</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">Review Your Application
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">Review Your Application
                             </h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Verify all details you entered below. Sensitive IDs and phone numbers are masked for
                                 privacy.
                             </p>
@@ -678,9 +702,9 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <p class="font-bold text-hefNavy">Personal &amp; Funding</p>
+                                    <p class="font-bold text-elimupayNavy">Personal &amp; Funding</p>
                                     <button type="button" data-jump-step="1"
-                                        class="text-xs font-bold text-hefGreen underline min-h-0">Edit</button>
+                                        class="text-xs font-bold text-elimupayGreen underline min-h-0">Edit</button>
                                 </div>
                                 <p class="text-slate-700">Name: <strong id="rev-name">—</strong></p>
                                 <p class="text-slate-700">ID (Masked): <strong id="rev-id">—</strong></p>
@@ -690,23 +714,23 @@
 
                             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                                 <div class="flex items-center justify-between">
-                                    <p class="font-bold text-hefNavy">Institution &amp; Documents</p>
+                                    <p class="font-bold text-elimupayNavy">Institution &amp; Documents</p>
                                     <button type="button" data-jump-step="2"
-                                        class="text-xs font-bold text-hefGreen underline min-h-0">Edit</button>
+                                        class="text-xs font-bold text-elimupayGreen underline min-h-0">Edit</button>
                                 </div>
                                 <p class="text-slate-700">Institution: <strong id="rev-inst">—</strong></p>
                                 <p class="text-slate-700">Reg No: <strong id="rev-adm">—</strong></p>
                                 <p class="text-slate-700">Guarantor: <strong id="rev-guarantor">—</strong></p>
                                 <p class="text-slate-700">Documents: <strong id="rev-docs"
-                                        class="text-hefNavy">0 of 2 Attached</strong></p>
+                                        class="text-elimupayNavy">0 of 2 Attached</strong></p>
                             </div>
                         </div>
 
                         <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
                             <label class="flex items-start gap-3 cursor-pointer">
-                                <input type="checkbox" id="consent-checkbox" required class="mt-0.5 accent-hefGreen">
+                                <input type="checkbox" id="consent-checkbox" required class="mt-0.5 accent-elimupayGreen">
                                 <span class="text-xs sm:text-sm text-slate-800 leading-relaxed">
-                                    I confirm that the information provided is accurate and consent to HEF verifying my
+                                    I confirm that the information provided is accurate and consent to ElimuPay processing my student-funding application
                                     records with KNEC, IPRS, my institution, and the Universities Fund.
                                 </span>
                             </label>
@@ -728,7 +752,7 @@
                                     <h2 class="text-xl font-extrabold">Application Submitted Successfully</h2>
                                     <p class="text-sm text-emerald-900">
                                         Reference Number: <strong id="receipt-ref-num"
-                                            class="font-mono">HEF-2026-000000</strong>
+                                            class="font-mono">ELP-2026-000000</strong>
                                     </p>
                                 </div>
                             </div>
@@ -741,11 +765,11 @@
 
                         <div class="flex flex-wrap gap-3">
                             <button type="button" id="download-receipt-btn"
-                                class="px-5 py-2.5 rounded-xl bg-hefNavy hover:bg-slate-800 text-white text-sm font-bold transition">
+                                class="px-5 py-2.5 rounded-xl bg-elimupayNavy hover:bg-slate-800 text-white text-sm font-bold transition">
                                 Download Confirmation Receipt (.txt)
                             </button>
                             <button type="button" id="reset-demo-btn"
-                                class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-hefNavy text-sm font-bold transition">
+                                class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-elimupayNavy text-sm font-bold transition">
                                 Review Submitted Details
                             </button>
                         </div>
@@ -756,7 +780,7 @@
                         class="mt-8 pt-5 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-center gap-2.5">
                             <button type="button" id="prev-step-btn"
-                                class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-hefNavy text-sm font-bold transition disabled:opacity-40">
+                                class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-elimupayNavy text-sm font-bold transition disabled:opacity-40">
                                 &larr; Back
                             </button>
                             <button type="button" id="save-draft-btn"
@@ -766,7 +790,7 @@
                         </div>
 
                         <button type="button" id="next-step-btn"
-                            class="px-6 py-2.5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold shadow-sm transition">
+                            class="px-6 py-2.5 rounded-xl bg-elimupayGreen hover:bg-elimupayGreenHover text-white text-sm font-bold shadow-sm transition">
                             Save &amp; Continue &rarr;
                         </button>
                     </div>
@@ -784,15 +808,15 @@
                 <aside aria-label="Student portal navigation"
                     class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
                     <div class="pb-3 border-b border-slate-100 px-2">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-hefGreen">Continuing Student</p>
-                        <p class="text-sm font-extrabold text-hefNavy mt-0.5 truncate" id="cont-sidebar-user">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-elimupayGreen">Continuing Student</p>
+                        <p class="text-sm font-extrabold text-elimupayNavy mt-0.5 truncate" id="cont-sidebar-user">
                             Signed-In Student
                         </p>
                     </div>
 
                     <nav class="flex flex-col gap-1.5" id="cont-sidebar-nav">
                         <button type="button" data-cont-view="overview"
-                            class="cont-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-hefNavy text-white text-sm font-bold transition">
+                            class="cont-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-elimupayNavy text-white text-sm font-bold transition">
                             Funding &amp; Status Overview
                         </button>
                         <button type="button" data-cont-view="subsequent"
@@ -821,11 +845,11 @@
                     <section data-cont-panel="overview"
                         class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Portal Home</span>
-                            <h1 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Portal Home</span>
+                            <h1 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">
                                 Current Funding Status &amp; Actions
                             </h1>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Select a task from the left menu to apply for subsequent funding, inspect disbursements,
                                 or submit a band appeal.
                             </p>
@@ -842,11 +866,11 @@
 
                         <div class="flex flex-wrap gap-3">
                             <button type="button" data-cont-jump="subsequent"
-                                class="px-5 py-2.5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold transition">
+                                class="px-5 py-2.5 rounded-xl bg-elimupayGreen hover:bg-elimupayGreenHover text-white text-sm font-bold transition">
                                 Start Subsequent Application &rarr;
                             </button>
                             <button type="button" data-cont-jump="disbursements"
-                                class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-hefNavy text-sm font-bold transition">
+                                class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-elimupayNavy text-sm font-bold transition">
                                 View Disbursement Statement
                             </button>
                         </div>
@@ -856,19 +880,19 @@
                     <section data-cont-panel="subsequent" hidden
                         class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Continuing
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Continuing
                                 Application</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">
                                 Subsequent Year Scholarship &amp; Loan Application
                             </h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Confirm your current academic year details to submit your continuing funding request.
                             </p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="sub-academic-year" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="sub-academic-year" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Academic Year <span class="text-rose-600">*</span>
                                 </label>
                                 <select id="sub-academic-year"
@@ -880,7 +904,7 @@
                             </div>
 
                             <div>
-                                <label for="sub-year-of-study" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="sub-year-of-study" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Current Year of Study <span class="text-rose-600">*</span>
                                 </label>
                                 <select id="sub-year-of-study"
@@ -894,7 +918,7 @@
                             </div>
 
                             <div>
-                                <label for="sub-mpesa" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="sub-mpesa" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Active M-Pesa Number for Upkeep <span class="text-rose-600">*</span>
                                 </label>
                                 <input type="tel" id="sub-mpesa" placeholder="e.g. 0712345678"
@@ -902,7 +926,7 @@
                             </div>
 
                             <div>
-                                <label for="sub-funding-option" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="sub-funding-option" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Funding Requested <span class="text-rose-600">*</span>
                                 </label>
                                 <select id="sub-funding-option"
@@ -921,7 +945,7 @@
 
                         <div>
                             <button type="button" id="submit-subsequent-btn"
-                                class="px-6 py-2.5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold transition">
+                                class="px-6 py-2.5 rounded-xl bg-elimupayGreen hover:bg-elimupayGreenHover text-white text-sm font-bold transition">
                                 Submit Subsequent Application &rarr;
                             </button>
                         </div>
@@ -931,11 +955,11 @@
                     <section data-cont-panel="disbursements" hidden
                         class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Records</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Records</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">
                                 Disbursement &amp; Loan Statement
                             </h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Clear distinction between total awarded allocation and funds released to your
                                 institution or M-Pesa.
                             </p>
@@ -944,7 +968,7 @@
                         <div class="overflow-x-auto rounded-xl border border-slate-200">
                             <table class="w-full text-left border-collapse text-sm">
                                 <thead>
-                                    <tr class="bg-slate-100 text-hefNavy border-b border-slate-200">
+                                    <tr class="bg-slate-100 text-elimupayNavy border-b border-slate-200">
                                         <th class="py-3 px-4 font-bold">Period</th>
                                         <th class="py-3 px-4 font-bold">Component</th>
                                         <th class="py-3 px-4 font-bold">Channel</th>
@@ -979,11 +1003,11 @@
                     <section data-cont-panel="appeal" hidden
                         class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Appeals</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Appeals</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">
                                 Funding Band Review / Appeal
                             </h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Request a reassessment if your household circumstances changed or were inaccurately
                                 captured.
                             </p>
@@ -991,7 +1015,7 @@
 
                         <div class="space-y-4">
                             <div>
-                                <label for="appeal-reason" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="appeal-reason" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Reason for Appeal <span class="text-rose-600">*</span>
                                 </label>
                                 <select id="appeal-reason"
@@ -1007,7 +1031,7 @@
                             </div>
 
                             <div>
-                                <label for="appeal-details" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="appeal-details" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Explanation &amp; Supporting Details <span class="text-rose-600">*</span>
                                 </label>
                                 <textarea id="appeal-details" rows="3"
@@ -1021,7 +1045,7 @@
                             </div>
 
                             <button type="button" id="submit-appeal-btn"
-                                class="px-6 py-2.5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold transition">
+                                class="px-6 py-2.5 rounded-xl bg-elimupayGreen hover:bg-elimupayGreenHover text-white text-sm font-bold transition">
                                 Submit Appeal Request &rarr;
                             </button>
                         </div>
@@ -1031,18 +1055,18 @@
                     <section data-cont-panel="support" hidden
                         class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
                         <div class="border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-hefGreen">Support</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-hefNavy mt-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-elimupayGreen">Support</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-elimupayNavy mt-1">
                                 Help &amp; Support Desk
                             </h2>
-                            <p class="text-sm text-hefMuted mt-1">
+                            <p class="text-sm text-elimupayMuted mt-1">
                                 Report portal errors, wrong disbursement records, or account issues directly.
                             </p>
                         </div>
 
                         <div class="space-y-4">
                             <div>
-                                <label for="cont-support-category" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="cont-support-category" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Issue Category <span class="text-rose-600">*</span>
                                 </label>
                                 <select id="cont-support-category"
@@ -1055,7 +1079,7 @@
                             </div>
 
                             <div>
-                                <label for="cont-support-message" class="block text-sm font-bold text-hefNavy mb-1.5">
+                                <label for="cont-support-message" class="block text-sm font-bold text-elimupayNavy mb-1.5">
                                     Message <span class="text-rose-600">*</span>
                                 </label>
                                 <textarea id="cont-support-message" rows="3"
@@ -1069,7 +1093,7 @@
                             </div>
 
                             <button type="button" id="cont-support-btn"
-                                class="px-6 py-2.5 rounded-xl bg-hefGreen hover:bg-hefGreenHover text-white text-sm font-bold transition">
+                                class="px-6 py-2.5 rounded-xl bg-elimupayGreen hover:bg-elimupayGreenHover text-white text-sm font-bold transition">
                                 Send Support Request &rarr;
                             </button>
                         </div>
@@ -1085,8 +1109,8 @@
          ================================================================= -->
     <footer class="bg-white border-t border-slate-200 py-5 px-4 text-xs text-slate-500">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p>Higher Education Financing (HEF) Student Portal &bull; Guided Task-Based Prototype</p>
-            <p>Designed by <a href="index.html" class="font-bold text-hefNavy underline">Servora Technologies</a></p>
+            <p>ElimuPay Student Portal &bull; Guided Task-Based Prototype</p>
+            <p>Designed by <a href="index.html" class="font-bold text-elimupayNavy underline">Servora Technologies</a></p>
         </div>
     </footer>
 
@@ -1119,18 +1143,18 @@
             function showAuthMode(mode) {
                 authErrorBox.hidden = true;
                 if (mode === 'signup') {
-                    tabSignup.className = 'py-2 px-3 rounded-lg bg-white text-hefNavy text-xs sm:text-sm font-bold shadow-sm transition';
+                    tabSignup.className = 'py-2 px-3 rounded-lg bg-white text-elimupayNavy text-xs sm:text-sm font-bold shadow-sm transition';
                     tabSignup.setAttribute('aria-selected', 'true');
-                    tabSignin.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-hefNavy text-xs sm:text-sm font-semibold transition';
+                    tabSignin.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-elimupayNavy text-xs sm:text-sm font-semibold transition';
                     tabSignin.setAttribute('aria-selected', 'false');
                     signinForm.hidden = true;
                     signupForm.hidden = false;
                     authHeading.textContent = 'Create Student Account';
                     authSubheading.textContent = 'Register once as a first-time applicant to begin your guided funding application.';
                 } else {
-                    tabSignin.className = 'py-2 px-3 rounded-lg bg-white text-hefNavy text-xs sm:text-sm font-bold shadow-sm transition';
+                    tabSignin.className = 'py-2 px-3 rounded-lg bg-white text-elimupayNavy text-xs sm:text-sm font-bold shadow-sm transition';
                     tabSignin.setAttribute('aria-selected', 'true');
-                    tabSignup.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-hefNavy text-xs sm:text-sm font-semibold transition';
+                    tabSignup.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-elimupayNavy text-xs sm:text-sm font-semibold transition';
                     tabSignup.setAttribute('aria-selected', 'false');
                     signupForm.hidden = true;
                     signinForm.hidden = false;
@@ -1265,9 +1289,9 @@
 
                 stepPills.forEach((pill, i) => {
                     if (i === currentStep) {
-                        pill.className = 'step-pill w-full text-left px-3 py-2.5 rounded-xl border-2 border-hefGreen bg-emerald-50 text-hefNavy text-xs font-bold transition';
+                        pill.className = 'step-pill w-full text-left px-3 py-2.5 rounded-xl border-2 border-elimupayGreen bg-emerald-50 text-elimupayNavy text-xs font-bold transition';
                     } else if (i < currentStep) {
-                        pill.className = 'step-pill w-full text-left px-3 py-2.5 rounded-xl border border-emerald-300 bg-white text-emerald-900 text-xs font-semibold hover:border-hefGreen transition';
+                        pill.className = 'step-pill w-full text-left px-3 py-2.5 rounded-xl border border-emerald-300 bg-white text-emerald-900 text-xs font-semibold hover:border-elimupayGreen transition';
                     } else {
                         pill.className = 'step-pill w-full text-left px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-semibold hover:border-slate-400 transition';
                     }
@@ -1361,7 +1385,7 @@
                 if (currentStep < stepPanels.length - 1) {
                     showStep(currentStep + 1);
                 } else {
-                    const refCode = 'HEF-2026-' + Math.floor(100000 + Math.random() * 900000);
+                    const refCode = 'ELP-2026-' + Math.floor(100000 + Math.random() * 900000);
                     document.getElementById('receipt-ref-num').textContent = refCode;
 
                     stepPanels.forEach(p => p.hidden = true);
@@ -1425,7 +1449,7 @@
             document.getElementById('download-receipt-btn').addEventListener('click', () => {
                 const ref = document.getElementById('receipt-ref-num').textContent;
                 const receiptText = [
-                    'HIGHER EDUCATION FINANCING (HEF) STUDENT PORTAL',
+                    'ELIMUPAY STUDENT FUNDING PLATFORM',
                     'APPLICATION SUBMISSION CONFIRMATION RECEIPT',
                     '--------------------------------------------------',
                     'Reference Number : ' + ref,
@@ -1462,7 +1486,7 @@
                 contNavBtns.forEach(btn => {
                     const isActive = btn.getAttribute('data-cont-view') === viewName;
                     btn.className = isActive
-                        ? 'cont-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-hefNavy text-white text-sm font-bold transition'
+                        ? 'cont-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-elimupayNavy text-white text-sm font-bold transition'
                         : 'cont-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 text-sm font-semibold transition';
                 });
             }

@@ -1,10 +1,10 @@
 (function () {
     const projectTitles = {
         'projects': 'Projects | Servora Technologies',
-        'project-hef': 'HEF Student Portal Redesign | Servora Technologies',
-        'hef-problem': 'Problem Domain — HEF Student Portal Redesign | Servora Technologies',
-        'hef-alternatives': 'Design Alternatives — HEF Student Portal Redesign | Servora Technologies',
-        'hef-slides': 'Presentation Slides — HEF Student Portal Redesign | Servora Technologies',
+        'project-elimupay': 'ElimuPay Student Funding Platform | Servora Technologies',
+        'elimupay-problem': 'Problem Domain — ElimuPay Student Funding Platform | Servora Technologies',
+        'elimupay-alternatives': 'Design Alternatives — ElimuPay Student Funding Platform | Servora Technologies',
+        'elimupay-slides': 'Slides & Deliverables — ElimuPay Student Funding Platform | Servora Technologies',
         'project-real-estate': 'Real Estate Management System | Servora Technologies',
         'project-farm': 'Farm Management Information System | Servora Technologies'
     };
@@ -17,7 +17,6 @@
 
     const pptFrame = document.getElementById('ppt-embed-frame');
     const pptFallback = document.getElementById('ppt-local-fallback');
-    const pptFullscreenLink = document.getElementById('ppt-fullscreen-link');
 
     function loadPresentation() {
         if (!pptFrame) return;
@@ -25,12 +24,9 @@
                              !['localhost', '127.0.0.1'].includes(window.location.hostname);
 
         if (isPublicHttp) {
-            const publicPptUrl = new URL('hef-portal.pptx', window.location.href).href;
+            const publicPptUrl = new URL('elimupay-presentation.pptx', window.location.href).href;
             if (!pptFrame.src) {
                 pptFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(publicPptUrl);
-            }
-            if (pptFullscreenLink) {
-                pptFullscreenLink.href = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(publicPptUrl);
             }
             pptFrame.classList.remove('hidden');
             if (pptFallback) {
@@ -105,11 +101,24 @@
         const targetView = document.getElementById('view-' + pageKey);
         if (!targetView) return;
 
+        const projectSectionNav = document.getElementById('project-section-nav');
+        if (projectSectionNav) {
+            const isElimuPayView = pageKey === 'project-elimupay' || pageKey.indexOf('elimupay-') === 0;
+            projectSectionNav.hidden = !isElimuPayView;
+            projectSectionNav.querySelectorAll('a[data-page]').forEach(function (link) {
+                if (link.dataset.page === pageKey) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
         document.querySelectorAll('.page-view').forEach(view => {
             view.hidden = (view.id !== 'view-' + pageKey);
         });
 
-        if (pageKey === 'hef-slides') {
+        if (pageKey === 'elimupay-slides') {
             loadPresentation();
         }
 
@@ -168,31 +177,39 @@
     const memberProfiles = {
         brian: {
             name: 'Brian Mwangi',
-            role: 'Lead HCI Researcher',
+            role: 'Chief Executive Officer',
             image: 'brian-mwangi.jpeg',
-            summary: 'Leads the human-computer interaction research focus: understanding user needs and using research and evaluation to inform design decisions.',
-            focus: ['Human-computer interaction research', 'User needs and task analysis', 'Usability evaluation']
+            summary: 'Leads Servora’s company direction and strategic priorities, championing human-centred research and digital services that respond to real user needs.',
+            focus: ['Company strategy and leadership', 'Human-centred research', 'Digital service direction'],
+            github: 'https://github.com/brian-code-lab',
+            linkedin: 'https://www.linkedin.com/in/brian-6139a6363/'
         },
         victor: {
             name: 'Victor Bundi',
-            role: 'Systems & Technology Architect',
+            role: 'Chief Technology Officer',
             image: 'image2.jpeg',
-            summary: "Focuses on the systems and technology architecture that supports Servora's digital services and their implementation.",
-            focus: ['Systems architecture', 'Technology planning', 'Digital service foundations']
+            summary: 'Leads technology strategy and systems architecture, guiding the technical foundations behind Servora’s digital products and services.',
+            focus: ['Technology strategy', 'Systems architecture', 'Technical delivery'],
+            github: 'https://github.com/victorbundik',
+            linkedin: 'https://www.linkedin.com/in/victor-bundi-119542349/'
         },
         moses: {
             name: 'Moses Nyamanyi',
-            role: 'Information & Interaction Architect',
+            role: 'Chief Product & Experience Officer',
             image: 'image3.jpeg',
-            summary: 'Shapes how information is organized and how people move through interactions, helping make digital services easier to understand and use.',
-            focus: ['Information architecture', 'Interaction design', 'Clear task flows']
+            summary: 'Leads product direction and experience design, connecting user needs with clear information architecture and intuitive interactions.',
+            focus: ['Product strategy', 'Information architecture', 'User experience design'],
+            github: 'https://github.com/mozes26',
+            linkedin: 'https://www.linkedin.com/in/moses-nyamanyi-328694264/'
         },
         winnie: {
             name: 'Winnie Maina',
-            role: 'Usability Analyst & Ethics Lead',
+            role: 'Director of Usability & Responsible Design',
             image: 'image4.jpeg',
-            summary: 'Focuses on evaluating usability and bringing ethical considerations into the design of digital experiences.',
-            focus: ['Usability analysis', 'Ethical design considerations', 'User-centred evaluation']
+            summary: 'Directs usability evaluation and responsible design practices, helping ensure Servora’s digital experiences are useful, inclusive, and thoughtfully designed.',
+            focus: ['Usability and quality evaluation', 'Responsible design', 'Inclusive user experiences'],
+            github: 'https://github.com/winny-ossy',
+            linkedin: 'https://www.linkedin.com/in/winnie-maina-2a5a9426b/'
         }
     };
 
@@ -202,8 +219,25 @@
         const member = Object.prototype.hasOwnProperty.call(memberProfiles, memberId)
             ? memberProfiles[memberId]
             : null;
+        const memberIds = Object.keys(memberProfiles);
+        const memberNavigationLinks = document.getElementById('member-navigation-links');
+
+        if (memberNavigationLinks) {
+            memberIds.forEach(function (id) {
+                const profile = memberProfiles[id];
+                const link = document.createElement('a');
+                link.href = 'team-member.html?member=' + encodeURIComponent(id);
+                link.className = 'team-profile-nav-link';
+                link.textContent = profile.name;
+                if (id === memberId) {
+                    link.setAttribute('aria-current', 'page');
+                }
+                memberNavigationLinks.appendChild(link);
+            });
+        }
 
         if (member) {
+            const currentIndex = memberIds.indexOf(memberId);
             const profile = document.createElement('article');
             profile.className = 'glass-card rounded-2xl p-6 sm:p-10';
 
@@ -245,7 +279,52 @@
                 focusList.appendChild(listItem);
             });
 
-            profile.append(imageFrame, name, role, summaryHeading, summary, focusHeading, focusList);
+            const socialLinks = document.createElement('nav');
+            socialLinks.className = 'flex flex-wrap justify-center gap-3 mt-8';
+            socialLinks.setAttribute('aria-label', member.name + ' social profiles');
+
+            [
+                { label: 'GitHub', url: member.github },
+                { label: 'LinkedIn', url: member.linkedin }
+            ].forEach(function (social) {
+                const link = document.createElement('a');
+                link.href = social.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold';
+                link.setAttribute('aria-label', member.name + ' on ' + social.label + ' (opens in a new tab)');
+                link.textContent = social.label + ' ↗';
+                socialLinks.appendChild(link);
+            });
+
+            const profilePager = document.createElement('nav');
+            profilePager.className = 'team-profile-pager mt-10 pt-6 border-t border-white/[0.08]';
+            profilePager.setAttribute('aria-label', 'Previous and next team profiles');
+
+            const previousId = memberIds[(currentIndex - 1 + memberIds.length) % memberIds.length];
+            const nextId = memberIds[(currentIndex + 1) % memberIds.length];
+
+            [
+                { id: previousId, label: 'Previous profile', direction: '←' },
+                { id: nextId, label: 'Next profile', direction: '→' }
+            ].forEach(function (item) {
+                const link = document.createElement('a');
+                link.href = 'team-member.html?member=' + encodeURIComponent(item.id);
+                link.className = 'team-profile-pager-link glass-card glass-card-interactive rounded-xl p-4';
+
+                const direction = document.createElement('span');
+                direction.className = 'block text-xs text-slateText mb-1';
+                direction.textContent = item.direction + ' ' + item.label;
+
+                const targetName = document.createElement('span');
+                targetName.className = 'block font-semibold text-white';
+                targetName.textContent = memberProfiles[item.id].name;
+
+                link.append(direction, targetName);
+                profilePager.appendChild(link);
+            });
+
+            profile.append(imageFrame, name, role, summaryHeading, summary, focusHeading, focusList, socialLinks, profilePager);
             memberProfile.replaceChildren(profile);
             document.title = member.name + ' | Team | Servora Technologies';
         } else {
