@@ -203,7 +203,10 @@
 
         <!-- =============================================================
              VIEW: HEF PROJECT OVERVIEW (project-hef)
-             Brief info + 3 clickable button links (Word Doc, PPTX, Prototype)
+             Brief info + 3 clickable button links:
+             - Word Doc (same tab)
+             - PPTX (same tab)
+             - Prototype (new tab)
              ============================================================= -->
         <div id="view-project-hef" class="page-view" hidden>
             <section class="horizon-wrapper pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 border-b border-white/[0.06]">
@@ -240,7 +243,7 @@
                             screens use fictional sample data.
                         </p>
 
-                        <!-- Three Clickable Button Links: Word Doc, PPTX, and Prototype -->
+                        <!-- Three Clickable Button Links: Word Doc (same tab), PPTX (same tab), Prototype (new tab) -->
                         <div class="pt-6 border-t border-white/[0.08]">
                             <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">Project
                                 Deliverables</h3>
@@ -584,7 +587,7 @@
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Download Slides (.pptx)
                                 </a>
-                                <a id="ppt-fullscreen-link" href="hef-portal.pptx" target="_blank" rel="noopener"
+                                <a id="ppt-fullscreen-link" href="hef-portal.pptx"
                                     class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">
                                     Open Fullscreen
                                 </a>
@@ -631,7 +634,7 @@
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Download Report (.docx)
                                 </a>
-                                <a id="doc-fullscreen-link" href="hef-portal-word.docx" target="_blank" rel="noopener"
+                                <a id="doc-fullscreen-link" href="hef-portal-word.docx"
                                     class="btn-outline-pill px-5 py-2.5 rounded-full text-sm font-semibold">
                                     Open Fullscreen
                                 </a>
@@ -639,7 +642,7 @@
                         </div>
                     </div>
 
-                    <!-- Interactive Prototype Card -->
+                    <!-- Interactive Prototype Card (Opens in new tab) -->
                     <div
                         class="glass-card rounded-2xl p-6 sm:p-8 border-cyan-400/40 shadow-[0_0_40px_rgba(31,162,255,0.12)]">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -933,21 +936,19 @@
             const wordViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(wordUrl);
             const pptViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(pptUrl);
 
-            // Configure deliverable buttons in Project Overview
+            // Configure deliverable buttons in Project Overview to open in the SAME tab
             const btnOpenWord = document.getElementById('btn-open-word');
             const btnOpenPpt = document.getElementById('btn-open-ppt');
 
             if (isPublicHttps) {
                 if (btnOpenWord) {
                     btnOpenWord.href = wordViewerUrl;
-                    btnOpenWord.target = '_blank';
-                    btnOpenWord.rel = 'noopener noreferrer';
+                    btnOpenWord.removeAttribute('target');
                     btnOpenWord.removeAttribute('data-page');
                 }
                 if (btnOpenPpt) {
                     btnOpenPpt.href = pptViewerUrl;
-                    btnOpenPpt.target = '_blank';
-                    btnOpenPpt.rel = 'noopener noreferrer';
+                    btnOpenPpt.removeAttribute('target');
                     btnOpenPpt.removeAttribute('data-page');
                 }
             }
@@ -961,7 +962,10 @@
                 if (isPublicHttps) {
                     const docEmbedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(wordUrl);
                     docFrame.src = docEmbedUrl;
-                    if (docFullscreen) docFullscreen.href = wordViewerUrl;
+                    if (docFullscreen) {
+                        docFullscreen.href = wordViewerUrl;
+                        docFullscreen.removeAttribute('target');
+                    }
                 } else {
                     docFrame.classList.add('hidden');
                     docFallback.classList.remove('hidden');
