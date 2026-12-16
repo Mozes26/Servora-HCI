@@ -245,13 +245,13 @@
                             <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">Project
                                 Deliverables</h3>
                             <div class="flex flex-wrap gap-3.5">
-                                <a href="hef-portal-word.docx" target="_blank" rel="noopener noreferrer"
+                                <a id="btn-open-word" href="#hef-slides" data-page="hef-slides"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Open Word Report (.docx)</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
 
-                                <a href="hef-portal.pptx" target="_blank" rel="noopener noreferrer"
+                                <a id="btn-open-ppt" href="#hef-slides" data-page="hef-slides"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Open Presentation (.pptx)</span>
                                     <span aria-hidden="true">&rarr;</span>
@@ -924,23 +924,49 @@
 
     <script>
         (function () {
-            const docFrame = document.getElementById('doc-embed-frame');
-            const docFallback = document.getElementById('doc-local-fallback');
-            const docFullscreen = document.getElementById('doc-fullscreen-link');
-            if (!docFrame || !docFallback) return;
-
             const isPublicHttps = window.location.protocol === 'https:' &&
                 !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
+            const wordUrl = new URL('hef-portal-word.docx', window.location.href).href;
+            const pptUrl = new URL('hef-portal.pptx', window.location.href).href;
+
+            const wordViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(wordUrl);
+            const pptViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(pptUrl);
+
+            // Configure deliverable buttons in Project Overview
+            const btnOpenWord = document.getElementById('btn-open-word');
+            const btnOpenPpt = document.getElementById('btn-open-ppt');
+
             if (isPublicHttps) {
-                const fileUrl = new URL('hef-portal-word.docx', window.location.href).href;
-                const embedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(fileUrl);
-                docFrame.src = embedUrl;
-                if (docFullscreen) docFullscreen.href = embedUrl;
-            } else {
-                docFrame.classList.add('hidden');
-                docFallback.classList.remove('hidden');
-                docFallback.classList.add('flex');
+                if (btnOpenWord) {
+                    btnOpenWord.href = wordViewerUrl;
+                    btnOpenWord.target = '_blank';
+                    btnOpenWord.rel = 'noopener noreferrer';
+                    btnOpenWord.removeAttribute('data-page');
+                }
+                if (btnOpenPpt) {
+                    btnOpenPpt.href = pptViewerUrl;
+                    btnOpenPpt.target = '_blank';
+                    btnOpenPpt.rel = 'noopener noreferrer';
+                    btnOpenPpt.removeAttribute('data-page');
+                }
+            }
+
+            // Configure embedded iframes in #hef-slides view
+            const docFrame = document.getElementById('doc-embed-frame');
+            const docFallback = document.getElementById('doc-local-fallback');
+            const docFullscreen = document.getElementById('doc-fullscreen-link');
+
+            if (docFrame && docFallback) {
+                if (isPublicHttps) {
+                    const docEmbedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(wordUrl);
+                    docFrame.src = docEmbedUrl;
+                    if (docFullscreen) docFullscreen.href = wordViewerUrl;
+                } else {
+                    docFrame.classList.add('hidden');
+                    docFallback.classList.remove('hidden');
+                    docFallback.classList.add('flex');
+                }
             }
         })();
     </script>
