@@ -46,12 +46,14 @@
         }
     }
 
-    function closeMobileMenu() {
+    function closeMobileMenu(returnFocus) {
         if (mobileMenuBtn && mobileNavDrawer) {
             mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.setAttribute('aria-label', 'Open navigation menu');
             mobileNavDrawer.classList.add('hidden');
             if (iconHamburger) iconHamburger.classList.remove('hidden');
             if (iconClose) iconClose.classList.add('hidden');
+            if (returnFocus) mobileMenuBtn.focus();
         }
     }
 
@@ -59,9 +61,16 @@
         mobileMenuBtn.addEventListener('click', function () {
             const isOpen = !mobileNavDrawer.classList.contains('hidden');
             mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+            mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
             mobileNavDrawer.classList.toggle('hidden', isOpen);
             if (iconHamburger) iconHamburger.classList.toggle('hidden', !isOpen);
             if (iconClose) iconClose.classList.toggle('hidden', isOpen);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !mobileNavDrawer.classList.contains('hidden')) {
+                closeMobileMenu(true);
+            }
         });
 
         window.addEventListener('resize', function () {
@@ -71,27 +80,19 @@
         });
     }
 
-    // Smart Header: Hide on scroll down, immediately reveal on scroll up
-    let lastScrollY = window.scrollY;
+    if (siteHeader) {
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+    }
+
     let scrollTicking = false;
 
     window.addEventListener('scroll', function () {
         if (!scrollTicking) {
             window.requestAnimationFrame(function () {
-                const currentScrollY = window.scrollY;
-                const isMobileMenuOpen = mobileNavDrawer && !mobileNavDrawer.classList.contains('hidden');
-
                 if (siteHeader) {
-                    if (currentScrollY <= 80 || isMobileMenuOpen) {
-                        siteHeader.classList.remove('header-hidden');
-                    } else if (currentScrollY > lastScrollY + 6) {
-                        siteHeader.classList.add('header-hidden');
-                    } else if (currentScrollY < lastScrollY - 4) {
-                        siteHeader.classList.remove('header-hidden');
-                    }
+                    siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
                 }
 
-                lastScrollY = currentScrollY;
                 scrollTicking = false;
             });
             scrollTicking = true;
@@ -113,11 +114,16 @@
         }
 
         closeMobileMenu();
-        if (siteHeader) siteHeader.classList.remove('header-hidden');
         document.title = projectTitles[pageKey] || 'Projects | Servora Technologies';
 
         if (pushHistory && window.location.hash !== '#' + pageKey) {
             history.pushState({ page: pageKey }, '', '#' + pageKey);
+        }
+
+        const heading = targetView.querySelector('h1');
+        if (heading) {
+            heading.setAttribute('tabindex', '-1');
+            heading.focus({ preventScroll: true });
         }
 
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -158,6 +164,113 @@
             }
         }
     });
+
+    const memberProfiles = {
+        brian: {
+            name: 'Brian Mwangi',
+            role: 'Lead HCI Researcher',
+            image: 'brian-mwangi.jpeg',
+            summary: 'Leads the human-computer interaction research focus: understanding user needs and using research and evaluation to inform design decisions.',
+            focus: ['Human-computer interaction research', 'User needs and task analysis', 'Usability evaluation']
+        },
+        victor: {
+            name: 'Victor Bundi',
+            role: 'Systems & Technology Architect',
+            image: 'image2.jpeg',
+            summary: "Focuses on the systems and technology architecture that supports Servora's digital services and their implementation.",
+            focus: ['Systems architecture', 'Technology planning', 'Digital service foundations']
+        },
+        moses: {
+            name: 'Moses Nyamanyi',
+            role: 'Information & Interaction Architect',
+            image: 'image3.jpeg',
+            summary: 'Shapes how information is organized and how people move through interactions, helping make digital services easier to understand and use.',
+            focus: ['Information architecture', 'Interaction design', 'Clear task flows']
+        },
+        winnie: {
+            name: 'Winnie Maina',
+            role: 'Usability Analyst & Ethics Lead',
+            image: 'image4.jpeg',
+            summary: 'Focuses on evaluating usability and bringing ethical considerations into the design of digital experiences.',
+            focus: ['Usability analysis', 'Ethical design considerations', 'User-centred evaluation']
+        }
+    };
+
+    const memberProfile = document.getElementById('member-profile');
+    if (memberProfile) {
+        const memberId = new URLSearchParams(window.location.search).get('member');
+        const member = Object.prototype.hasOwnProperty.call(memberProfiles, memberId)
+            ? memberProfiles[memberId]
+            : null;
+
+        if (member) {
+            const profile = document.createElement('article');
+            profile.className = 'glass-card rounded-2xl p-6 sm:p-10';
+
+            const imageFrame = document.createElement('div');
+            imageFrame.className = 'team-avatar-frame w-36 h-36 sm:w-44 sm:h-44 mx-auto mb-6';
+            const image = document.createElement('img');
+            image.src = member.image;
+            image.alt = member.name;
+            image.className = 'w-full h-full object-cover object-center';
+            imageFrame.appendChild(image);
+
+            const name = document.createElement('h1');
+            name.id = 'team-profile-heading';
+            name.className = 'text-3xl sm:text-4xl font-extrabold text-white text-center';
+            name.textContent = member.name;
+
+            const role = document.createElement('p');
+            role.className = 'team-member-role w-fit mx-auto mt-4 px-4 py-2 rounded-full text-sm font-medium text-center';
+            role.textContent = member.role;
+
+            const summaryHeading = document.createElement('h2');
+            summaryHeading.className = 'text-xl font-bold text-white mt-9 mb-3';
+            summaryHeading.textContent = 'Role overview';
+
+            const summary = document.createElement('p');
+            summary.className = 'text-slateText leading-relaxed';
+            summary.textContent = member.summary;
+
+            const focusHeading = document.createElement('h2');
+            focusHeading.className = 'text-xl font-bold text-white mt-8 mb-3';
+            focusHeading.textContent = 'Role focus';
+
+            const focusList = document.createElement('ul');
+            focusList.className = 'grid gap-3 sm:grid-cols-2 text-slateText';
+            member.focus.forEach(function (item) {
+                const listItem = document.createElement('li');
+                listItem.className = 'glass-card rounded-xl p-4';
+                listItem.textContent = item;
+                focusList.appendChild(listItem);
+            });
+
+            profile.append(imageFrame, name, role, summaryHeading, summary, focusHeading, focusList);
+            memberProfile.replaceChildren(profile);
+            document.title = member.name + ' | Team | Servora Technologies';
+        } else {
+            const message = document.createElement('div');
+            message.className = 'glass-card rounded-2xl p-8 text-center';
+
+            const heading = document.createElement('h1');
+            heading.id = 'team-profile-heading';
+            heading.className = 'text-2xl font-bold text-white mb-3';
+            heading.textContent = 'Team member not found';
+
+            const description = document.createElement('p');
+            description.className = 'text-slateText mb-6';
+            description.textContent = 'Choose a profile from the team page to see their role details.';
+
+            const teamLink = document.createElement('a');
+            teamLink.href = 'team.html';
+            teamLink.className = 'btn-electric-pill px-6 py-2.5 rounded-full text-sm';
+            teamLink.textContent = 'Meet the team';
+
+            message.append(heading, description, teamLink);
+            memberProfile.replaceChildren(message);
+            document.title = 'Team member not found | Servora Technologies';
+        }
+    }
 
     // Contact Form Redirect Feedback (after standard POST to form-submition.php)
     const contactStatus = document.getElementById('contact-form-status');

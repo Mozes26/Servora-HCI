@@ -15,12 +15,16 @@ html, body {
 }
 
 html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 72px;
 }
 
 main,
 .glass-card {
     min-width: 0;
+}
+
+body > main {
+    padding-top: 72px;
 }
 
 img,
@@ -35,6 +39,11 @@ select:focus-visible,
 textarea:focus-visible {
     outline: 3px solid #7DD3FC;
     outline-offset: 3px;
+}
+
+h1:focus {
+    outline: 3px solid #7DD3FC;
+    outline-offset: 5px;
 }
 
 #mobile-menu-btn {
@@ -121,13 +130,77 @@ textarea:focus-visible {
     align-items: center;
 }
 
-/* Smart Sticky Header: Hides on scroll down, immediately reveals on scroll up */
+/* Fixed white navigation with a glass effect while scrolling */
 #site-header {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    position: fixed;
+    inset: 0 0 auto;
+    height: 72px;
+    min-height: 72px;
+    box-sizing: border-box;
+    color: #0F172A;
+    background: #FFFFFF;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#site-header.header-hidden {
-    transform: translateY(-100%);
+#site-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+#site-header > div:first-child {
+    height: 72px !important;
+}
+
+#site-header > div:first-child > a {
+    color: #0F172A;
+}
+
+#site-header > div:first-child > a span:first-child {
+    color: #0F172A;
+}
+
+#site-header > div:first-child > a span:last-child {
+    color: #0369A1;
+}
+
+#site-header nav[aria-label="Main navigation"] {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+#site-header nav[aria-label="Main navigation"] a,
+#site-header nav[aria-label="Mobile navigation"] a:not(.btn-electric-pill) {
+    color: #334155;
+}
+
+#site-header nav[aria-label="Main navigation"] a:hover,
+#site-header nav[aria-label="Mobile navigation"] a:not(.btn-electric-pill):hover {
+    color: #0F172A;
+    background: rgba(15, 23, 42, 0.07);
+}
+
+#site-header nav[aria-label="Main navigation"] a[aria-current="page"],
+#site-header nav[aria-label="Mobile navigation"] a[aria-current="page"] {
+    color: #075985;
+    background: rgba(31, 162, 255, 0.14);
+}
+
+#site-header #mobile-menu-btn {
+    color: #0F172A;
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.16);
+}
+
+#site-header #mobile-nav-drawer {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+#site-header nav[aria-label="Mobile navigation"] a:not(.btn-electric-pill) {
+    border-color: transparent;
 }
 
 /* Sweeping Planetary Horizon Arc Backdrop */
@@ -210,7 +283,12 @@ textarea:focus-visible {
 }
 
 .dark-input::placeholder {
-    color: #52637A;
+    color: #94A3B8;
+}
+
+#contact-phone::placeholder {
+    color: #94A3B8;
+    opacity: 1;
 }
 
 .dark-input:focus {

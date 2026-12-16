@@ -153,14 +153,14 @@
                                     <label for="contact-first-name"
                                         class="block text-xs font-semibold text-slate-300 mb-2">First name</label>
                                     <input type="text" id="contact-first-name" name="firstName"
-                                        placeholder="Enter your first name" required
+                                        placeholder="Enter your first name" autocomplete="given-name" required
                                         class="dark-input w-full h-11 px-3.5 rounded-xl text-sm">
                                 </div>
                                 <div>
                                     <label for="contact-last-name"
                                         class="block text-xs font-semibold text-slate-300 mb-2">Last name</label>
                                     <input type="text" id="contact-last-name" name="lastName"
-                                        placeholder="Enter your last name" required
+                                        placeholder="Enter your last name" autocomplete="family-name" required
                                         class="dark-input w-full h-11 px-3.5 rounded-xl text-sm">
                                 </div>
                             </div>
@@ -171,7 +171,8 @@
                                     <label for="contact-email"
                                         class="block text-xs font-semibold text-slate-300 mb-2">Email address</label>
                                     <input type="email" id="contact-email" name="email" placeholder="Enter your email"
-                                        required class="dark-input w-full h-11 px-3.5 rounded-xl text-sm">
+                                        autocomplete="email" required
+                                        class="dark-input w-full h-11 px-3.5 rounded-xl text-sm">
                                 </div>
                                 <div>
                                     <label for="contact-phone"
@@ -187,7 +188,8 @@
                                             <option value="+44" class="bg-[#0A1222]">+44</option>
                                         </select>
                                         <input type="tel" id="contact-phone" name="phone" placeholder="700 000 000"
-                                            class="flex-1 min-w-0 bg-transparent px-3 text-sm text-white placeholder-[#52637A] focus:outline-none">
+                                            autocomplete="tel-national" inputmode="tel"
+                                            class="flex-1 min-w-0 bg-transparent px-3 text-sm text-white placeholder-[#94A3B8] focus:outline-none">
                                     </div>
                                 </div>
                             </div>
