@@ -49,7 +49,7 @@
     </a>
 
     <!-- =================================================================
-         STICKY TRANSLUCENT DARK GLASS HEADER (Hides on scroll down, reveals on scroll up)
+         STICKY TRANSLUCENT DARK GLASS HEADER
          ================================================================= -->
     <header id="site-header"
         class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-xl border-b border-white/[0.07] transition-transform duration-300 ease-in-out">
@@ -149,9 +149,10 @@
                     <article class="glass-card glass-card-interactive rounded-2xl p-7 sm:p-9">
                         <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">ElimuPay Student Funding Platform</h2>
                         <p class="text-slateText leading-relaxed mb-7">
-                            ElimuPay is a student funding platform that helps first-time and continuing students
-                            understand requirements, apply for scholarships and loans, and track their funding status
-                            across smartphones, tablets, and computers.
+                            ElimuPay is a user-centred redesign of Kenya’s tertiary education funding portal that helps
+                            first-time applicants and continuing students understand requirements, apply for
+                            scholarships and loans, and track their funding status across smartphones, tablets, and
+                            computers.
                         </p>
                         <div>
                             <a href="#project-elimupay" data-page="project-elimupay"
@@ -209,8 +210,9 @@
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400 mb-3">Project Overview</p>
                     <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">ElimuPay Student Funding Platform</h1>
                     <p class="text-slateText text-base sm:text-lg max-w-3xl">
-                        ElimuPay helps Kenyan students apply for scholarships and loans, follow application progress,
-                        and manage funding tasks across smartphones, tablets, and computers.
+                        User-centred redesign of Kenya’s tertiary education funding portal—helping students apply for
+                        scholarships and loans, follow application progress, and manage funding tasks across phones,
+                        tablets, and computers.
                     </p>
                 </div>
             </section>
@@ -222,18 +224,19 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-white pb-4 mb-4 border-b border-white/[0.08]">
                             About This Project</h2>
                         <p class="text-slateText leading-relaxed mb-4">
-                            ElimuPay is a student funding platform that guides Kenyan tertiary students through
-                            government scholarship and loan applications, funding-status tracking, and related tasks.
+                            ElimuPay is a student funding platform that guides Kenyan tertiary students—primarily
+                            first-time undergraduate applicants alongside continuing and TVET students—through
+                            scholarship and loan applications, funding-status tracking, and related tasks.
                         </p>
                         <p class="text-slateText leading-relaxed mb-8">
-                            Our work focuses strictly on improving the student-facing user interface and interaction
-                            flow—making multi-stage applications simpler, clarifying document requirements,
-                            improving mobile responsiveness, and providing transparent status feedback. It does not
-                            alter government eligibility criteria or backend allocation policies, and all prototype
-                            screens use fictional sample data.
+                            Our work focuses strictly on interface design, prototyping, and evaluation—breaking long
+                            multi-stage forms into guided steps, providing upfront checklists and contextual help,
+                            improving mobile responsiveness, and delivering transparent confirmation feedback.
+                            Government systems, official eligibility rules, and existing web/USSD channels are
+                            preserved, and all prototype screens use fictional sample data.
                         </p>
 
-                        <!-- Deliverables: Word & PPT in current tab, Prototype in new tab -->
+                        <!-- Deliverables: Word & PPT open in current tab with Close button, Prototype in new tab -->
                         <div class="pt-6 border-t border-white/[0.08]">
                             <h3 class="text-sm font-bold uppercase tracking-wider text-cyan-400 mb-4">Project
                                 Deliverables</h3>
@@ -244,7 +247,7 @@
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
 
-                                <a id="btn-open-ppt" href="elimupay-presentation.pptx" data-file-viewer="presentation"
+                                <a id="btn-open-ppt" href="elimupay.pptx" data-file-viewer="presentation"
                                     class="btn-electric-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold">
                                     <span>Open Presentation</span>
                                     <span aria-hidden="true">&rarr;</span>
@@ -279,8 +282,8 @@
 
                     <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Problem Domain</h1>
                     <p class="text-slateText text-base sm:text-lg max-w-3xl">
-                        Understanding what students need to accomplish on the ElimuPay Student Portal and where the existing
-                        interface creates friction.
+                        Understanding what students need to accomplish on Kenya’s tertiary education funding portal and
+                        where the existing interface creates friction.
                     </p>
                 </div>
             </section>
@@ -293,116 +296,94 @@
                             Problem Statement</h2>
                         <div class="bg-electric/[0.08] border-l-4 border-electric rounded-r-xl p-5 mb-7">
                             <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-                                Students seeking government scholarships and loans through the ElimuPay Student Portal need a
-                                quick, understandable, and confident way to apply for funding and follow its progress.
-                                The current portal is inadequate because the application is long and multi-stage,
-                                instructions and document requirements may be unclear, feedback after actions is
-                                limited, status messages can contradict each other, and the interface may be difficult
-                                to use on mobile phones. First-time applicants need step-by-step guidance, while
-                                continuing students need a clear view of their funding status and available actions.
+                                Students need a quick, understandable, and confident way to apply for funding and
+                                follow its progress. The portal is inadequate because the application is long and
+                                multi-stage, instructions and document rules may be unclear, feedback is limited, and
+                                the interface may be hard to use on phones. First-timers need step-by-step guidance;
+                                continuing students need a clear view of status.
                             </p>
                         </div>
 
-                        <h3 class="text-lg font-bold text-cyan-400 mb-4">Core Student Tasks</h3>
+                        <h3 class="text-lg font-bold text-cyan-400 mb-4">Task Analysis: What Students Do</h3>
                         <ol class="space-y-3 text-slateText text-sm sm:text-base list-decimal pl-5">
-                            <li><strong class="text-white">Register and activate an account:</strong> Create an account
-                                using national ID/KCSE details, email, and password, and verify via email.</li>
-                            <li><strong class="text-white">Complete the student profile:</strong> Enter personal,
-                                residential, educational, institutional, and parental/guardian information.</li>
-                            <li><strong class="text-white">Upload supporting documents:</strong> Identify required
-                                documents and attach files in supported formats and sizes.</li>
-                            <li><strong class="text-white">Submit a funding application:</strong> Select scholarship
-                                and/or loan options, provide guarantor and payment details, review, and submit.</li>
-                            <li><strong class="text-white">Track application progress:</strong> Check processing updates
-                                and receive a PDF confirmation copy.</li>
-                            <li><strong class="text-white">Manage existing funding (continuing students):</strong> View
-                                allocation and disbursement records, check requirements, reapply, or submit appeals.
-                            </li>
+                            <li><strong class="text-white">Register and activate:</strong> Create account, activate by
+                                email link, and log in.</li>
+                            <li><strong class="text-white">Complete profile:</strong> Enter personal, residential,
+                                educational, institutional, and parental details.</li>
+                            <li><strong class="text-white">Upload documents:</strong> Identify the required documents
+                                and upload in accepted formats.</li>
+                            <li><strong class="text-white">Submit application:</strong> Choose scholarship and/or loan,
+                                accept consent, add guarantor and payment details, review, and submit.</li>
+                            <li><strong class="text-white">Track application:</strong> Check status and receive a PDF
+                                copy by email.</li>
+                            <li><strong class="text-white">Manage funding (continuing students):</strong> View
+                                allocation and loan status, apply again, or appeal.</li>
                         </ol>
                     </div>
 
-                    <!-- P1–P11 Dark Glass Table -->
+                    <!-- Eight Barriers (P1–P8) from elimupay.pptx Slide 6 -->
                     <div class="glass-card rounded-2xl p-7 sm:p-8">
                         <h2 class="text-xl sm:text-2xl font-bold text-white pb-4 mb-5 border-b border-white/[0.08]">
-                            Problems Identified in the Current System (P1–P11)</h2>
+                            Eight Barriers Identified (P1–P8)</h2>
                         <div class="overflow-x-auto rounded-xl border border-white/[0.09]">
                             <table class="w-full text-left border-collapse text-sm">
                                 <thead>
                                     <tr class="bg-[#0E1E3A] text-cyan-300 border-b border-white/[0.1]">
                                         <th scope="col" class="py-3.5 px-4 font-bold">ID</th>
-                                        <th scope="col" class="py-3.5 px-4 font-bold">Problem / Barrier</th>
-                                        <th scope="col" class="py-3.5 px-4 font-bold">Impact on Students</th>
+                                        <th scope="col" class="py-3.5 px-4 font-bold">Barrier</th>
+                                        <th scope="col" class="py-3.5 px-4 font-bold">Effect on Students</th>
+                                        <th scope="col" class="py-3.5 px-4 font-bold">Design Opportunity</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-white/[0.06] text-slateText">
                                     <tr class="hover:bg-white/[0.02]">
                                         <td class="py-3 px-4 font-bold text-white">P1</td>
-                                        <td class="py-3 px-4 text-slate-200">Complex, multi-stage application process
-                                        </td>
-                                        <td class="py-3 px-4">Students lose track of overall steps and what remains to
-                                            be completed.</td>
+                                        <td class="py-3 px-4 text-slate-200">Multi-stage process</td>
+                                        <td class="py-3 px-4">Unsure which steps remain.</td>
+                                        <td class="py-3 px-4 text-cyan-300 font-medium">Guided stages</td>
                                     </tr>
                                     <tr class="bg-white/[0.015] hover:bg-white/[0.03]">
                                         <td class="py-3 px-4 font-bold text-white">P2</td>
-                                        <td class="py-3 px-4 text-slate-200">Extensive information requirements</td>
-                                        <td class="py-3 px-4">Long forms covering personal, school, and family data
-                                            cause cognitive overload.</td>
+                                        <td class="py-3 px-4 text-slate-200">Heavy information entry</td>
+                                        <td class="py-3 px-4">Cognitive overload.</td>
+                                        <td class="py-3 px-4 text-cyan-300 font-medium">Save and resume</td>
                                     </tr>
                                     <tr class="hover:bg-white/[0.02]">
                                         <td class="py-3 px-4 font-bold text-white">P3</td>
-                                        <td class="py-3 px-4 text-slate-200">Unclear document preparation and upload
-                                            rules</td>
-                                        <td class="py-3 px-4">Confusion over exact documents, file formats, and size
-                                            limits leads to upload failures.</td>
+                                        <td class="py-3 px-4 text-slate-200">Document uploads</td>
+                                        <td class="py-3 px-4">Unclear formats and rules.</td>
+                                        <td class="py-3 px-4 text-cyan-300 font-medium">Contextual help</td>
                                     </tr>
                                     <tr class="bg-white/[0.015] hover:bg-white/[0.03]">
                                         <td class="py-3 px-4 font-bold text-white">P4</td>
-                                        <td class="py-3 px-4 text-slate-200">Poor mobile interface usability</td>
-                                        <td class="py-3 px-4">Small controls and dense layouts make completion difficult
-                                            on smartphones.</td>
+                                        <td class="py-3 px-4 text-slate-200">Mobile usability</td>
+                                        <td class="py-3 px-4">Hard-to-use controls.</td>
+                                        <td class="py-3 px-4 text-cyan-300 font-medium">Mobile-first</td>
                                     </tr>
                                     <tr class="hover:bg-white/[0.02]">
                                         <td class="py-3 px-4 font-bold text-white">P5</td>
-                                        <td class="py-3 px-4 text-slate-200">Technical funding terminology</td>
-                                        <td class="py-3 px-4">Unexplained terms make eligibility and form instructions
-                                            hard to understand.</td>
+                                        <td class="py-3 px-4 text-slate-200">Terminology</td>
+                                        <td class="py-3 px-4">Misread instructions.</td>
+                                        <td class="py-3 px-4 text-cyan-300 font-medium">Accessibility &amp; plain
+                                            language</td>
                                     </tr>
                                     <tr class="bg-white/[0.015] hover:bg-white/[0.03]">
                                         <td class="py-3 px-4 font-bold text-white">P6</td>
-                                        <td class="py-3 px-4 text-slate-200">Limited feedback after actions</td>
-                                        <td class="py-3 px-4">Students are unsure whether entries saved, files uploaded,
-                                            or forms submitted.</td>
+                                        <td class="py-3 px-4 text-slate-200">Weak feedback</td>
+                                        <td class="py-3 px-4">Unsure if saved or submitted.</td>
+                                        <td class="py-3 px-4 text-cyan-300 font-medium">Feedback &amp; status view</td>
                                     </tr>
                                     <tr class="hover:bg-white/[0.02]">
                                         <td class="py-3 px-4 font-bold text-white">P7</td>
-                                        <td class="py-3 px-4 text-slate-200">Account registration and verification locks
-                                        </td>
-                                        <td class="py-3 px-4">Expiring activation links or missed emails leave an ID
-                                            locked as "already registered".</td>
+                                        <td class="py-3 px-4 text-slate-200">Registration and verification</td>
+                                        <td class="py-3 px-4">Activation trouble.</td>
+                                        <td class="py-3 px-4 text-cyan-300 font-medium">Error recovery</td>
                                     </tr>
                                     <tr class="bg-white/[0.015] hover:bg-white/[0.03]">
                                         <td class="py-3 px-4 font-bold text-white">P8</td>
-                                        <td class="py-3 px-4 text-slate-200">Session interruptions and raw errors</td>
-                                        <td class="py-3 px-4">Network drops or vague "service unavailable" messages
-                                            force restarts without recovery guidance.</td>
-                                    </tr>
-                                    <tr class="hover:bg-white/[0.02]">
-                                        <td class="py-3 px-4 font-bold text-white">P9</td>
-                                        <td class="py-3 px-4 text-slate-200">Contradictory status messages</td>
-                                        <td class="py-3 px-4">Warning alerts appear alongside "profile complete"
-                                            banners, reducing trust.</td>
-                                    </tr>
-                                    <tr class="bg-white/[0.015] hover:bg-white/[0.03]">
-                                        <td class="py-3 px-4 font-bold text-white">P10</td>
-                                        <td class="py-3 px-4 text-slate-200">Misleading decorative visuals</td>
-                                        <td class="py-3 px-4">Coloured decorative bars can be mistaken for actual
-                                            application progress indicators.</td>
-                                    </tr>
-                                    <tr class="hover:bg-white/[0.02]">
-                                        <td class="py-3 px-4 font-bold text-white">P11</td>
-                                        <td class="py-3 px-4 text-slate-200">Duplicate or obsolete menu items</td>
-                                        <td class="py-3 px-4">Navigation clutter slows down task completion and confuses
-                                            first-time users.</td>
+                                        <td class="py-3 px-4 text-slate-200">Connection drops</td>
+                                        <td class="py-3 px-4">Lost work.</td>
+                                        <td class="py-3 px-4 text-cyan-300 font-medium">Continuity &amp; auto-save</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -431,62 +412,63 @@
 
                     <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Design Alternatives</h1>
                     <p class="text-slateText text-base sm:text-lg max-w-3xl">
-                        We explored three distinct ways to structure the student experience before selecting the
-                        strongest concept for prototyping.
+                        We evaluated three distinct design alternatives across six criteria (out of 18) before
+                        selecting the strongest concept for prototyping.
                     </p>
                 </div>
             </section>
 
             <section class="py-14 px-4 sm:px-6">
                 <div class="max-w-5xl mx-auto space-y-8">
-                    <!-- Selected Concept Card -->
+                    <!-- Selected Concept Card: Alternative 3 (Matches elimupay.pptx Slides 17, 23, 25) -->
                     <div
                         class="glass-card rounded-2xl p-7 sm:p-8 border-cyan-400/40 shadow-[0_0_40px_rgba(31,162,255,0.12)]">
                         <div class="flex flex-wrap items-center gap-2.5 mb-4">
                             <span
                                 class="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">
-                                Score (28 / 30)
+                                Selected &bull; Score: 17 / 18
                             </span>
                             <span
                                 class="px-3 py-1 rounded-full text-xs font-semibold bg-electric/15 text-cyan-300 border border-electric/30">
                                 Highest Usability Score
                             </span>
                         </div>
-                        <h2 class="text-2xl font-bold text-white mb-3">Alternative 2: Guided Task-Based Design</h2>
+                        <h2 class="text-2xl font-bold text-white mb-3">Alternative 3: Guided Task-Based Design</h2>
                         <p class="text-slateText leading-relaxed mb-6">
-                            <strong class="text-white">Core Idea:</strong> Organizes the portal around the student's
-                            specific task (first-time application vs. continuing funding management). Long forms are
-                            broken into short steps of 4–6 related fields with an upfront document checklist, a
-                            clickable progress indicator, inline error guidance, automatic draft saving, and a
-                            pre-submission review screen.
+                            <strong class="text-white">Core Idea:</strong> Organized by task. Students see relevant
+                            tasks—each structured as a short guided sequence of 3–4 fields per step—starting with an
+                            upfront requirements checklist, clickable progress pills, inline validation and upload
+                            error recovery, automatic draft saving, and a review screen with confirmation reference
+                            number.
                         </p>
-                        <h3 class="text-base font-bold text-cyan-400 mb-3">Enhancements Incorporated from Alternatives 1
-                            &amp; 3</h3>
+                        <h3 class="text-base font-bold text-cyan-400 mb-3">Borrowed Refinements Incorporated from
+                            Alternatives 1 &amp; 2</h3>
                         <ul class="space-y-2.5 text-slateText text-sm sm:text-base list-disc pl-5">
-                            <li><strong class="text-white">Home status summary:</strong> Shows current application
-                                stage, missing documents, and disbursement status immediately upon sign-in.</li>
-                            <li><strong class="text-white">Quick shortcuts for returning users:</strong> Direct one-tap
-                                access to resume an incomplete application or check disbursement updates.</li>
-                            <li><strong class="text-white">Plain-language status explanations:</strong> Explains what
-                                statuses such as "Pending" mean and what action (if any) the student needs to take.</li>
-                            <li><strong class="text-white">Visible Help &amp; Support route:</strong> Provides an
-                                accessible path to report or resolve incorrect funding records.</li>
+                            <li><strong class="text-white">Status summary home (Alt 1):</strong> Displays current
+                                application stage and last-updated timestamp immediately upon sign-in.</li>
+                            <li><strong class="text-white">Quick shortcuts (Alt 1 &amp; 2):</strong> Direct one-tap
+                                actions to start/continue an application or check status without extra taps.</li>
+                            <li><strong class="text-white">Clickable progress and pre-filled details:</strong> Lets
+                                students jump across completed steps and avoids re-entering registration details.</li>
+                            <li><strong class="text-white">Plain-language statuses and Help route:</strong> Explains
+                                what statuses such as "In review" mean and keeps Help &amp; Support accessible at any
+                                time.</li>
                         </ul>
                     </div>
 
-                    <!-- Other Two Alternatives Grid -->
+                    <!-- Other Two Alternatives Grid (Matches elimupay.pptx Slides 13, 15, 23) -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <article class="glass-card rounded-2xl p-7">
                             <div class="mb-4">
                                 <span
                                     class="px-3 py-1 rounded-full text-xs font-semibold bg-white/[0.07] text-slate-300 border border-white/[0.1]">Score:
-                                    19 / 30</span>
+                                    11 / 18</span>
                             </div>
                             <h3 class="text-xl font-bold text-white mb-3">Alternative 1: Dashboard-Centred Design</h3>
                             <p class="text-slateText text-sm sm:text-base leading-relaxed">
-                                Organizes the interface around summary cards and notifications on a single dashboard.
-                                While effective for checking status at a glance, card overload creates heavy scrolling
-                                on mobile phones and leaves complex multi-stage forms unguided.
+                                Organized by information around status cards, quick actions, and notifications.
+                                Strong on visibility of system status, but places the entire form on one long page with
+                                no upfront checklist, weak per-field error prevention, and heavy scrolling on phones.
                             </p>
                         </article>
 
@@ -494,14 +476,14 @@
                             <div class="mb-4">
                                 <span
                                     class="px-3 py-1 rounded-full text-xs font-semibold bg-white/[0.07] text-slate-300 border border-white/[0.1]">Score:
-                                    22 / 30</span>
+                                    13 / 18</span>
                             </div>
-                            <h3 class="text-xl font-bold text-white mb-3">Alternative 3: Service-Centred Navigation</h3>
+                            <h3 class="text-xl font-bold text-white mb-3">Alternative 2: Service-Centred Navigation</h3>
                             <p class="text-slateText text-sm sm:text-base leading-relaxed">
-                                Provides all users with one fixed five-section menu (<em
+                                Organized by service with one home screen of five service tiles (<em
                                     class="text-slate-200">Applications, Funding Information, Loan Management,
-                                    Notifications, Help &amp; Support</em>). Consistent across cohorts, but service
-                                labels can confuse novices and tasks span multiple sections.
+                                    Notifications, Help and Support</em>). Consistent across cohorts, but unfamiliar
+                                service labels confuse novices and tasks span separate sections.
                             </p>
                         </article>
                     </div>
@@ -528,8 +510,8 @@
 
                     <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Slides, Report &amp; Prototype</h1>
                     <p class="text-slateText text-base sm:text-lg max-w-2xl">
-                        Browse the presentation slides and Word documentation, or launch the interactive Guided
-                        Task-Based portal prototype below.
+                        Open the presentation slides and Word report right on this tab (with a quick Close button), or
+                        launch the interactive Guided Task-Based portal prototype.
                     </p>
                 </div>
             </section>
@@ -537,12 +519,12 @@
             <section class="py-14 px-4 sm:px-6">
                 <div class="max-w-6xl mx-auto space-y-8">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <!-- PowerPoint Presentation Card -->
+                        <!-- PowerPoint Presentation Card (elimupay.pptx) -->
                         <div id="elimupay-presentation" class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col">
                             <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                                 <h2 class="text-xl font-bold text-white">ElimuPay Student Funding Platform Deck</h2>
                                 <span
-                                    class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">elimupay-presentation.pptx</span>
+                                    class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-electric/15 text-cyan-300 border border-electric/30">elimupay.pptx</span>
                             </div>
 
                             <div
@@ -562,18 +544,18 @@
                                         </svg>
                                     </div>
                                     <p class="text-slateText text-sm max-w-md">
-                                        You are viewing this prototype locally or in a sandboxed preview. When hosted on
-                                        a public HTTPS domain, <code class="text-cyan-300">elimupay-presentation.pptx</code> embeds
+                                        You are viewing this page locally or in a sandboxed preview. When hosted on a
+                                        public HTTPS domain, <code class="text-cyan-300">elimupay.pptx</code> embeds
                                         interactively here.
                                     </p>
-                                    <a href="elimupay-presentation.pptx" data-file-viewer="presentation"
+                                    <a href="elimupay.pptx" data-file-viewer="presentation"
                                         class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Presentation
                                         (.pptx)</a>
                                 </div>
                             </div>
 
                             <div class="flex flex-wrap gap-3 mt-6 pt-1">
-                                <a href="elimupay-presentation.pptx" data-file-viewer="presentation"
+                                <a href="elimupay.pptx" data-file-viewer="presentation"
                                     class="btn-electric-pill px-5 py-2.5 rounded-full text-sm">
                                     Open Slides (.pptx)
                                 </a>
@@ -605,9 +587,10 @@
                                         </svg>
                                     </div>
                                     <p class="text-slateText text-sm max-w-md">
-                                        You are viewing this prototype locally or in a sandboxed preview. When hosted on
-                                        a public HTTPS domain, <code class="text-cyan-300">elimupay-project-report.docx</code>
-                                        embeds interactively here.
+                                        You are viewing this page locally or in a sandboxed preview. When hosted on a
+                                        public HTTPS domain, <code
+                                            class="text-cyan-300">elimupay-project-report.docx</code> embeds
+                                        interactively here.
                                     </p>
                                     <a href="elimupay-project-report.docx" data-file-viewer="report"
                                         class="btn-electric-pill px-5 py-2 rounded-full text-sm">Open Report
@@ -633,9 +616,9 @@
                                     ElimuPay Student Portal — Guided Task-Based Prototype
                                 </h2>
                                 <p class="text-slateText text-sm sm:text-base leading-relaxed">
-                                    Experience our selected Alternative 2 design firsthand: test the 6-step guided
-                                    application flow, upfront document checklist, inline error validation, offline draft
-                                    recovery, and continuing student disbursement tracking.
+                                    Experience our selected Alternative 3 design firsthand: test the upfront document
+                                    checklist, 6-step guided application flow, inline error validation, upload error
+                                    recovery, offline draft continuity, and plain-language status tracking.
                                 </p>
                             </div>
 
@@ -876,6 +859,79 @@
     </main>
 
     <!-- =================================================================
+         IN-TAB INTERACTIVE DOCUMENT & PRESENTATION VIEWER MODAL
+         (Opens PPTX / DOCX right on the same tab with a prominent Close button)
+         ================================================================= -->
+    <div id="in-tab-viewer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-modal-title"
+        class="fixed inset-0 z-50 bg-midnight/95 backdrop-blur-xl flex flex-col">
+        <!-- Top Control Bar with File Title, Download Option, and Prominent Close Button -->
+        <div
+            class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#071124] border-b border-white/15">
+            <div class="flex items-center gap-3 min-w-0">
+                <span id="viewer-modal-badge"
+                    class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-electric/20 text-cyan-300 border border-electric/35 shrink-0">
+                    PPTX
+                </span>
+                <h2 id="viewer-modal-title" class="text-sm sm:text-base font-bold text-white truncate">
+                    ElimuPay Presentation
+                </h2>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <a id="viewer-modal-download" href="elimupay.pptx" download
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
+                    <span>Download File</span>
+                </a>
+
+                <button type="button" id="viewer-modal-close-btn"
+                    class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    <span>Close</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Viewer Content Area -->
+        <div class="flex-1 relative w-full h-full bg-[#040914] overflow-hidden">
+            <iframe id="viewer-modal-iframe" title="Document preview" class="w-full h-full border-0 block"
+                allowfullscreen>
+            </iframe>
+
+            <!-- Local / Offline Fallback inside the In-Tab Modal -->
+            <div id="viewer-modal-fallback"
+                class="hidden flex-col items-center justify-center text-center h-full px-6 py-10 gap-5 max-w-lg mx-auto">
+                <div
+                    class="w-16 h-16 rounded-2xl bg-electric/15 border border-electric/35 flex items-center justify-center text-cyan-300">
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-xl font-bold text-white" id="viewer-fallback-heading">Preview Ready</h3>
+                    <p class="text-sm text-slateText leading-relaxed" id="viewer-fallback-desc">
+                        You are viewing this site locally or in a sandboxed preview. When hosted on a public HTTPS
+                        server, the interactive Office viewer renders directly inside this frame.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a id="viewer-fallback-download" href="elimupay.pptx" download
+                        class="btn-electric-pill px-6 py-2.5 rounded-full text-sm font-bold">
+                        Download File
+                    </a>
+                    <button type="button" id="viewer-fallback-close-btn"
+                        class="px-6 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">
+                        Close Viewer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
          FOOTER
          ================================================================= -->
     <footer class="border-t border-white/[0.07] bg-[#02060E] py-8 sm:py-10 px-4 sm:px-6 text-sm text-slateText">
@@ -929,29 +985,18 @@
                 lastScrollY = currentScrollY;
             }, { passive: true });
 
-            // 2. Configure Word & PowerPoint links (open in current tab)
+            // 2. Configure Word & PowerPoint URLs (elimupay.pptx & elimupay-project-report.docx)
             const isPublicHttps = window.location.protocol === 'https:' &&
                 !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
-            const wordUrl = new URL('elimupay-project-report.docx', window.location.href).href;
-            const pptUrl = new URL('elimupay-presentation.pptx', window.location.href).href;
-            const wordViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(wordUrl);
-            const pptViewerUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(pptUrl);
+            const wordFile = 'elimupay-project-report.docx';
+            const pptFile = 'elimupay.pptx';
+            const wordUrl = new URL(wordFile, window.location.href).href;
+            const pptUrl = new URL(pptFile, window.location.href).href;
+            const wordEmbedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(wordUrl);
+            const pptEmbedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(pptUrl);
 
-            if (isPublicHttps) {
-                document.querySelectorAll('[data-file-viewer="report"]').forEach(function (link) {
-                    link.href = wordViewerUrl;
-                    link.removeAttribute('target');
-                    link.removeAttribute('rel');
-                });
-                document.querySelectorAll('[data-file-viewer="presentation"]').forEach(function (link) {
-                    link.href = pptViewerUrl;
-                    link.removeAttribute('target');
-                    link.removeAttribute('rel');
-                });
-            }
-
-            // Configure embedded iframes in #elimupay-slides view
+            // Configure inline embedded iframes in #elimupay-slides view
             const docFrame = document.getElementById('doc-embed-frame');
             const docFallback = document.getElementById('doc-local-fallback');
             const pptFrame = document.getElementById('ppt-embed-frame');
@@ -959,7 +1004,7 @@
 
             if (docFrame && docFallback) {
                 if (isPublicHttps) {
-                    docFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(wordUrl);
+                    docFrame.src = wordEmbedUrl;
                 } else {
                     docFrame.classList.add('hidden');
                     docFallback.classList.remove('hidden');
@@ -969,13 +1014,86 @@
 
             if (pptFrame && pptFallback) {
                 if (isPublicHttps) {
-                    pptFrame.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(pptUrl);
+                    pptFrame.src = pptEmbedUrl;
                 } else {
                     pptFrame.classList.add('hidden');
                     pptFallback.classList.remove('hidden');
                     pptFallback.classList.add('flex');
                 }
             }
+
+            // 3. In-Tab Interactive Viewer with Close Button for PPTX and DOCX
+            const viewerModal = document.getElementById('in-tab-viewer-modal');
+            const viewerTitle = document.getElementById('viewer-modal-title');
+            const viewerBadge = document.getElementById('viewer-modal-badge');
+            const viewerIframe = document.getElementById('viewer-modal-iframe');
+            const viewerDownload = document.getElementById('viewer-modal-download');
+            const viewerFallback = document.getElementById('viewer-modal-fallback');
+            const viewerFallbackHeading = document.getElementById('viewer-fallback-heading');
+            const viewerFallbackDownload = document.getElementById('viewer-fallback-download');
+            const viewerCloseBtn = document.getElementById('viewer-modal-close-btn');
+            const viewerFallbackCloseBtn = document.getElementById('viewer-fallback-close-btn');
+            let lastTriggerElement = null;
+
+            function openInTabViewer(type, triggerEl) {
+                lastTriggerElement = triggerEl || document.activeElement;
+                const isPresentation = type === 'presentation';
+                const fileName = isPresentation ? pptFile : wordFile;
+                const embedSrc = isPresentation ? pptEmbedUrl : wordEmbedUrl;
+
+                viewerBadge.textContent = isPresentation ? 'PPTX' : 'DOCX';
+                viewerTitle.textContent = isPresentation
+                    ? 'ElimuPay Student Funding Platform — Presentation (' + pptFile + ')'
+                    : 'ElimuPay Student Funding Platform — Word Report (' + wordFile + ')';
+
+                viewerDownload.href = fileName;
+                viewerDownload.setAttribute('download', fileName);
+                viewerFallbackDownload.href = fileName;
+                viewerFallbackDownload.setAttribute('download', fileName);
+                viewerFallbackHeading.textContent = fileName;
+
+                if (isPublicHttps) {
+                    viewerFallback.classList.add('hidden');
+                    viewerFallback.classList.remove('flex');
+                    viewerIframe.classList.remove('hidden');
+                    viewerIframe.src = embedSrc;
+                } else {
+                    viewerIframe.src = 'about:blank';
+                    viewerIframe.classList.add('hidden');
+                    viewerFallback.classList.remove('hidden');
+                    viewerFallback.classList.add('flex');
+                }
+
+                viewerModal.hidden = false;
+                document.body.style.overflow = 'hidden';
+                viewerCloseBtn.focus();
+            }
+
+            function closeInTabViewer() {
+                viewerModal.hidden = true;
+                viewerIframe.src = 'about:blank';
+                document.body.style.overflow = '';
+                if (lastTriggerElement && typeof lastTriggerElement.focus === 'function') {
+                    lastTriggerElement.focus();
+                }
+            }
+
+            document.querySelectorAll('[data-file-viewer]').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const type = link.getAttribute('data-file-viewer');
+                    openInTabViewer(type, link);
+                });
+            });
+
+            viewerCloseBtn.addEventListener('click', closeInTabViewer);
+            viewerFallbackCloseBtn.addEventListener('click', closeInTabViewer);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !viewerModal.hidden) {
+                    closeInTabViewer();
+                }
+            });
         })();
     </script>
     <script src="script.js"></script>
